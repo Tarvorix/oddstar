@@ -1,0 +1,20 @@
+{
+  "lesson_id": "L009_R3_FLAGGAP_close",
+  "finding_id": "F-3885323971121898880-20261127-R3-FLAGGAP",
+  "source_id": "3885323971121898880",
+  "title": "Round 3: cc_flags and ph_qual do not flag the exposure, moon_masked does",
+  "what_happened": "Round 3 found cc_flags 0 and ph_qual AB for the exposure; only moon_masked, the sky level, the S/N and the exposure count show the problem. The pipeline read none of those.",
+  "generic_lesson": "Same generic check as L009_single_moon_exposure_counted_as_visit: the pipeline now reads moon_masked (both bands, string or numeric form) in the search and in vetting through one shared request, and a fetch whose rows lack the column is a failed fetch instead of a light curve treated as clean.",
+  "automated_check": "oddstar.io.neowise_bulk.moon_masked_flag + bin_neowise_visits (frame_cuts.n_moon_masked_unknown)",
+  "linked_test": "tests/test_neowise_bulk.py::test_moon_masked_flag_reads_both_bands_and_numeric_forms",
+  "added_to_impostors": false,
+  "skill_updated": null,
+  "commit_sha": "",
+  "commit_sha_note": "",
+  "closes_finding": true,
+  "related_finding_ids": [],
+  "finding_source": "",
+  "additional_linked_tests": [
+    "tests/test_neowise_bulk.py::test_a_fetch_without_the_moon_column_is_a_failed_fetch_in_search_and_in_vetting"
+  ]
+}

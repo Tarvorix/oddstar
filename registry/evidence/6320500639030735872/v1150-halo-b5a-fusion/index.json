@@ -1,0 +1,105 @@
+{
+  "config_hash": "19e3c9ace4ff",
+  "config_hash_full": "19e3c9ace4ffeeead943262bab5187f962689ddee79c93b3afb402217739a70a",
+  "files": [
+    {
+      "bytes": 1222,
+      "channel": "optical_dips",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_optical_dips.json",
+      "sha256": "75c30c56f789e2019962ab922c33009b7cfd025e2d58d99e5c83b6bf8bab87bf"
+    },
+    {
+      "bytes": 1702,
+      "channel": null,
+      "check": "known_variable",
+      "kind": "vetting",
+      "path": "vet_known_variable.json",
+      "sha256": "1a997f1f88a1ccad57e2fbbccea961c2ebf9ff4060b62ab0efe43111310c9cdb"
+    },
+    {
+      "bytes": 4423,
+      "channel": null,
+      "check": "neighbour_signal",
+      "kind": "vetting",
+      "path": "vet_neighbour_signal.json",
+      "sha256": "e0338009fb93bdc3413bf497c8d2db37baa9416e8d30a92100fd0cbf4fecc20a"
+    },
+    {
+      "bytes": 7127,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement.json",
+      "sha256": "a9e160e75ce412123f7e4d532bb098dc98e218bda5bad145dc626b6d27df9989"
+    },
+    {
+      "bytes": 2020,
+      "channel": null,
+      "check": "second_survey",
+      "kind": "vetting",
+      "path": "vet_second_survey.json",
+      "sha256": "5c526c21e04fd300724e34eddff7b025e99421b5ea138139b4761da5b65ac6f6"
+    },
+    {
+      "bytes": 1004,
+      "channel": null,
+      "check": "sso_crossing",
+      "kind": "vetting",
+      "path": "vet_sso_crossing.json",
+      "sha256": "8b518fe08256c3a15c12ed2739981d4283c3808f1d6ffebc5c9a1f2252a15237"
+    },
+    {
+      "bytes": 3222,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "3b5a4ec5ea981bf90b2212f16555a9421ae914fc6b8a22c7020adc588e650c92"
+    }
+  ],
+  "flagged_channels": [
+    "optical_dips"
+  ],
+  "git_commit": "75f2e4f6bede132977e4d7dcb3ddc915c71d620a",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1150-halo-b5a-fusion",
+  "scope": "full",
+  "source_id": "6320500639030735872",
+  "tier": "C",
+  "timestamp_utc": "2026-11-27T17:42:02.989089+00:00",
+  "vetting": [
+    {
+      "check": "known_variable",
+      "evidence": "vet_known_variable.json",
+      "status": "pass"
+    },
+    {
+      "check": "neighbour_signal",
+      "evidence": "vet_neighbour_signal.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "second_survey",
+      "evidence": "vet_second_survey.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "sso_crossing",
+      "evidence": "vet_sso_crossing.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "not_evaluated"
+    }
+  ]
+}

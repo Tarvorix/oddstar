@@ -1,0 +1,92 @@
+{
+  "config_hash": "97a5638c21fa",
+  "config_hash_full": "97a5638c21fa8884cbb351bf676a33b738c2c5c7bcdb81f28adf1066a7c60420",
+  "files": [
+    {
+      "bytes": 1406,
+      "channel": "underluminous",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_underluminous.json",
+      "sha256": "7cc2fed00db6335d1900c7c54d63017fb8c59299a7924f7f775415de16d28f93"
+    },
+    {
+      "bytes": 519,
+      "channel": null,
+      "check": "astrometry",
+      "kind": "vetting",
+      "path": "vet_astrometry.json",
+      "sha256": "29fef2784d8a135edcabb1084481cd131a66bc1e3f44d0dd3fc438d42199a42a"
+    },
+    {
+      "bytes": 319,
+      "channel": null,
+      "check": "companion",
+      "kind": "vetting",
+      "path": "vet_companion.json",
+      "sha256": "4844182f951b281d8dd58fb8af352a0aec6894b010b96cacdf56c9c369aafdb8"
+    },
+    {
+      "bytes": 824,
+      "channel": null,
+      "check": "extinction",
+      "kind": "vetting",
+      "path": "vet_extinction.json",
+      "sha256": "aec076d17e6766c11d843a5a30332cd187a5d915eda3a29cd637fb2da210bdbe"
+    },
+    {
+      "bytes": 655,
+      "channel": null,
+      "check": "metallicity",
+      "kind": "vetting",
+      "path": "vet_metallicity.json",
+      "sha256": "7c8b40b27fdbae801c100a5391fec7564554e4da1ac18c1c2d7eef7161547131"
+    },
+    {
+      "bytes": 378,
+      "channel": null,
+      "check": "parameter_agreement",
+      "kind": "vetting",
+      "path": "vet_parameter_agreement.json",
+      "sha256": "0eb8ee44c755125710b922673c27c46c88741a84b09a8348519635956594394d"
+    }
+  ],
+  "flagged_channels": [
+    "underluminous"
+  ],
+  "git_commit": "f3638ae1f7ed1cca8e96c915f81abb1f15f4ee2a",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1130-halo-b5a-fusion",
+  "scope": "full",
+  "source_id": "1667320155577453568",
+  "tier": "Explained",
+  "timestamp_utc": "2026-11-27T11:55:38.140157+00:00",
+  "vetting": [
+    {
+      "check": "astrometry",
+      "evidence": "vet_astrometry.json",
+      "status": "pass"
+    },
+    {
+      "check": "companion",
+      "evidence": "vet_companion.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "extinction",
+      "evidence": "vet_extinction.json",
+      "status": "pass"
+    },
+    {
+      "check": "metallicity",
+      "evidence": "vet_metallicity.json",
+      "status": "fail"
+    },
+    {
+      "check": "parameter_agreement",
+      "evidence": "vet_parameter_agreement.json",
+      "status": "not_evaluated"
+    }
+  ]
+}

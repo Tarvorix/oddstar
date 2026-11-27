@@ -1,0 +1,18 @@
+{
+  "check": "binary",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "nss_flag": 0,
+    "ruwe": 1.0205945,
+    "rv_faint_unconstrained": true,
+    "rv_scatter_kms": 15.43826677120552
+  },
+  "note": "Faint-star Gaia RVS (RUWE=1.02, implied RV scatter=15.44 km/s without p-value): close SB1 binary unconstrained",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

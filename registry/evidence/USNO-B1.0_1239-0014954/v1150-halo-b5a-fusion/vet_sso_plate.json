@@ -1,0 +1,21 @@
+{
+  "check": "sso_plate",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "input_values": {
+      "sso_on_plate": null
+    },
+    "live_star": true,
+    "missing_inputs": [
+      "sso_on_plate"
+    ]
+  },
+  "note": "Missing input: Solar System ephemeris at the plate epoch [vanishing_data.sso_on_plate; query_status plate_epoch_ephemeris=not run; the vanishing channel has no live ingestion for this product]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

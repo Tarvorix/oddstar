@@ -1,0 +1,91 @@
+{
+  "caveats": [
+    "Requires dual parameter agreement and 3D dust map agreement.",
+    "Reddening uncertain: (i) applied E(B-V)=0.021: (BP-RP)_0=0.908 (G8V, ~5465 K), M_G=5.23, 0.09 mag fainter than the dwarf sequence at that colour; (ii) full line-of-sight column E(B-V)=0.093: (BP-RP)_0=0.815 (G2V, ~5808 K), M_G=5.05, 0.49 mag fainter than the dwarf sequence at that colour; no 3D dust map constrains how much of the column lies in front of the star, so its intrinsic colour and luminosity are uncertain between these cases."
+  ],
+  "channel": "underluminous",
+  "epochs": [
+    "Gaia-DR3"
+  ],
+  "extra": {
+    "ebv_star": 0.02076335877862595,
+    "ebv_star_source": "gaia_gspphot",
+    "extinction_cases": {
+      "cases": [
+        {
+          "a_g": 0.0508,
+          "bp_rp_0": 0.9077,
+          "case": "applied",
+          "delta_m_g_vs_sequence": 0.0948,
+          "e_bp_rp": 0.0266,
+          "ebv": 0.0208,
+          "ebv_source": "gaia_gspphot",
+          "luminosity_vs_sequence": "underluminous",
+          "m_g": 5.2302,
+          "m_g_dwarf_sequence": 5.1354,
+          "spectral_type": "G8V",
+          "teff_k_from_colour": 5465.0
+        },
+        {
+          "a_g": 0.2287,
+          "bp_rp_0": 0.8146,
+          "case": "full_line_of_sight",
+          "delta_m_g_vs_sequence": 0.4899,
+          "e_bp_rp": 0.1197,
+          "ebv": 0.0935,
+          "ebv_source": "vetting_archive.dust.ebv_sf11_los",
+          "luminosity_vs_sequence": "underluminous",
+          "m_g": 5.0523,
+          "m_g_dwarf_sequence": 4.5624,
+          "spectral_type": "G2V",
+          "teff_k_from_colour": 5808.0
+        }
+      ],
+      "ebv_applied": 0.0208,
+      "ebv_applied_source": "gaia_gspphot",
+      "ebv_line_of_sight": 0.0935,
+      "ebv_line_of_sight_source": "vetting_archive.dust.ebv_sf11_los",
+      "ebv_sfd_line_of_sight": 0.1087,
+      "summary": "(i) applied E(B-V)=0.021: (BP-RP)_0=0.908 (G8V, ~5465 K), M_G=5.23, 0.09 mag fainter than the dwarf sequence at that colour; (ii) full line-of-sight column E(B-V)=0.093: (BP-RP)_0=0.815 (G2V, ~5808 K), M_G=5.05, 0.49 mag fainter than the dwarf sequence at that colour; no 3D dust map constrains how much of the column lies in front of the star, so its intrinsic colour and luminosity are uncertain between these cases.",
+      "triggered_by": "line-of-sight E(B-V) 0.093 exceeds applied 0.021 by 0.073 (> 0.050)"
+    }
+  },
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "score": {
+    "channel": "underluminous",
+    "false_alarm_prob": 0.25453287072095687,
+    "feature_contributions": {
+      "delta_m_xp": 0.5233624421801881,
+      "sigma_spec": 0.6602931245216443,
+      "sigma_xp": 0.6602931245216443
+    },
+    "flagged": false,
+    "rank_score": 0.5942561243256326,
+    "raw_statistic": 0.6602931245216443,
+    "source_id": "3263448268991427712",
+    "summary": "Underluminous dM=0.52 mag (0.66 sigma, ext_on=1)"
+  },
+  "source_id": "3263448268991427712",
+  "uncertainties": {
+    "delta_m_xp": 0.7926213718480607
+  },
+  "values": {
+    "a_g_applied": 0.05078509923664122,
+    "delta_m_spec": 0.5233624421801881,
+    "delta_m_xp": 0.5233624421801881,
+    "ebv_star_applied": 0.02076335877862595,
+    "extinction_applied": 1.0,
+    "mg_obs": 5.230191508949318,
+    "mg_pred_spec": 4.70682906676913,
+    "mg_pred_xp": 4.70682906676913,
+    "missing_opt_frac": 0.38247431922107544,
+    "parallax_snr": 95.17588,
+    "ruwe": 1.0205945,
+    "sigma_spec": 0.6602931245216443,
+    "sigma_xp": 0.6602931245216443
+  }
+}

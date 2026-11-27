@@ -1,0 +1,22 @@
+{
+  "check": "plate_defect",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "input_values": {
+      "early_plates_count": null
+    },
+    "live_star": true,
+    "min_required": 2,
+    "missing_inputs": [
+      "early_plates_count"
+    ]
+  },
+  "note": "Missing input: USNO-B1.0 / historical plate detections (independent plate count) [vanishing_data.early_plates_count; query_status usno_b1=not run; the vanishing channel has no live ingestion for this product]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

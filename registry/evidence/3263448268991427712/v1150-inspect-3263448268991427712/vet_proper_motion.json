@@ -1,0 +1,31 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "input_values": {
+      "dec_deg": -0.8007845584923924,
+      "pmdec_mas_yr": -70.98837842084798,
+      "pmra_mas_yr": 6.962787141240215,
+      "present_in_gaia": null,
+      "ra_deg": 54.89082712228485,
+      "usno_dec_deg": null,
+      "usno_epoch": null,
+      "usno_ra_deg": null
+    },
+    "live_star": true,
+    "missing_inputs": [
+      "usno_epoch",
+      "usno_ra_deg",
+      "usno_dec_deg",
+      "present_in_gaia"
+    ]
+  },
+  "note": "Missing input: USNO-B1.0 / historical plate record (epoch) [vanishing_data.usno_epoch; query_status usno_b1=not run; the vanishing channel has no live ingestion for this product]; USNO-B1.0 / historical plate record (position) [vanishing_data.usno_ra_deg; query_status usno_b1=not run; the vanishing channel has no live ingestion for this product]; USNO-B1.0 / historical plate record (position) [vanishing_data.usno_dec_deg; query_status usno_b1=not run; the vanishing channel has no live ingestion for this product]; modern Gaia counterpart match at the plate position [vanishing_data.present_in_gaia; query_status modern_counterpart=not run; the vanishing channel has no live ingestion for this product]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

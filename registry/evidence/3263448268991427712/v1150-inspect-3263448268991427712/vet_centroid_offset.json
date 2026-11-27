@@ -1,0 +1,38 @@
+{
+  "check": "centroid_offset",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "bands": {
+      "W3": {
+        "beam_fraction": 2.4134232860783107,
+        "k_sigma_arcsec": 3.3648081245690027,
+        "limit_arcsec": 2.275,
+        "offset_arcsec": 15.68725135950902,
+        "offset_sigma_arcsec": 1.1216027081896676,
+        "verdict": "non_constraining"
+      },
+      "W4": {
+        "beam_fraction": 2.471763202919569,
+        "k_sigma_arcsec": null,
+        "limit_arcsec": 4.199999999999999,
+        "offset_arcsec": 29.661158435034825,
+        "offset_sigma_arcsec": null,
+        "verdict": "non_constraining"
+      }
+    },
+    "catalogue_offset_arcsec": 0.1540810210621383,
+    "limit_fraction": 0.35,
+    "query_status": {
+      "cutouts_wise": "ok"
+    },
+    "source": "W3/W4 Atlas image centroids"
+  },
+  "note": "W4 image centroid not measured or too uncertain to bound the offset: W3 offset=15.69\"+/-1.12\" (limit 2.27\", non_constraining); W4 offset=29.66\"+/-nan\" (limit 4.20\", non_constraining) [queries: cutouts_wise=ok]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

@@ -1,0 +1,113 @@
+{
+  "review_id": "REV-20261127-R2-3885323971121898880",
+  "round": 2,
+  "source_id": "3885323971121898880",
+  "reviewer_model": "Anthropic Claude Opus 5.5",
+  "timestamp_utc": "2026-11-27T14:40:44Z",
+  "measurements": {
+    "n_frames_total": 258.0,
+    "n_visits": 21.0,
+    "n_frames_late2023_visit": 1.0,
+    "n_frames_per_visit_other_min": 10.0,
+    "n_frames_per_visit_other_max": 26.0,
+    "late2023_mjd": 60283.19380638,
+    "late2023_w2mpro": 12.675,
+    "late2023_w2snr": 6.2,
+    "late2023_w2sky": 800.944,
+    "other_frames_w2sky_typical": 50.0,
+    "late2023_w1mpro": 12.239,
+    "late2023_moon_sep_deg": 5.773,
+    "late2023_ibe_w2_frames_covering_target": 1.0,
+    "w2_median_other_visits": 12.306,
+    "w2_visit_median_std_other": 0.017,
+    "w2_visit_median_range_other": 0.069,
+    "w2_deviation_late2023_vs_median": 0.37,
+    "w2_deviation_late2023_vs_weighted_mean": 0.372,
+    "w2_deviation_late2023_nsigma": 2.12,
+    "w1_deviation_late2023": -0.029,
+    "w1_visit_median_std_other": 0.013,
+    "target_moonmasked_frames_n": 25.0,
+    "target_moonmasked_frames_w2_dev_std": 0.338,
+    "target_clean_frames_w2_dev_std": 0.06,
+    "sameframe_comps_n": 52.0,
+    "sameframe_comps_median_dw2": -0.156,
+    "sameframe_comps_median_dw1": 0.003,
+    "sameframe_similar_mag_comps_n": 13.0,
+    "sameframe_similar_mag_robust_std_dw2": 0.529,
+    "sameframe_similar_mag_frac_absdw2_ge_0p37": 0.31,
+    "skybot_sso_within_36arcsec": 0.0
+  },
+  "uncertainties": {
+    "late2023_w2sigmpro": 0.174,
+    "late2023_w1sigmpro": 0.027,
+    "clean_frame_w2_robust_scatter": 0.056,
+    "w2_median_other_visits_sem": 0.004
+  },
+  "queries_run": [
+    "https://irsa.ipac.caltech.edu/TAP/sync ADQL: SELECT ra,dec,mjd,w1mpro,w1sigmpro,w1snr,w1rchi2,w2mpro,w2sigmpro,w2snr,w2rchi2,w1sat,w2sat,w1sky,w2sky,nb,na,cc_flags,ph_qual,qual_frame,qi_fact,saa_sep,moon_masked,source_id,scan_id,frame_num,w1flux,w2flux,w1flg,w2flg,sso_flg FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',160.83069996,14.72673169,0.00278))=1",
+    "https://irsa.ipac.caltech.edu/TAP/sync ADQL: SELECT ra,dec,mjd,w1mpro,w1sigmpro,w2mpro,w2sigmpro,w2snr,w2sky,w1sky,moon_masked,qual_frame,scan_id,frame_num,cc_flags,ph_qual FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',160.83069996,14.72673169,0.2))=1 AND w1mpro<14.5",
+    "https://irsa.ipac.caltech.edu/ibe/search/wise/neowiser/p1bm_frm?POS=160.83069996,14.72673169&where=mjd_obs>60200 and mjd_obs<60400 and band=2&columns=scan_id,frame_num,band,mjd_obs,qual_frame,moon_sep,saa_sep&ct=csv",
+    "https://irsa.ipac.caltech.edu/ibe/search/wise/neowiser/p1bm_frm?POS=160.83069996,14.72673169&where=band=2&columns=scan_id,frame_num,mjd_obs,qual_frame,moon_sep&ct=csv",
+    "https://irsa.ipac.caltech.edu/ibe/search/wise/neowiser/p1bm_frm?POS=160.83069996,14.72673169&where=scan_id like '567%' and band=2&ct=csv",
+    "https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?-ep=2460282.69380638&-ra=160.83069996&-dec=14.72673169&-rd=0.01&-loc=500&-mime=text&-output=basic"
+  ],
+  "findings": [
+    {
+      "finding_id": "F-3885323971121898880-20261127-R2-SINGLEFRAME",
+      "severity": "material",
+      "summary": "The 'late-2023 visit' is one exposure, not a visit; a one-frame point is compared with 20 visit medians of 10-26 frames each.",
+      "evidence": "neowiser_p1bs_psd has 1 row at MJD 60283.19 (56796r/46); IBE p1bm_frm lists only this W2 frame for the season. Per-frame values must be judged against per-frame scatter, not visit-median scatter (0.017).",
+      "reproduce_cmd": "curl -G 'https://irsa.ipac.caltech.edu/TAP/sync' --data-urlencode \"QUERY=SELECT ra,dec,mjd,w1mpro,w1sigmpro,w1snr,w1rchi2,w2mpro,w2sigmpro,w2snr,w2rchi2,w1sat,w2sat,w1sky,w2sky,nb,na,cc_flags,ph_qual,qual_frame,qi_fact,saa_sep,moon_masked,source_id,scan_id,frame_num,w1flux,w2flux,w1flg,w2flg,sso_flg FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',160.83069996,14.72673169,0.00278))=1 AND mjd>60200 AND mjd<60400\" --data-urlencode FORMAT=csv",
+      "status": "open",
+      "linked_test": null,
+      "lesson_id": null,
+      "unautomated_reason": null
+    },
+    {
+      "finding_id": "F-3885323971121898880-20261127-R2-MOONSKY",
+      "severity": "material",
+      "summary": "The deviating frame is moon-masked with W2 sky 16x normal, SNR 6.2 and quoted error 0.174 mag; the 0.37 mag offset is a 2.1-sigma excursion in a known-degraded frame.",
+      "evidence": "moon_masked=11, w2sky=800.9 vs ~48-52 in neighbouring visits, ph_qual=AB, moon_sep 5.8 deg; target's 25 moon-masked frames have W2 scatter 0.34 mag vs 0.06 for clean frames.",
+      "reproduce_cmd": "curl -G 'https://irsa.ipac.caltech.edu/TAP/sync' --data-urlencode \"QUERY=SELECT ra,dec,mjd,w1mpro,w1sigmpro,w1snr,w1rchi2,w2mpro,w2sigmpro,w2snr,w2rchi2,w1sat,w2sat,w1sky,w2sky,nb,na,cc_flags,ph_qual,qual_frame,qi_fact,saa_sep,moon_masked,source_id,scan_id,frame_num,w1flux,w2flux,w1flg,w2flg,sso_flg FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',160.83069996,14.72673169,0.00278))=1\" --data-urlencode FORMAT=csv  # compare w2mpro by moon_masked",
+      "status": "open",
+      "linked_test": null,
+      "lesson_id": null,
+      "unautomated_reason": null
+    },
+    {
+      "finding_id": "F-3885323971121898880-20261127-R2-COMPSTARS",
+      "severity": "material",
+      "summary": "Same-frame comparison stars of similar brightness show W2 deviations as large or larger, confirming a frame-wide W2 photometry problem; W1 is unaffected for all stars.",
+      "evidence": "13 stars with W2 11.8-13.2 in frame 56796r/46: robust std dW2 0.53 mag, 31% have |dW2|>=0.37; 52 stars median dW1=0.003.",
+      "reproduce_cmd": "curl -G 'https://irsa.ipac.caltech.edu/TAP/sync' --data-urlencode \"QUERY=SELECT ra,dec,mjd,w1mpro,w1sigmpro,w2mpro,w2sigmpro,w2snr,w2sky,w1sky,moon_masked,qual_frame,scan_id,frame_num,cc_flags,ph_qual FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',160.83069996,14.72673169,0.2))=1 AND w1mpro<14.5\" --data-urlencode FORMAT=csv  # select scan_id='56796r' and frame_num=46, compare with each star's moon_masked='00' median",
+      "status": "open",
+      "linked_test": null,
+      "lesson_id": null,
+      "unautomated_reason": null
+    },
+    {
+      "finding_id": "F-3885323971121898880-20261127-R2-QUALCUTS",
+      "severity": "minor",
+      "summary": "Measurement procedure should exclude or down-weight moon_masked!='00', high-w2sky, low-SNR frames and require >=N frames per visit before flagging a visit-level change.",
+      "evidence": "Applying moon_masked=='00' leaves 0 frames in the 2023.9 season, so no measurement exists there; all 20 remaining visits are constant to 0.017 mag.",
+      "reproduce_cmd": "curl -G 'https://irsa.ipac.caltech.edu/TAP/sync' --data-urlencode \"QUERY=SELECT ra,dec,mjd,w1mpro,w1sigmpro,w1snr,w1rchi2,w2mpro,w2sigmpro,w2snr,w2rchi2,w1sat,w2sat,w1sky,w2sky,nb,na,cc_flags,ph_qual,qual_frame,qi_fact,saa_sep,moon_masked,source_id,scan_id,frame_num,w1flux,w2flux,w1flg,w2flg,sso_flg FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',160.83069996,14.72673169,0.00278))=1 AND moon_masked='00'\" --data-urlencode FORMAT=csv",
+      "status": "open",
+      "linked_test": null,
+      "lesson_id": null,
+      "unautomated_reason": null
+    },
+    {
+      "finding_id": "F-3885323971121898880-20261127-R2-AMPLITUDE",
+      "severity": "info",
+      "summary": "The quoted 0.39 mag is slightly larger than the 0.37 mag obtained against the median of the other visits; values 0.36-0.41 arise depending on reference statistic, all within the 0.17 mag frame error.",
+      "evidence": "vs median 0.370, weighted mean 0.372, mean 0.358, brightest visit 0.408.",
+      "reproduce_cmd": "curl -G 'https://irsa.ipac.caltech.edu/TAP/sync' --data-urlencode \"QUERY=SELECT ra,dec,mjd,w1mpro,w1sigmpro,w1snr,w1rchi2,w2mpro,w2sigmpro,w2snr,w2rchi2,w1sat,w2sat,w1sky,w2sky,nb,na,cc_flags,ph_qual,qual_frame,qi_fact,saa_sep,moon_masked,source_id,scan_id,frame_num,w1flux,w2flux,w1flg,w2flg,sso_flg FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',160.83069996,14.72673169,0.00278))=1\" --data-urlencode FORMAT=csv",
+      "status": "open",
+      "linked_test": null,
+      "lesson_id": null,
+      "unautomated_reason": null
+    }
+  ],
+  "verdict": "explained",
+  "notes": "REPRODUCED: NEOWISE-R single-exposure (neowiser_p1bs_psd, 10 arcsec cone, PM-propagated match sep median 0.13 arcsec) gives 258 frames in 21 visits 2014.40-2024.34. The late-2023 visit (MJD 60283.194, 2023.925) is a SINGLE frame (56796r/46); IBE confirms only one W2 frame covered the target in that season (Moon 5.8 deg away). W2=12.675+/-0.174 vs 12.306 median of the other 20 visits: +0.37 mag (0.36-0.41 depending on reference statistic; reported 0.39 lies within this range and well within the 0.17 mag error). Other visit medians std 0.017, range 0.069 (claim of ~0.05 roughly right). W1=12.239, -0.03 mag: unchanged, reproduced. MUNDANE CAUSE (evidence): that frame has moon_masked='11', w2sky=801 DN vs ~50 normally (16x), W2 SNR 6.2, ph_qual W2='B', so the deviation is only 2.1 sigma of its own error bar. The target's 24 other moon-masked frames scatter by 0.34 mag in W2 (vs 0.06 in clean frames) with excursions of +0.27,+0.50,+0.50,+1.2 mag. In the same frame, 13 comparison stars of similar W2 (11.8-13.2) have robust dW2 scatter 0.53 mag and 31% deviate by >=0.37 mag, while W1 comparisons are unaffected (median dW1 0.003): the frame's W2 photometry is degraded by scattered moonlight, W1 is not. RULED OUT/CHECKED: saturation (w1sat=w2sat=0), contamination flags (cc_flags 0000), blending (nb=1,na=0), mis-match (sep 0.04 arcsec), known SSO (sso_flg 0; SkyBoT geocentric cone 36 arcsec returned no objects, HTTP 204). qual_frame=10, saa_sep 35 deg so SAA not implicated. UNTESTED: single-exposure image inspection/forced photometry on the frame (not done within budget); unTimely/unWISE coadds; ZTF/ASAS-SN/TESS optical behaviour at 2023.9; SkyBoT from WISE's LEO vantage rather than geocentric (negligible at 36 arcsec for main-belt objects)."
+}

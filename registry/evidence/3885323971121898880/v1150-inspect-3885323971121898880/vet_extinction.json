@@ -1,0 +1,29 @@
+{
+  "check": "extinction",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "ebv_3d": null,
+    "ebv_3d_err": null,
+    "ebv_los": 0.0234,
+    "ebv_los_source": "vetting_archive.dust.ebv_sf11_los",
+    "ebv_planck": null,
+    "ebv_sfd": null,
+    "ebv_star": 0.04137404580152671,
+    "ebv_star_source": "gaia_gspphot",
+    "heavy_dust": false,
+    "heavy_dust_threshold": 0.3,
+    "tolerance": 0.2
+  },
+  "note": "applied E(B-V)=0.041 [gaia_gspphot], line-of-sight=0.023, 3D at distance=n/a: consistent",
+  "source_evidence": {
+    "bytes": 495,
+    "path": "dossiers/3885323971121898880/evidence/vet_extinction.json",
+    "sha256": "059b1c4a63756720feb0e79d3fdec4e72ae8d993684baf30de752cadb65c7147"
+  },
+  "status": "pass"
+}

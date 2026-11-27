@@ -1,0 +1,53 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "optical_dips": {
+        "detrend_edge_zone_candidates": [
+          {
+            "btjd": 1926.3703,
+            "depth_qlp_detrended": 0.0017,
+            "depth_qlp_vs_interior": 0.0188,
+            "depth_tesscut_detrended": -0.0,
+            "depth_tesscut_vs_interior": 0.0327,
+            "edge_distance_days": 0.104,
+            "sector": 22
+          }
+        ],
+        "note": "No TESS dip event found by the detrend, but 1 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 22 BTJD 1926.370, 0.10 d from the edge (QLP/TESScut depth vs interior 0.0188/0.0327, detrended 0.002/-0.000); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it",
+        "status": "not_evaluated",
+        "tess_events": []
+      }
+    },
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0373,
+    "n_surveys": 2,
+    "signals": null,
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 1737,
+        "query_log": null,
+        "status": "ok",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 963,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "ok",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "optical_dips: No TESS dip event found by the detrend, but 1 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 22 BTJD 1926.370, 0.10 d from the edge (QLP/TESScut depth vs interior 0.0188/0.0327, detrended 0.002/-0.000); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

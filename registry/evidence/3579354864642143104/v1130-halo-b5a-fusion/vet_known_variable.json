@@ -1,0 +1,29 @@
+{
+  "check": "known_variable",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [
+      "https://mast.stsci.edu/api/v0/invoke"
+    ],
+    "sha256": []
+  },
+  "metrics": {
+    "gaia_phot_variable_flag": "NOT_AVAILABLE",
+    "periodic_eb_detected": false,
+    "rotation": {
+      "n_sectors_searched": 0,
+      "note": "no TESS sectors loaded (status=query_failed; ArchiveAccessError: GET https://mast.stsci.edu/api/v0/invoke failed after 3 attempt(s): ReadTimeout; ReadTimeout; ReadTimeout)"
+    },
+    "simbad_entry": true,
+    "simbad_query_status": "ok",
+    "simbad_type": "PM*"
+  },
+  "note": "SIMBAD type=PM*, periodic_EB_detected=False; Gaia phot_variable_flag=NOT_AVAILABLE",
+  "source_evidence": {
+    "bytes": 578,
+    "path": "runs/v1130-halo-b5a-ir_timedomain/vet_evidence/3579354864642143104/vet_known_variable.json",
+    "sha256": "50f3ef75ee2e8106787c150f2d2654d116b65daa3bb5282aa41fd123bd91033a"
+  },
+  "status": "pass"
+}

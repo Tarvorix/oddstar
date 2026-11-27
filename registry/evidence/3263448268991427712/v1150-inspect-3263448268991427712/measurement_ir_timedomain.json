@@ -1,0 +1,47 @@
+{
+  "caveats": [
+    "NEOWISE-R covers W1 (3.4um) and W2 (4.6um) only; W3/W4 have no post-2010 baseline."
+  ],
+  "channel": "ir_timedomain",
+  "epochs": [
+    "2014-2024"
+  ],
+  "extra": {
+    "search_status": "searched",
+    "search_status_detail": "18 NEOWISE visits"
+  },
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "score": {
+    "channel": "ir_timedomain",
+    "false_alarm_prob": 0.14245096308967858,
+    "feature_contributions": {
+      "chi2_w2": 1.6065469233341036,
+      "max_jump_snr": 1.9898199552975713,
+      "optical_chi2": 1.0,
+      "slope_snr": 3.89751491432954
+    },
+    "flagged": false,
+    "rank_score": 0.8463346102144722,
+    "raw_statistic": 3.89751491432954,
+    "source_id": "3263448268991427712",
+    "summary": "IR time-domain stat=3.90 (chi2_w2=1.61, optical_chi2=1.00)"
+  },
+  "source_id": "3263448268991427712",
+  "uncertainties": {
+    "chi2_w2": 0.2
+  },
+  "values": {
+    "chi2_w1": 0.6127734749449567,
+    "chi2_w2": 1.6065469233341036,
+    "color_change_mag": 0.07292770076416621,
+    "max_jump_snr": 1.9898199552975713,
+    "n_visits": 18.0,
+    "optical_chi2": 1.0,
+    "searched": 1.0,
+    "slope_snr": 3.89751491432954
+  }
+}

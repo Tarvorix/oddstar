@@ -1,0 +1,42 @@
+{
+  "caveats": [
+    "Requires multi-exposure repeatability and night-sky/stellar line checks."
+  ],
+  "channel": "spectral_lines",
+  "epochs": [
+    "multi-exposure"
+  ],
+  "extra": {
+    "search_status": "single_epoch"
+  },
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "score": {
+    "channel": "spectral_lines",
+    "false_alarm_prob": 0.5,
+    "feature_contributions": {
+      "max_residual_snr": 0.0,
+      "repeat_ratio": 0.0
+    },
+    "flagged": false,
+    "rank_score": 0.3010299956639812,
+    "raw_statistic": 0.0,
+    "source_id": "3885323971121898880",
+    "summary": "NOT SEARCHED (single_epoch): no pair of exposures to compare"
+  },
+  "source_id": "3885323971121898880",
+  "uncertainties": {
+    "max_residual_snr": 1.0
+  },
+  "values": {
+    "matched_sky": 0.0,
+    "matched_stellar": 0.0,
+    "max_residual_snr": 0.0,
+    "peak_wavelength_a": 0.0,
+    "repeat_ratio": 0.0,
+    "stellar_veto_enabled": 1.0
+  }
+}

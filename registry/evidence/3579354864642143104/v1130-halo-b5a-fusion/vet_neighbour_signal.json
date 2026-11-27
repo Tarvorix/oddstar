@@ -1,0 +1,60 @@
+{
+  "check": "neighbour_signal",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [
+      "https://mast.stsci.edu/api/v0/invoke"
+    ],
+    "sha256": []
+  },
+  "metrics": {
+    "neowise": {
+      "metrics": {
+        "measured_pull_arcsec": 0.3048,
+        "measured_pull_err_arcsec": 0.0534,
+        "median_residual_arcsec": 0.0544,
+        "n_visits": 22,
+        "pm_arcsec_yr": 0.3171,
+        "residual_per_w2_frac_arcsec": [
+          1.1403,
+          -1.2639
+        ],
+        "residual_trend_arcsec_yr": [
+          0.0032,
+          -0.0021
+        ],
+        "residual_w2_sigma": 8.06,
+        "scan_parity_offset_arcsec": [
+          -0.0037,
+          -0.001
+        ],
+        "star_offset_from_2010_arcsec_at_peak": 4.426,
+        "static_blend_frac": 0.0046,
+        "static_blend_frac_err": 0.0066,
+        "stationary_source_pull_predicted_arcsec": 0.0,
+        "track_arcsec": 3.313
+      },
+      "status": "fail"
+    },
+    "search_dip_gap": null,
+    "tess": {
+      "status": "not_evaluated"
+    },
+    "tess_gaia_neighbours": {
+      "query_log": [
+        "ok (0 sources)"
+      ],
+      "radius_arcsec": 42.0,
+      "sources": [],
+      "status": "ok"
+    }
+  },
+  "note": "TESS: no sectors loaded (status=query_failed; ArchiveAccessError: GET https://mast.stsci.edu/api/v0/invoke failed after 3 attempt(s): ReadTimeout; ReadTimeout; ReadTimeout) | NEOWISE: 22 visits, median PM-track residual 0.054\"; along-track residual trend implies a stationary flux share 0.005 +/- 0.007 over a 3.31\" track; residual-W2 dependence 8.1 sigma (0.305 +/- 0.053\" over the W2 range; a stationary source at the star's 2010.5 position carrying the variable flux would pull 0.000\"); blended stationary source: residual correlates with W2 flux (8.1 sigma, 0.305\" pull over the W2 range)",
+  "source_evidence": {
+    "bytes": 1697,
+    "path": "runs/v1130-halo-b5a-ir_timedomain/vet_evidence/3579354864642143104/vet_neighbour_signal.json",
+    "sha256": "8f2c1b37d7816b489fe01eeba698fea50a21f684d159a1c3b4bb0e698d69b412"
+  },
+  "status": "fail"
+}

@@ -1,0 +1,52 @@
+{
+  "check": "moving_object",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "frame_mjds": [
+      55232.827153,
+      55232.827281,
+      55232.959585,
+      55233.091889,
+      55233.224193,
+      55233.290409,
+      55233.356497,
+      55233.356625,
+      55233.422713,
+      55233.488929,
+      55233.555017,
+      55233.687449,
+      55233.819753
+    ],
+    "match_radius_arcsec": 15.0,
+    "matches": [],
+    "max_pos_err_arcsec": 30.0,
+    "observer": "C51",
+    "unconstrained_bodies": [],
+    "visits": [
+      {
+        "closest_approach_arcsec": 95.3,
+        "epoch_mjd": 55233.356497,
+        "frame_mjd_range": [
+          55232.827153,
+          55233.819753
+        ],
+        "n_bodies": 7,
+        "n_frames": 13,
+        "query_radius_arcsec": 1539.5,
+        "status": "ok"
+      }
+    ]
+  },
+  "note": "No known Solar System body within 15\" at any of 13 2010 frame epochs (1 SkyBoT visit queries, observer C51)",
+  "source_evidence": {
+    "bytes": 927,
+    "path": "dossiers/3263448268991427712/evidence/vet_moving_object.json",
+    "sha256": "a6dec37f8a5b417174c4258d20ce5041d28fc65663e75c913c57a86059c5639f"
+  },
+  "status": "pass"
+}

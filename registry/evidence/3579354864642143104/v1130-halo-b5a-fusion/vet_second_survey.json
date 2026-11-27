@@ -1,0 +1,121 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "ir_timedomain": {
+        "bands": [
+          {
+            "band": "g",
+            "correlation_tested": true,
+            "covered_from_jyear": 2024.21,
+            "covered_to_jyear": 2024.7,
+            "event_window_coverage_frac": 0.993,
+            "n_overlap_w2": 7,
+            "n_seasons": 8,
+            "pearson_r": -0.092,
+            "range_mag": 0.0287,
+            "range_sigma": 2.87,
+            "response": "none",
+            "seasons": [
+              [
+                2017,
+                -0.002,
+                0.0056
+              ],
+              [
+                2018,
+                -0.0021,
+                0.0057
+              ],
+              [
+                2019,
+                -0.0123,
+                0.0064
+              ],
+              [
+                2020,
+                -0.0038,
+                0.0067
+              ],
+              [
+                2021,
+                0.0122,
+                0.0062
+              ],
+              [
+                2022,
+                0.0164,
+                0.0077
+              ],
+              [
+                2023,
+                0.002,
+                0.0075
+              ],
+              [
+                2024,
+                -0.0065,
+                0.0154
+              ]
+            ],
+            "significant_change": false,
+            "slope_dopt_dw2": -0.0232,
+            "slope_err": 0.1489,
+            "survey": "ASAS-SN",
+            "w2_range_mag_at_seasons": 0.0894
+          }
+        ],
+        "event_window_jyear": "2024.2-2024.7",
+        "event_window_mjd": [
+          60387.1,
+          60567.1
+        ],
+        "ir_variation": {
+          "active": true,
+          "chi2_w1": 0.41,
+          "chi2_w2": 4.03,
+          "jump_snr": 5.91,
+          "n_visits": 22,
+          "slope_snr": 4.35,
+          "usable": true
+        },
+        "note": "IR event window 2024.2-2024.7 (ASAS-SN V: no season overlapping; ASAS-SN g covers 2024.2-2024.7 (99%); ZTF zg: no season overlapping; ZTF zr: no season overlapping): optical_response=none - no seasonal optical change at >= 5 sigma: ASAS-SN g range 0.029 mag (2.9 sigma), r=-0.09 vs W2, dOpt/dW2=-0.023+/-0.149 [none]",
+        "optical_response": "none",
+        "status": "pass"
+      }
+    },
+    "max_seasonal_range_mag": 0.0299,
+    "n_surveys": 2,
+    "optical_response": "none",
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 1188,
+        "query_log": null,
+        "status": "ok",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 256,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "ok",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "ir_timedomain: IR event window 2024.2-2024.7 (ASAS-SN V: no season overlapping; ASAS-SN g covers 2024.2-2024.7 (99%); ZTF zg: no season overlapping; ZTF zr: no season overlapping): optical_response=none - no seasonal optical change at >= 5 sigma: ASAS-SN g range 0.029 mag (2.9 sigma), r=-0.09 vs W2, dOpt/dW2=-0.023+/-0.149 [none]",
+  "source_evidence": {
+    "bytes": 3163,
+    "path": "runs/v1130-halo-b5a-ir_timedomain/vet_evidence/3579354864642143104/vet_second_survey.json",
+    "sha256": "c5fe02d1b50c87d10dbca257bff840700625befdc1e0d4d5b56f366672ad0ea3"
+  },
+  "status": "pass"
+}

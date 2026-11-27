@@ -1,0 +1,70 @@
+{
+  "record_version": 1,
+  "run_id": "v1150-halo-b5a-underluminous",
+  "searches": [
+    {
+      "certificate": "validation/certificates/underluminous-dr3-19e3c9ace4ff.json",
+      "channel": "underluminous",
+      "config_hash": "19e3c9ace4ff",
+      "cuts": [
+        {
+          "count_after": 1000,
+          "count_before": 1000,
+          "cut_name": "gaia_halo_live",
+          "description": "Live Gaia DR3 x AllWISE x 2MASS region='halo' (n=1000, after_random_index=679111607)"
+        }
+      ],
+      "flagged": [
+        {
+          "false_alarm_prob": 8.593817889415145e-07,
+          "rank_score": 6.033687310171453,
+          "raw_statistic": 4.769075995769755,
+          "source_id": "1667320155577453568",
+          "summary": "Underluminous dM=3.66 mag (4.77 sigma, ext_on=1)"
+        }
+      ],
+      "gaia_release": "dr3",
+      "git_commit": "75f2e4f6bede132977e4d7dcb3ddc915c71d620a",
+      "n_flagged": 1,
+      "n_searched": 1000,
+      "sample": {
+        "file": "samples/a13133c074f3bfef.json",
+        "n": 1000,
+        "source_ids_sha256": "a13133c074f3bfef10371048322a5c25c8a8ffed3c0e1660afd8255c185eb06a"
+      },
+      "search_payload_sha256": "a758779f675a1de16bccb7eb24a6adb7c57c2833dd56dd7b3d9c892fedb51184",
+      "seed": 20261116,
+      "vetting": {
+        "1667320155577453568": [
+          {
+            "check": "astrometry",
+            "note": "RUWE=0.99, parallax_SNR=1119.0, NSS=0",
+            "status": "pass"
+          },
+          {
+            "check": "extinction",
+            "note": "applied E(B-V)=0.044 [gaia_gspphot], line-of-sight=0.014, 3D at distance=n/a: consistent",
+            "status": "pass"
+          },
+          {
+            "check": "metallicity",
+            "note": "[Fe/H]=-1.5089 dex (subdwarf below -1.0), SIMBAD type=PM* (metal-poor subdwarf locus)",
+            "status": "fail"
+          },
+          {
+            "check": "parameter_agreement",
+            "note": "Missing input: independent spectroscopic Teff (live teff_spec_k is a copy of Gaia GSP-Phot Teff)",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "companion",
+            "note": "Missing input: galex_uv_excess_mag (galex query)",
+            "status": "not_evaluated"
+          }
+        ]
+      },
+      "vetting_payload_sha256": "2e68adc23a1cace18629c0305881fc75a71f4d232ebba1bebf4217e30b9080ce"
+    }
+  ],
+  "timestamp_utc": "2026-11-27T16:47:04.736520+00:00"
+}

@@ -1,0 +1,567 @@
+{
+  "config_hash": "19e3c9ace4ff",
+  "config_hash_full": "19e3c9ace4ffeeead943262bab5187f962689ddee79c93b3afb402217739a70a",
+  "files": [
+    {
+      "bytes": 2069,
+      "channel": "generic_outlier",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_generic_outlier.json",
+      "sha256": "e3618ed367dbb7e8236556841b4ce7395065091e3c21fc3aa71cea1556b19898"
+    },
+    {
+      "bytes": 5208,
+      "channel": "ir_excess",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_ir_excess.json",
+      "sha256": "0cdd4d4407b788e286fffe575e71d4f68a332a767e544c192d46486f7346b7c5"
+    },
+    {
+      "bytes": 1212,
+      "channel": "ir_timedomain",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_ir_timedomain.json",
+      "sha256": "d16e5387af52c2fd4c9f81a0409d8d5205e2440cbb912ba26b5f207cda3c256d"
+    },
+    {
+      "bytes": 1239,
+      "channel": "optical_dips",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_optical_dips.json",
+      "sha256": "9a01ab246a66c69bb46e92594f280c2d19487628429f045846ffab3cf2cf6e60"
+    },
+    {
+      "bytes": 967,
+      "channel": "spectral_lines",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_spectral_lines.json",
+      "sha256": "8582dd8a700824f0297cf733c94892c2d0e04b5bbb5b99dde3c49d6f6c0679c2"
+    },
+    {
+      "bytes": 1406,
+      "channel": "underluminous",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_underluminous.json",
+      "sha256": "046d8cc46b83e31a8e5e02190580924f6bea3d329f202dcdcc3913c1459eb273"
+    },
+    {
+      "bytes": 1159,
+      "channel": "vanishing",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_vanishing.json",
+      "sha256": "73558e4efa0818e1b5bb101c24ef55b4cceeec3d5affd420814fac51fa8ea7aa"
+    },
+    {
+      "bytes": 486,
+      "channel": null,
+      "check": "astrometry",
+      "kind": "vetting",
+      "path": "vet_astrometry.json",
+      "sha256": "7f13231286f7abeceb8412bd8365a6b19ef53f7bf06faecc8fdac7f40ce4ccde"
+    },
+    {
+      "bytes": 441,
+      "channel": null,
+      "check": "binary",
+      "kind": "vetting",
+      "path": "vet_binary.json",
+      "sha256": "b9a4fe613f57941b929a68d99340ca8079511b77f09006ec44cad5b85c4e9fbb"
+    },
+    {
+      "bytes": 557,
+      "channel": null,
+      "check": "blend_split",
+      "kind": "vetting",
+      "path": "vet_blend_split.json",
+      "sha256": "09c0e380835019718da5693dd8827cdcc0cdd75f3326c932f832817d843b7203"
+    },
+    {
+      "bytes": 1246,
+      "channel": null,
+      "check": "centroid_offset",
+      "kind": "vetting",
+      "path": "vet_centroid_offset.json",
+      "sha256": "8dffad0bc9fdbf9fcb96687bafefdd15865752fc5765e25545c6c70dd9797967"
+    },
+    {
+      "bytes": 1761,
+      "channel": null,
+      "check": "chance_alignment",
+      "kind": "vetting",
+      "path": "vet_chance_alignment.json",
+      "sha256": "99b0c44e5ffecac15c1f1a6f8a6e077daab361680c59899e71880b833e1b6d90"
+    },
+    {
+      "bytes": 790,
+      "channel": null,
+      "check": "cirrus",
+      "kind": "vetting",
+      "path": "vet_cirrus.json",
+      "sha256": "cd08afca129b9e0ebed1ba0f78bb56e368d12a668b34a3ed44a60c41ea0257ba"
+    },
+    {
+      "bytes": 318,
+      "channel": null,
+      "check": "companion",
+      "kind": "vetting",
+      "path": "vet_companion.json",
+      "sha256": "bca9c6493a481b8edba9353c0f138eefa8ac27ef86f9a37bffe689f181e44179"
+    },
+    {
+      "bytes": 593,
+      "channel": null,
+      "check": "cosmic_ray",
+      "kind": "vetting",
+      "path": "vet_cosmic_ray.json",
+      "sha256": "0caa70a656fc7f1a9aca379b3e4f509e22605eec4baa2b07e6150bba7a7779c0"
+    },
+    {
+      "bytes": 1057,
+      "channel": null,
+      "check": "deep_imaging",
+      "kind": "vetting",
+      "path": "vet_deep_imaging.json",
+      "sha256": "4c7ae20300bd38155995e0156fce5f94a0e811bc02a199a000b1c943b9aee331"
+    },
+    {
+      "bytes": 753,
+      "channel": null,
+      "check": "depth",
+      "kind": "vetting",
+      "path": "vet_depth.json",
+      "sha256": "6309a74c875efbcc5089c9e0aa5e00c633b7a268000d42bfc912d5bc7cbd3cb9"
+    },
+    {
+      "bytes": 533,
+      "channel": null,
+      "check": "detector",
+      "kind": "vetting",
+      "path": "vet_detector.json",
+      "sha256": "d69945d7ae7654dd72f3194ffe9b1008eeee6b4114d24072739b797ac670908e"
+    },
+    {
+      "bytes": 589,
+      "channel": null,
+      "check": "evolved",
+      "kind": "vetting",
+      "path": "vet_evolved.json",
+      "sha256": "add0342411e7002ecaaa5294d393d9c37e39404401c07e868acebcea8f013a05"
+    },
+    {
+      "bytes": 794,
+      "channel": null,
+      "check": "extinction",
+      "kind": "vetting",
+      "path": "vet_extinction.json",
+      "sha256": "23da51e773c9fb47f514144c6ea72c073410dec6c3ee27ff4a5359308e90eafc"
+    },
+    {
+      "bytes": 816,
+      "channel": null,
+      "check": "extragalactic_colours",
+      "kind": "vetting",
+      "path": "vet_extragalactic_colours.json",
+      "sha256": "2eb60fc58399088d83340c742085f098139aae92e7fc05c734dbb51104dd8c0c"
+    },
+    {
+      "bytes": 773,
+      "channel": null,
+      "check": "known_variable",
+      "kind": "vetting",
+      "path": "vet_known_variable.json",
+      "sha256": "051809ff7d3489adcaa59b589f0751ac7968c16a1cd5b526e52bad5145559a59"
+    },
+    {
+      "bytes": 595,
+      "channel": null,
+      "check": "metallicity",
+      "kind": "vetting",
+      "path": "vet_metallicity.json",
+      "sha256": "d5ab492080af393cedc844ef96f0feb40351af234bf86448d2b4ae4421c9ebd5"
+    },
+    {
+      "bytes": 2097,
+      "channel": null,
+      "check": "moving_object",
+      "kind": "vetting",
+      "path": "vet_moving_object.json",
+      "sha256": "b6667f749c6e12281cd065357651672b55f8648b185cfe48960a3d357d3d8fc0"
+    },
+    {
+      "bytes": 4006,
+      "channel": null,
+      "check": "neighbour_signal",
+      "kind": "vetting",
+      "path": "vet_neighbour_signal.json",
+      "sha256": "a56795ad784cfe56f7649d53ae32cda3cf79863b1db912197ce3245912483880"
+    },
+    {
+      "bytes": 603,
+      "channel": null,
+      "check": "neighbours",
+      "kind": "vetting",
+      "path": "vet_neighbours.json",
+      "sha256": "741f9eda0d7498359bc0fc03c7bc7b9a0c1b8b6d7211669a68adb6dcf1ebce7b"
+    },
+    {
+      "bytes": 376,
+      "channel": null,
+      "check": "parameter_agreement",
+      "kind": "vetting",
+      "path": "vet_parameter_agreement.json",
+      "sha256": "e0a49619261714b4e0b561dd03ad9340f3268f716bfbc1bee4be13d22a4f424e"
+    },
+    {
+      "bytes": 9331,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement.json",
+      "sha256": "d51d5174d6ca45a50d2f2fde95aef46aa070b42598861a274429c8143bc67672"
+    },
+    {
+      "bytes": 591,
+      "channel": null,
+      "check": "plate_defect",
+      "kind": "vetting",
+      "path": "vet_plate_defect.json",
+      "sha256": "dee253b7ff4077be0d03cb5e18666e4c620c9ba63bcfe5e64c4d77f81344a816"
+    },
+    {
+      "bytes": 1361,
+      "channel": null,
+      "check": "proper_motion",
+      "kind": "vetting",
+      "path": "vet_proper_motion.json",
+      "sha256": "a5dd1972668fcb30106f109a50a9330baf69b5d78d50867f59ea2b4918a58da0"
+    },
+    {
+      "bytes": 548,
+      "channel": null,
+      "check": "radio_counterpart",
+      "kind": "vetting",
+      "path": "vet_radio_counterpart.json",
+      "sha256": "f59fd26e88227da80ccaac447ca860c7762846333df77b8f29ab9daa6cbbc9c9"
+    },
+    {
+      "bytes": 503,
+      "channel": null,
+      "check": "repeat",
+      "kind": "vetting",
+      "path": "vet_repeat.json",
+      "sha256": "50f768ed826eca0ac8ab112727379e05e443314605c15f6fcb85c81a6f37fb96"
+    },
+    {
+      "bytes": 481,
+      "channel": null,
+      "check": "second_instrument",
+      "kind": "vetting",
+      "path": "vet_second_instrument.json",
+      "sha256": "d754b3c6aebedc665e295f853feeb4bf123bbcf1b37ee072c8b79d318bb64ed8"
+    },
+    {
+      "bytes": 1991,
+      "channel": null,
+      "check": "second_survey",
+      "kind": "vetting",
+      "path": "vet_second_survey.json",
+      "sha256": "57edf2c8b760fb63c17deb4a51d20e7bc587f764b1a25729a401de7298eefcbb"
+    },
+    {
+      "bytes": 550,
+      "channel": null,
+      "check": "single_frames",
+      "kind": "vetting",
+      "path": "vet_single_frames.json",
+      "sha256": "6f5a9657adabbedf60916b06089a72a796b24233e308a7b3aaf9e82afbc6924e"
+    },
+    {
+      "bytes": 591,
+      "channel": null,
+      "check": "sky_line",
+      "kind": "vetting",
+      "path": "vet_sky_line.json",
+      "sha256": "e91f7ef07bc9ec9859d7470980e18f79c6674e0adee9b9d47aae1b3d2b6ce2a7"
+    },
+    {
+      "bytes": 468,
+      "channel": null,
+      "check": "spherex_colours",
+      "kind": "vetting",
+      "path": "vet_spherex_colours.json",
+      "sha256": "df6d868b1d41f9019ae0c8c5e5b3a0b2933c6f8555b8de516a2afdad6222d6f4"
+    },
+    {
+      "bytes": 1000,
+      "channel": null,
+      "check": "sso_crossing",
+      "kind": "vetting",
+      "path": "vet_sso_crossing.json",
+      "sha256": "0e47f913b48bac330ddbc7600b2c258f4f0b132d240b987631650831525ca2ed"
+    },
+    {
+      "bytes": 537,
+      "channel": null,
+      "check": "sso_plate",
+      "kind": "vetting",
+      "path": "vet_sso_plate.json",
+      "sha256": "bd8f20e6aa96e64a98606e817e96c17f8d3c00f5efe348776010003319b77426"
+    },
+    {
+      "bytes": 599,
+      "channel": null,
+      "check": "stellar_emission",
+      "kind": "vetting",
+      "path": "vet_stellar_emission.json",
+      "sha256": "4f11c2e0697c9d809607d43c0088ebd6695bc534df68a3b347c459fee6300dee"
+    },
+    {
+      "bytes": 4098,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "c92a526568a3351d0af22748b6fceea8e73a230c401a33938c67a6b3df6b06a1"
+    },
+    {
+      "bytes": 2285,
+      "channel": null,
+      "check": "vision_rubric",
+      "kind": "vetting",
+      "path": "vet_vision_rubric.json",
+      "sha256": "47a9b5fa0a63a1b216281fcc7d8daa0e836e06af6fa949cb66a3e4362800454a"
+    },
+    {
+      "bytes": 615,
+      "channel": null,
+      "check": "wise_quality",
+      "kind": "vetting",
+      "path": "vet_wise_quality.json",
+      "sha256": "597e88b09aef2700469ceaef2113312d57410f8b71b66e098eee465447aee56b"
+    },
+    {
+      "bytes": 672,
+      "channel": null,
+      "check": "xmatch_integrity",
+      "kind": "vetting",
+      "path": "vet_xmatch_integrity.json",
+      "sha256": "208e8cca29cc648f982ffb60bac33c87c788dfe7f0efe1d80df4167ee8890e0c"
+    },
+    {
+      "bytes": 2017,
+      "channel": null,
+      "check": "youth",
+      "kind": "vetting",
+      "path": "vet_youth.json",
+      "sha256": "cab1fa71fde81aee3b878f228f49aa294b92d65ab263ef721bd13006b2580cc8"
+    }
+  ],
+  "flagged_channels": [],
+  "git_commit": "75f2e4f6bede132977e4d7dcb3ddc915c71d620a",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1150-inspect-3885323971121898880",
+  "scope": "full",
+  "source_id": "3885323971121898880",
+  "tier": "Explained",
+  "timestamp_utc": "2026-11-27T17:46:15.506928+00:00",
+  "vetting": [
+    {
+      "check": "astrometry",
+      "evidence": "vet_astrometry.json",
+      "status": "pass"
+    },
+    {
+      "check": "binary",
+      "evidence": "vet_binary.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "blend_split",
+      "evidence": "vet_blend_split.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "centroid_offset",
+      "evidence": "vet_centroid_offset.json",
+      "status": "fail"
+    },
+    {
+      "check": "chance_alignment",
+      "evidence": "vet_chance_alignment.json",
+      "status": "pass"
+    },
+    {
+      "check": "cirrus",
+      "evidence": "vet_cirrus.json",
+      "status": "pass"
+    },
+    {
+      "check": "companion",
+      "evidence": "vet_companion.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "cosmic_ray",
+      "evidence": "vet_cosmic_ray.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "deep_imaging",
+      "evidence": "vet_deep_imaging.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "depth",
+      "evidence": "vet_depth.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "detector",
+      "evidence": "vet_detector.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "evolved",
+      "evidence": "vet_evolved.json",
+      "status": "pass"
+    },
+    {
+      "check": "extinction",
+      "evidence": "vet_extinction.json",
+      "status": "pass"
+    },
+    {
+      "check": "extragalactic_colours",
+      "evidence": "vet_extragalactic_colours.json",
+      "status": "pass"
+    },
+    {
+      "check": "known_variable",
+      "evidence": "vet_known_variable.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "metallicity",
+      "evidence": "vet_metallicity.json",
+      "status": "pass"
+    },
+    {
+      "check": "moving_object",
+      "evidence": "vet_moving_object.json",
+      "status": "pass"
+    },
+    {
+      "check": "neighbour_signal",
+      "evidence": "vet_neighbour_signal.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "neighbours",
+      "evidence": "vet_neighbours.json",
+      "status": "pass"
+    },
+    {
+      "check": "parameter_agreement",
+      "evidence": "vet_parameter_agreement.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "plate_defect",
+      "evidence": "vet_plate_defect.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "proper_motion",
+      "evidence": "vet_proper_motion.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "radio_counterpart",
+      "evidence": "vet_radio_counterpart.json",
+      "status": "pass"
+    },
+    {
+      "check": "repeat",
+      "evidence": "vet_repeat.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "second_instrument",
+      "evidence": "vet_second_instrument.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "second_survey",
+      "evidence": "vet_second_survey.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "single_frames",
+      "evidence": "vet_single_frames.json",
+      "status": "fail"
+    },
+    {
+      "check": "sky_line",
+      "evidence": "vet_sky_line.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "spherex_colours",
+      "evidence": "vet_spherex_colours.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "sso_crossing",
+      "evidence": "vet_sso_crossing.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "sso_plate",
+      "evidence": "vet_sso_plate.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "stellar_emission",
+      "evidence": "vet_stellar_emission.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "vision_rubric",
+      "evidence": "vet_vision_rubric.json",
+      "status": "fail"
+    },
+    {
+      "check": "wise_quality",
+      "evidence": "vet_wise_quality.json",
+      "status": "fail"
+    },
+    {
+      "check": "xmatch_integrity",
+      "evidence": "vet_xmatch_integrity.json",
+      "status": "pass"
+    },
+    {
+      "check": "youth",
+      "evidence": "vet_youth.json",
+      "status": "not_evaluated"
+    }
+  ]
+}

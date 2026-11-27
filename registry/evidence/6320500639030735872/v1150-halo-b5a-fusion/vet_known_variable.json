@@ -1,0 +1,59 @@
+{
+  "check": "known_variable",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "gaia_phot_variable_flag": "NOT_AVAILABLE",
+    "periodic_eb_detected": false,
+    "rotation": {
+      "best_fap": 5.779e-46,
+      "fap_max": 0.001,
+      "n_sectors_consistent": 1,
+      "n_sectors_detected": 1,
+      "n_sectors_searched": 2,
+      "period_days": 13.0
+    },
+    "simbad_entry": true,
+    "simbad_query_status": "ok",
+    "simbad_type": "PM*",
+    "tess_period_search": [
+      {
+        "amplitude_5_95_frac": 0.04952,
+        "bls_depth": 0.0296,
+        "bls_n_eclipses": 1,
+        "bls_n_predicted": 2,
+        "bls_period_days": 7.6382,
+        "bls_snr": 2.27,
+        "ls_fap": 0.7114,
+        "ls_period_days": 2.1141,
+        "ls_power": 0.0367,
+        "periodic_eb": false,
+        "sector": 51
+      },
+      {
+        "amplitude_5_95_frac": 0.05698,
+        "bls_depth": 0.0053,
+        "bls_n_eclipses": 10,
+        "bls_n_predicted": 18,
+        "bls_period_days": 0.9809,
+        "bls_snr": 4.58,
+        "ls_fap": 5.779e-46,
+        "ls_period_days": 13.0,
+        "ls_power": 0.2413,
+        "periodic_eb": false,
+        "sector": 91
+      }
+    ]
+  },
+  "note": "SIMBAD type=PM*, periodic_EB_detected=False; rotation/spot modulation candidate P=13.000 d (best FAP 5.8e-46, 1/2 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NOT_AVAILABLE",
+  "source_evidence": {
+    "bytes": 1370,
+    "path": "runs/v1150-halo-b5a-optical_dips/vet_evidence/6320500639030735872/vet_known_variable.json",
+    "sha256": "c5631e76570d1c3d380ea344faadb5f4fcc650a9e26ba36965b26df03dbe0610"
+  },
+  "status": "pass"
+}

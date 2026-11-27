@@ -1,0 +1,116 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 2.15,
+        "ensemble_w2_amp_mag": 0.0386,
+        "n_comparison_stars": 10,
+        "n_visits": 20,
+        "target_ensemble_pearson_r": 0.478,
+        "target_variation": {
+          "active": false,
+          "chi2_w1": 0.41,
+          "chi2_w2": 0.46,
+          "jump_snr": 1.14,
+          "n_visits": 20,
+          "slope_snr": 0.53,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.0695
+      },
+      "status": "pass"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_gap": null,
+    "signals": null,
+    "tess": {
+      "detrend_edge_zone_candidates": [
+        {
+          "btjd": 1926.3703,
+          "depth_qlp_detrended": 0.0017,
+          "depth_qlp_vs_interior": 0.0188,
+          "depth_tesscut_detrended": -0.0,
+          "depth_tesscut_vs_interior": 0.0327,
+          "edge_distance_days": 0.104,
+          "sector": 22
+        }
+      ],
+      "edge_blocked": true,
+      "events": [
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.016641,
+          "bkg_excess_sigma": 0.29,
+          "bkg_flag": false,
+          "btjd": 1905.6184,
+          "centroid_jump_px": 0.0044,
+          "centroid_jump_sigma": 2.82,
+          "deepest_coincident": true,
+          "depth": 0.001,
+          "edge_distance_days": 4.373,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 22
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.191793,
+          "bkg_excess_sigma": 1.02,
+          "bkg_flag": false,
+          "btjd": 2528.523,
+          "centroid_jump_px": 0.0066,
+          "centroid_jump_sigma": 2.98,
+          "deepest_coincident": true,
+          "depth": 0.0009,
+          "edge_distance_days": 2.112,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 45
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.767844,
+          "bkg_excess_sigma": 12.13,
+          "bkg_flag": true,
+          "btjd": 2553.1036,
+          "centroid_jump_px": 0.0043,
+          "centroid_jump_sigma": 2.25,
+          "deepest_coincident": true,
+          "depth": 0.0013,
+          "edge_distance_days": 0.113,
+          "edge_flag": true,
+          "jump_flag": false,
+          "sector": 46
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.025211,
+          "bkg_excess_sigma": 0.23,
+          "bkg_flag": false,
+          "btjd": 3266.112,
+          "centroid_jump_px": 0.0052,
+          "centroid_jump_sigma": 2.99,
+          "deepest_coincident": true,
+          "depth": 0.0035,
+          "edge_distance_days": 4.615,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 72
+        }
+      ],
+      "n_sectors": 4,
+      "status": "not_evaluated"
+    }
+  },
+  "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: 0 event bin(s) above 0.030 in 4 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event); 1 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 22 BTJD 1926.370, 0.10 d from the edge (QLP/TESScut depth vs interior 0.0188/0.0327, detrended 0.002/-0.000); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.039 mag (reduced chi2 2.15) vs target 0.069 mag, r=0.478; target W2 shows no significant variation to attribute",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

@@ -1,0 +1,54 @@
+{
+  "check": "sso_crossing",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "detrend_edge_zone_candidates": {
+      "_reduced": "array",
+      "head": [
+        {
+          "btjd": 2144.743,
+          "depth_qlp_detrended": -0.0013,
+          "depth_qlp_vs_interior": 0.0301,
+          "depth_tesscut_detrended": -0.0005,
+          "depth_tesscut_vs_interior": 0.0628,
+          "edge_distance_days": 0.109,
+          "sector": 31
+        },
+        {
+          "btjd": 2144.9999,
+          "depth_qlp_detrended": 0.0001,
+          "depth_qlp_vs_interior": 0.0275,
+          "depth_tesscut_detrended": 0.0007,
+          "depth_tesscut_vs_interior": 0.0578,
+          "edge_distance_days": 0.366,
+          "sector": 31
+        },
+        {
+          "btjd": 2145.2481,
+          "depth_qlp_detrended": -0.0014,
+          "depth_qlp_vs_interior": 0.0227,
+          "depth_tesscut_detrended": -0.0001,
+          "depth_tesscut_vs_interior": 0.0507,
+          "edge_distance_days": 0.614,
+          "sector": 31
+        }
+      ],
+      "length": 15,
+      "n_scalars": 105,
+      "sha256": "3a4cbea3407f78f8e8302df45f75c0c4064a53efe39a76a7a803108b5e276952",
+      "shape": [
+        15
+      ]
+    },
+    "events": [],
+    "n_sectors": 1
+  },
+  "note": "No dip event above threshold (0.030) found by the detrend in 1 TESS sector(s), but 15 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 31 BTJD 2144.743, 0.11 d from the edge (QLP/TESScut depth vs interior 0.0301/0.0628, detrended -0.001/-0.001); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

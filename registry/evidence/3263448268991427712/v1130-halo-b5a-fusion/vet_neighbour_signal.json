@@ -1,0 +1,83 @@
+{
+  "check": "neighbour_signal",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [
+      "https://mast.stsci.edu/api/v0/invoke"
+    ],
+    "sha256": []
+  },
+  "metrics": {
+    "neowise": {
+      "metrics": {
+        "measured_pull_arcsec": 0.0478,
+        "measured_pull_err_arcsec": 0.0584,
+        "median_residual_arcsec": 0.1268,
+        "n_visits": 21,
+        "pm_arcsec_yr": 0.0713,
+        "residual_per_w2_frac_arcsec": [
+          -0.0166,
+          0.3714
+        ],
+        "residual_trend_arcsec_yr": [
+          -0.0022,
+          0.0012
+        ],
+        "residual_w2_sigma": 1.12,
+        "scan_parity_offset_arcsec": [
+          -0.0187,
+          0.009
+        ],
+        "star_offset_from_2010_arcsec_at_peak": 0.436,
+        "static_blend_frac": 0.0196,
+        "static_blend_frac_err": 0.0436,
+        "stationary_source_pull_predicted_arcsec": 0.0519,
+        "track_arcsec": 0.71
+      },
+      "status": "pass"
+    },
+    "search_dip_gap": null,
+    "tess": {
+      "status": "not_evaluated"
+    },
+    "tess_gaia_neighbours": {
+      "query_log": [
+        "ok (2 sources)"
+      ],
+      "radius_arcsec": 42.0,
+      "sources": [
+        {
+          "dec_deg": -0.8070314005073229,
+          "flux_ratio": 0.00935,
+          "g_mag": 19.939873,
+          "id": "Gaia DR3 3263448230337912704",
+          "pmdec": -2.956180914070645,
+          "pmra": 0.682717100675439,
+          "ra_deg": 54.886949397908964,
+          "rp_mag": 18.364887,
+          "sep_arcsec": 26.47
+        },
+        {
+          "dec_deg": -0.8067355463920969,
+          "flux_ratio": 2.38351,
+          "g_mag": 13.295257,
+          "id": "Gaia DR3 3263448234631689856",
+          "pmdec": 0.8858620035100518,
+          "pmra": -4.659312244684354,
+          "ra_deg": 54.886003152323134,
+          "rp_mag": 12.348654,
+          "sep_arcsec": 27.58
+        }
+      ],
+      "status": "ok"
+    }
+  },
+  "note": "TESS: no sectors loaded (status=query_failed; ArchiveAccessError: GET https://mast.stsci.edu/api/v0/invoke failed after 3 attempt(s): ReadTimeout; ReadTimeout; ReadTimeout) | NEOWISE: 21 visits, median PM-track residual 0.127\"; along-track residual trend implies a stationary flux share 0.020 +/- 0.044 over a 0.71\" track; residual-W2 dependence 1.1 sigma (0.048 +/- 0.058\" over the W2 range; a stationary source at the star's 2010.5 position carrying the variable flux would pull 0.052\")",
+  "source_evidence": {
+    "bytes": 2302,
+    "path": "runs/v1130-halo-b5a-ir_timedomain/vet_evidence/3263448268991427712/vet_neighbour_signal.json",
+    "sha256": "56cd2787228a77ad9ec74c66bf80f0c04fb71f1c10334af239d518c5610c32d8"
+  },
+  "status": "pass"
+}

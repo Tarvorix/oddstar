@@ -1,0 +1,471 @@
+{
+  "record_version": 1,
+  "run_id": "v1150-halo-b5a-ir_timedomain",
+  "searches": [
+    {
+      "certificate": "validation/certificates/ir_timedomain-dr3-19e3c9ace4ff.json",
+      "channel": "ir_timedomain",
+      "config_hash": "19e3c9ace4ff",
+      "coverage": {
+        "n_failed": 0,
+        "n_input": 1000,
+        "n_insufficient_visits": 1,
+        "n_near_bright_star": null,
+        "n_no_comparison": null,
+        "n_no_coverage": 3,
+        "n_no_light_curve": null,
+        "n_no_plate_record": null,
+        "n_no_spectrum": null,
+        "n_not_downloaded": null,
+        "n_not_fetched": 0,
+        "n_not_searched": 4,
+        "n_searched": 996,
+        "n_single_epoch": null,
+        "n_too_faint": null
+      },
+      "cuts": [
+        {
+          "count_after": 1000,
+          "count_before": 1000,
+          "cut_name": "gaia_halo_live",
+          "description": "Live Gaia DR3 x AllWISE x 2MASS region='halo' (n=1000, after_random_index=679111607)"
+        }
+      ],
+      "flagged": [
+        {
+          "false_alarm_prob": 0.006211566726034846,
+          "rank_score": 0.9312675425594035,
+          "raw_statistic": 4.288645522172961,
+          "source_id": "2477646069036050688",
+          "summary": "IR time-domain stat=4.29 (chi2_w2=1.92, optical_chi2=1.00)"
+        },
+        {
+          "false_alarm_prob": 1.4229286043011e-10,
+          "rank_score": 3.3392470939199046,
+          "raw_statistic": 15.377801160567321,
+          "source_id": "2719632360513022080",
+          "summary": "IR time-domain stat=15.38 (chi2_w2=15.38, optical_chi2=1.00)"
+        },
+        {
+          "false_alarm_prob": 0.002923109755435005,
+          "rank_score": 1.0992565032512964,
+          "raw_statistic": 5.062263275526392,
+          "source_id": "3264098320880651008",
+          "summary": "IR time-domain stat=5.06 (chi2_w2=3.74, optical_chi2=1.00)"
+        },
+        {
+          "false_alarm_prob": 0.006113281333050204,
+          "rank_score": 0.9362883961592219,
+          "raw_statistic": 4.3117674074790555,
+          "source_id": "3460417771288683392",
+          "summary": "IR time-domain stat=4.31 (chi2_w2=1.89, optical_chi2=1.00)"
+        },
+        {
+          "false_alarm_prob": 0.006446459703036351,
+          "rank_score": 0.9192681679490341,
+          "raw_statistic": 4.233386359966786,
+          "source_id": "3626864143602936960",
+          "summary": "IR time-domain stat=4.23 (chi2_w2=1.55, optical_chi2=1.00)"
+        },
+        {
+          "false_alarm_prob": 6.380073580701183e-10,
+          "rank_score": 2.692742376428919,
+          "raw_statistic": 12.40053691047718,
+          "source_id": "3732696398384550400",
+          "summary": "IR time-domain stat=12.40 (chi2_w2=0.39, optical_chi2=1.00)"
+        },
+        {
+          "false_alarm_prob": 3.867050005345577e-05,
+          "rank_score": 1.4452542485491657,
+          "raw_statistic": 6.655641776591241,
+          "source_id": "3938100013861090304",
+          "summary": "IR time-domain stat=6.66 (chi2_w2=0.43, optical_chi2=1.00)"
+        },
+        {
+          "false_alarm_prob": 0.004086865648949742,
+          "rank_score": 1.0398066929608045,
+          "raw_statistic": 4.788486781613971,
+          "source_id": "5033098180763728768",
+          "summary": "IR time-domain stat=4.79 (chi2_w2=1.96, optical_chi2=1.00)"
+        },
+        {
+          "false_alarm_prob": 5.101681914947753e-10,
+          "rank_score": 2.8594686365333697,
+          "raw_statistic": 13.168339712731493,
+          "source_id": "5282302663000561408",
+          "summary": "IR time-domain stat=13.17 (chi2_w2=4.04, optical_chi2=1.00)"
+        }
+      ],
+      "gaia_release": "dr3",
+      "git_commit": "75f2e4f6bede132977e4d7dcb3ddc915c71d620a",
+      "n_flagged": 9,
+      "n_searched": 996,
+      "neowise_fetch": {
+        "elapsed_s": 2.918,
+        "failed_ids": [],
+        "max_attempts": 3,
+        "n_cache_hits": 1000,
+        "n_failed": 0,
+        "n_from_vetting_enrichment": 0,
+        "n_input": 1000,
+        "n_network_requests": 0,
+        "n_no_coverage": 3,
+        "n_not_fetched": 0,
+        "n_ok": 997,
+        "n_requested": 1000,
+        "rate_limit_rps": 2.0,
+        "workers": 4
+      },
+      "not_searched_ids": [
+        "2146965713601353216",
+        "362109178058009216",
+        "3802175328416935424",
+        "4447492412295881600"
+      ],
+      "sample": {
+        "file": "samples/a13133c074f3bfef.json",
+        "n": 1000,
+        "source_ids_sha256": "a13133c074f3bfef10371048322a5c25c8a8ffed3c0e1660afd8255c185eb06a"
+      },
+      "search_payload_sha256": "65b7000d235a8689c774289727a7a040673dfe1b8da71e62759b6dd202f94d6e",
+      "seed": 20261116,
+      "vetting": {
+        "2477646069036050688": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 2 source(s), brightest flux ratio 0.015 | NEOWISE: 22 visits, median PM-track residual 0.070\"; along-track residual trend implies a stationary flux share -0.078 +/- 0.034 over a 0.80\" track; residual-W2 dependence 1.7 sigma (0.064 +/- 0.055\" over the W2 range; a statio\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 0 event bin(s) above 0.030 in 2 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.073 ma\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 3 at BTJD 1385.187 (QLP depth 0.003, TESScut depth 0.004, 10 cadences, 1.36 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 2 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.719,\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) in 2 TESS sector(s); no SSO-caused TESS event",
+            "status": "pass"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=11.000 d (best FAP 8.5e-13, 1/2 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NOT_AVAILABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "ir_timedomain: IR event window 2022.5-2024.5 (ASAS-SN V: no season overlapping; ASAS-SN g covers 2022.5-2024.5 (100%); ZTF zg covers 2022.5-2024.5 (95%); ZTF zr covers 2022.5-2024.5 (97%)): optical_response=none - no seasonal optical change at >= 5 sigma: ASAS-SN g range 0.004 mag (0.5 sigma), r=-0.14 vs W2, dOpt/dW2=-0.010+/-0.111 [none]; ZTF zg range 0.016 mag (2.0 sigma), r=-0.18 vs W2, dOpt/d\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=5.01, Teff=5536 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          }
+        ],
+        "2719632360513022080": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 3 source(s), brightest flux ratio 0.015 | NEOWISE: 20 visits, median PM-track residual 0.298\"; along-track test not applicable (track 0.19\" < 0.30\"); residual-W2 dependence 1.5 sigma (0.364 +/- 0.435\" over the W2 range; a stationary source at the star's 2010.5 position\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 0 event bin(s) above 0.030 in 2 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event) | NEOWISE: saturated photometry: the variation is in W2 5.12 (limit 7.0); profile-fit f\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 83 at BTJD 3571.562 (QLP depth 0.018, TESScut depth 0.001, 97 cadences, 12.10 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 2 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.26\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) in 2 TESS sector(s); no SSO-caused TESS event",
+            "status": "pass"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=LP?, periodic_EB_detected=False; rotation/spot modulation candidate P=12.723 d (best FAP 5.7e-211, 2/2 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NOT_AVAILABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: no_coverage (); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=-4.45, Teff=4967 K (luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "fail"
+          }
+        ],
+        "3264098320880651008": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 4 source(s), brightest flux ratio 0.000 | NEOWISE: 15 visits, median PM-track residual 0.256\"; along-track residual trend implies a stationary flux share -0.057 +/- 0.137 over a 1.00\" track; residual-W2 dependence 1.0 sigma (0.139 +/- 0.216\" over the W2 range; a statio\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 0 event bin(s) above 0.030 in 2 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event) | NEOWISE: saturated photometry: the variation is in W2 6.16 (limit 7.0); profile-fit f\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 31 at BTJD 2165.230 (QLP depth 0.001, TESScut depth 0.002, 23 cadences, 4.63 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 2 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.703\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) in 2 TESS sector(s); no SSO-caused TESS event",
+            "status": "pass"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=Pe*, periodic_EB_detected=False; rotation/spot modulation candidate P=4.941 d (best FAP 5.8e-114, 0/2 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NOT_AVAILABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "ir_timedomain: IR event window 2016.6-2024.0 (ASAS-SN V covers 2016.6-2018.9 (31%); ASAS-SN g covers 2017.7-2024.0 (74%)): optical_response=uncorrelated_variation - significant optical change detected that does not contradict a dust interpretation: ASAS-SN V range 0.312 mag (7.3 sigma), r=+0.46 vs W2, dOpt/dW2=+0.713+/-0.431 [uncorrelated_variation]; ASAS-SN g range 0.497 mag (4.0 sigma), r=-0.12\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=0.33, Teff=5496 K (luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "fail"
+          }
+        ],
+        "3460417771288683392": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: no dip event above 0.030 in 4 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 10 source(s), brightest flux ratio 0.216 | NEOWISE: 22 visits, median PM-track residual 0.093\"; along-track residual trend implies a stationary flux share 0.004 +/- 0.048 over a 0.58\" track; residual-W2 dependence 0.8 sigma (0.035 +/- 0.062\" over the W2 range; a statio\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 0 event bin(s) above 0.030 in 4 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 2 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.080 ma\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 10 at BTJD 1585.338 (QLP depth 0.006, TESScut depth 0.005, 11 cadences, 0.95 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 4 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.57,\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) in 4 TESS sector(s); no SSO-caused TESS event",
+            "status": "pass"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=6.835 d (best FAP 7.8e-116, 2/4 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NOT_AVAILABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "ir_timedomain: IR event window 2017.5-2024.4 (ASAS-SN V covers 2017.5-2018.6 (16%); ASAS-SN g covers 2017.9-2024.4 (93%)): optical_response=none - no seasonal optical change at >= 5 sigma: ASAS-SN V range 0.019 mag (2.2 sigma), r=-0.81 vs W2, dOpt/dW2=-0.255+/-0.133 [none]; ASAS-SN g range 0.010 mag (1.3 sigma), r=-0.38 vs W2, dOpt/dW2=-0.100+/-0.155 [none] (not usable: ['ztf'])",
+            "status": "pass"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=4.27, Teff=5579 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          }
+        ],
+        "3626864143602936960": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 4 source(s), brightest flux ratio 0.030 | NEOWISE: 22 visits, median PM-track residual 0.086\"; along-track residual trend implies a stationary flux share 0.024 +/- 0.021 over a 1.29\" track; residual-W2 dependence 1.0 sigma (0.036 +/- 0.050\" over the W2 range; a station\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 0 event bin(s) above 0.030 in 2 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.058 mag (reduced chi2 7.46) vs target 0.115 mag, r=0.646; scan/zero-point systematic: e\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 91 at BTJD 3788.818 (QLP depth 0.008, TESScut depth 0.003, 108 cadences, 2.19 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 2 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.48\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) in 2 TESS sector(s); no SSO-caused TESS event",
+            "status": "pass"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=12.325 d (best FAP 1.7e-84, 2/2 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NOT_AVAILABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "ir_timedomain: IR event window 2023.0-2024.4 (ASAS-SN V: no season overlapping; ASAS-SN g covers 2023.0-2024.4 (100%); ZTF zg covers 2023.0-2024.4 (95%); ZTF zr covers 2023.2-2024.4 (82%)): optical_response=none - no seasonal optical change at >= 5 sigma: ASAS-SN g range 0.009 mag (1.1 sigma), r=-0.69 vs W2, dOpt/dW2=-0.082+/-0.090 [none]; ZTF zg range 0.025 mag (2.9 sigma), r=-0.01 vs W2, dOpt/d\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=5.05, Teff=6036 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          }
+        ],
+        "3732696398384550400": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: no sectors loaded (status=no_coverage; TIC lookup returned no rows) | NEOWISE: 15 visits, median PM-track residual 0.140\"; along-track residual trend implies a stationary flux share 0.007 +/- 0.010 over a 4.10\" track; residual-W2 dependence 1.8 sigma (0.087 +/- 0.071\" over the W2 range; a stationary source at the star's 2010.5 position carrying the variable flux would pull 0.000\")",
+            "status": "pass"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: no sectors loaded (status=no_coverage; TIC lookup returned no rows) | NEOWISE: saturated photometry: the variation is in W1 6.70 (limit 8.0); profile-fit fluxes of saturated stars carry a brightness- and temperature-dependent bias that the quoted errors do not hold",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Independent second light-curve extraction missing (status=no_coverage; TIC lookup returned no rows)",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No TESS light curve loaded, so no event time to test (status=no_coverage; TIC lookup returned no rows)",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=PM*, periodic_EB_detected=False; Gaia phot_variable_flag=NOT_AVAILABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: no_coverage (); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=4.77, Teff=5588 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          }
+        ],
+        "3938100013861090304": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 0 source(s), brightest flux ratio 0.000 | NEOWISE: 22 visits, median PM-track residual 0.195\"; along-track test not applicable (track 0.21\" < 0.30\"); residual-W2 dependence 0.7 sigma (0.061 +/- 0.108\" over the W2 range; a stationary source at the star's 2010.5 position\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 0 event bin(s) above 0.030 in 2 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px) | NEOWISE: saturated photometry: the variation is in W1 6.62 (limit 8.0); profile-fit fluxes of saturated stars carry a brightness- and temperature-dependent bias that \u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 50 at BTJD 2671.063 (QLP depth 0.007, TESScut depth 0.008, 19 cadences, 1.63 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 2 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.936\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) in 2 TESS sector(s); no SSO-caused TESS event",
+            "status": "pass"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=AB?, periodic_EB_detected=False; rotation/spot modulation candidate P=4.707 d (best FAP 2.8e-99, 0/2 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NOT_AVAILABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "ir_timedomain: IR event window 2019.4-2024.4 (ASAS-SN V: no season overlapping; ASAS-SN g covers 2019.4-2024.4 (98%)): optical_response=uncorrelated_variation - significant optical change detected that does not contradict a dust interpretation: ASAS-SN g range 0.151 mag (11.2 sigma), r=+0.46 vs W2, dOpt/dW2=+3.322+/-2.523 [uncorrelated_variation] (not usable: ['ztf'])",
+            "status": "pass"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=-1.82, Teff=4514 K (luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "fail"
+          }
+        ],
+        "5033098180763728768": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 3 source(s), brightest flux ratio 0.019 | NEOWISE: 22 visits, median PM-track residual 0.056\"; along-track residual trend implies a stationary flux share -0.032 +/- 0.025 over a 0.93\" track; residual-W2 dependence 0.8 sigma (0.037 +/- 0.062\" over the W2 range; a statio\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 0 event bin(s) above 0.030 in 2 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.096 ma\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 3 at BTJD 1402.635 (QLP depth 0.002, TESScut depth 0.002, 7 cadences, 3.19 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 2 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.404, \u2026",
+            "status": "pass"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) in 2 TESS sector(s); no SSO-caused TESS event",
+            "status": "pass"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; no Lomb-Scargle period with FAP < 1e-03 in 2 TESS sector(s); Gaia phot_variable_flag=NOT_AVAILABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "ir_timedomain: IR event window 2021.5-2024.5 (ASAS-SN V: no season overlapping; ASAS-SN g covers 2021.5-2024.5 (99%); ZTF zg covers 2021.6-2024.0 (32%); ZTF zr covers 2021.6-2023.9 (29%)): optical_response=none - no seasonal optical change at >= 5 sigma: ASAS-SN g range 0.004 mag (0.5 sigma), r=+0.07 vs W2, dOpt/dW2=+0.005+/-0.128 [none]; ZTF zg range 0.017 mag (1.9 sigma), r=-0.90 vs W2, dOpt/dW\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=3.48, Teff=6326 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          }
+        ],
+        "5282302663000561408": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: no dip event above 0.030 in 8 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 6 source(s), brightest flux ratio 0.002 | NEOWISE: 22 visits, median PM-track residual 0.360\"; along-track test not applicable (track 0.29\" < 0.30\"); residual-W2 dependence 1.5 sigma (0.386 +/- 0.357\" over the W2 range; a stationary source at the star's 2010.5 position\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 0 event bin(s) above 0.030 in 8 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event) | NEOWISE: saturated photometry: the variation is in W1 3.62 (limit 8.0) and W2 4.39 (l\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 4 at BTJD 1429.625 (QLP depth 0.004, TESScut depth 0.005, 12 cadences, 3.30 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 8 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.622,\u2026",
+            "status": "pass"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) in 8 TESS sector(s); no SSO-caused TESS event",
+            "status": "pass"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=S*, periodic_EB_detected=False; rotation/spot modulation candidate P=10.460 d (best FAP 4.1e-227, 3/8 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NOT_AVAILABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "ir_timedomain: IR event window 2024.2-2024.7 (ASAS-SN V: no season overlapping; ASAS-SN g covers 2024.2-2024.7 (86%)): optical_response=uncorrelated_variation - significant optical change detected that does not contradict a dust interpretation: ASAS-SN g range 0.489 mag (20.1 sigma), r=-0.17 vs W2, dOpt/dW2=-0.843+/-0.888 [uncorrelated_variation] (not usable: ['ztf'])",
+            "status": "pass"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=-3.39, Teff=4633 K (luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "fail"
+          }
+        ]
+      },
+      "vetting_payload_sha256": "c5aa8c8deaa1a1382ca615517bcb5bddb07755e48302f0c8f90613d9ad75bf74"
+    }
+  ],
+  "timestamp_utc": "2026-11-27T16:58:21.563810+00:00"
+}

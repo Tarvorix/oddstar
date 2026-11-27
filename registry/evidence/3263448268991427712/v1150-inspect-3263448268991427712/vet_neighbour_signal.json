@@ -1,0 +1,120 @@
+{
+  "check": "neighbour_signal",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "measured_pull_arcsec": 0.0713,
+        "measured_pull_err_arcsec": 0.0641,
+        "median_residual_arcsec": 0.1348,
+        "n_visits": 18,
+        "pm_arcsec_yr": 0.0713,
+        "residual_per_w2_frac_arcsec": [
+          -0.4586,
+          -0.5053
+        ],
+        "residual_trend_arcsec_yr": [
+          -0.0075,
+          -0.0038
+        ],
+        "residual_w2_sigma": 1.66,
+        "scan_parity_offset_arcsec": [
+          -0.0432,
+          -0.016
+        ],
+        "star_offset_from_2010_arcsec_at_peak": 0.469,
+        "static_blend_frac": -0.0429,
+        "static_blend_frac_err": 0.0558,
+        "stationary_source_pull_predicted_arcsec": 0.0465,
+        "track_arcsec": 0.71
+      },
+      "status": "pass"
+    },
+    "search_dip_gap": null,
+    "signals": null,
+    "tess": {
+      "detrend_edge_zone_candidates": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 2144.743,
+            "depth_qlp_detrended": -0.0013,
+            "depth_qlp_vs_interior": 0.0301,
+            "depth_tesscut_detrended": -0.0005,
+            "depth_tesscut_vs_interior": 0.0628,
+            "edge_distance_days": 0.109,
+            "sector": 31
+          },
+          {
+            "btjd": 2144.9999,
+            "depth_qlp_detrended": 0.0001,
+            "depth_qlp_vs_interior": 0.0275,
+            "depth_tesscut_detrended": 0.0007,
+            "depth_tesscut_vs_interior": 0.0578,
+            "edge_distance_days": 0.366,
+            "sector": 31
+          },
+          {
+            "btjd": 2145.2481,
+            "depth_qlp_detrended": -0.0014,
+            "depth_qlp_vs_interior": 0.0227,
+            "depth_tesscut_detrended": -0.0001,
+            "depth_tesscut_vs_interior": 0.0507,
+            "edge_distance_days": 0.614,
+            "sector": 31
+          }
+        ],
+        "length": 15,
+        "n_scalars": 105,
+        "sha256": "3a4cbea3407f78f8e8302df45f75c0c4064a53efe39a76a7a803108b5e276952",
+        "shape": [
+          15
+        ]
+      },
+      "edge_blocked": true,
+      "events": [],
+      "n_sectors": 1,
+      "status": "not_evaluated"
+    },
+    "tess_gaia_neighbours": {
+      "query_log": [
+        "ok (2 sources)"
+      ],
+      "radius_arcsec": 42.0,
+      "sources": [
+        {
+          "dec_deg": -0.8070314005073229,
+          "flux_ratio": 0.00935,
+          "g_mag": 19.939873,
+          "id": "Gaia DR3 3263448230337912704",
+          "pmdec": -2.956180914070645,
+          "pmra": 0.682717100675439,
+          "ra_deg": 54.886949397908964,
+          "rp_mag": 18.364887,
+          "sep_arcsec": 26.47
+        },
+        {
+          "dec_deg": -0.8067355463920969,
+          "flux_ratio": 2.38351,
+          "g_mag": 13.295257,
+          "id": "Gaia DR3 3263448234631689856",
+          "pmdec": 0.8858620035100518,
+          "pmra": -4.659312244684354,
+          "ra_deg": 54.886003152323134,
+          "rp_mag": 12.348654,
+          "sep_arcsec": 27.58
+        }
+      ],
+      "status": "ok"
+    }
+  },
+  "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 1 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 2 source(s), brightest flux ratio 2.384; 15 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 31 BTJD 2144.743, 0.11 d from the edge (QLP/TESScut depth vs interior 0.0301/0.0628, detrended -0.001/-0.001); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it | NEOWISE: 18 visits, median PM-track residual 0.135\"; along-track residual trend implies a stationary flux share -0.043 +/- 0.056 over a 0.71\" track; residual-W2 dependence 1.7 sigma (0.071 +/- 0.064\" over the W2 range; a stationary source at the star's 2010.5 position carrying the variable flux would pull 0.047\")",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

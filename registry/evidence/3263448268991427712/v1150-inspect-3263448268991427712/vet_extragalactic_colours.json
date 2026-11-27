@@ -1,0 +1,25 @@
+{
+  "check": "extragalactic_colours",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "agn_like": false,
+    "dog_like": false,
+    "excess_w1_w2": 0.23324440547027336,
+    "excess_w2_w3": 2.0412709707260763,
+    "excess_w3_w4": 4.392965314723103,
+    "w1_w2": -0.049999999999998934,
+    "w2_w3": 0.2519999999999989
+  },
+  "note": "WISE colors W1-W2=-0.05, W2-W3=0.25; photosphere-subtracted excess colours W1-W2=+0.23, W2-W3=+2.04, W3-W4=+4.39 (reported only: hot circumstellar dust occupies the same colour region as AGN, so excess colours alone do not discriminate)",
+  "source_evidence": {
+    "bytes": 562,
+    "path": "dossiers/3263448268991427712/evidence/vet_extragalactic_colours.json",
+    "sha256": "4d9ba78f0ff498977fd36e7d5cdac8a582f11eb7ae29e5e46852d9dd22bac514"
+  },
+  "status": "pass"
+}

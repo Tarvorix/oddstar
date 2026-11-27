@@ -1,0 +1,18 @@
+{
+  "check": "spherex_colours",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "query_status": {
+      "spherex_colours": "not_measured"
+    },
+    "spherex_colours": null
+  },
+  "note": "No SPHEREx comparison is stored for this star (`oddstar spherex verdict` measures it and its comparison stars) [queries: spherex_colours=not_measured]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

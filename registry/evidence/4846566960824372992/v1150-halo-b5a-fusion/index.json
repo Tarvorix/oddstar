@@ -1,0 +1,58 @@
+{
+  "config_hash": "19e3c9ace4ff",
+  "config_hash_full": "19e3c9ace4ffeeead943262bab5187f962689ddee79c93b3afb402217739a70a",
+  "files": [
+    {
+      "bytes": 1251,
+      "channel": null,
+      "check": "centroid_offset",
+      "kind": "vetting",
+      "path": "vet_centroid_offset.json",
+      "sha256": "e9cd57cda07c7b7743637c0feaefd75d4207ae3a69d47da1c70145ac0dd9f1b2"
+    },
+    {
+      "bytes": 561,
+      "channel": null,
+      "check": "single_frames",
+      "kind": "vetting",
+      "path": "vet_single_frames.json",
+      "sha256": "933089e7e3603d8d8d1d8e7182d601ce2da554f79e3b8a9d4245d5e50b1e5b3d"
+    },
+    {
+      "bytes": 642,
+      "channel": null,
+      "check": "wise_quality",
+      "kind": "vetting",
+      "path": "vet_wise_quality.json",
+      "sha256": "eefc354374e8cfa33a7dd07c0a9d88702db194415b2fca251b4469d112136d36"
+    }
+  ],
+  "flagged_channels": [
+    "ir_excess"
+  ],
+  "git_commit": "75f2e4f6bede132977e4d7dcb3ddc915c71d620a",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1150-halo-b5a-fusion",
+  "scope": "rejection_only",
+  "source_id": "4846566960824372992",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-27T17:42:06.671287+00:00",
+  "vetting": [
+    {
+      "check": "centroid_offset",
+      "evidence": "vet_centroid_offset.json",
+      "status": "fail"
+    },
+    {
+      "check": "single_frames",
+      "evidence": "vet_single_frames.json",
+      "status": "fail"
+    },
+    {
+      "check": "wise_quality",
+      "evidence": "vet_wise_quality.json",
+      "status": "fail"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "check": "repeat",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "live_star": true,
+    "missing_inputs": [
+      "flux_exp1",
+      "flux_exp2"
+    ]
+  },
+  "note": "Missing input: first-exposure optical spectrum [spectra.flux_exp1]; second independent exposure [spectra.flux_exp2] (query_status spectra=not run; no two-epoch survey spectrum was loaded for this star)",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

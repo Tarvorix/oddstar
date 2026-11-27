@@ -1,0 +1,23 @@
+{
+  "check": "depth",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "input_values": {
+      "panstarrs_depth_mag": null,
+      "usno_mag_r": null
+    },
+    "live_star": true,
+    "missing_inputs": [
+      "usno_mag_r",
+      "panstarrs_depth_mag"
+    ]
+  },
+  "note": "Missing input: USNO-B1.0 / historical plate record (magnitude) [vanishing_data.usno_mag_r; query_status usno_b1=not run; the vanishing channel has no live ingestion for this product]; Pan-STARRS local limiting depth [vanishing_data.panstarrs_depth_mag; query_status panstarrs_depth=not run; the vanishing channel has no live ingestion for this product]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

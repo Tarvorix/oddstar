@@ -1,0 +1,20 @@
+{
+  "check": "radio_counterpart",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "radio_hits": [],
+    "search_radius_arcsec": 10.0
+  },
+  "note": "No radio continuum counterparts within 10.0 arcsec (remember <10% of dusty galaxies are radio-loud)",
+  "source_evidence": {
+    "bytes": 242,
+    "path": "dossiers/3885323971121898880/evidence/vet_radio_counterpart.json",
+    "sha256": "e4942390ec5025d8c42deffecb3c4990320a1867daef345951b4a660f1b40e87"
+  },
+  "status": "pass"
+}

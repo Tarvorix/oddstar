@@ -1,0 +1,24 @@
+{
+  "check": "metallicity",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "feh": -0.8409,
+    "feh_subdwarf_max": -1.0,
+    "is_subdwarf": false,
+    "simbad_entry": false,
+    "simbad_query_status": "ok",
+    "simbad_type": null
+  },
+  "note": "[Fe/H]=-0.84 dex (disk metallicity), SIMBAD: no entry",
+  "source_evidence": {
+    "bytes": 295,
+    "path": "dossiers/3885323971121898880/evidence/vet_metallicity.json",
+    "sha256": "4ccfe5029fddfeef5664953c3cc1a010deeb0a2fed8689ffbba8b727f68f95df"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,52 @@
+{
+  "check": "chance_alignment",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "annulus_arcsec": [
+      15.0,
+      300.0
+    ],
+    "bands": {
+      "W3": {
+        "area_arcsec2": 282036.4804760237,
+        "chance_alignment_prob": 0.0012099399463143534,
+        "chance_alignment_prob_95up": 0.0017418751487507933,
+        "density_per_arcsec2": 7.445845290848904e-05,
+        "evaluated": true,
+        "excess_mjy": 0.2716692804607548,
+        "flux_cut_mjy": 0.1358346402303774,
+        "n_sources": 21,
+        "radius_arcsec": 2.275,
+        "radius_basis": "max(k*sigma_centroid, frac*beam) from image centroid"
+      },
+      "W4": {
+        "area_arcsec2": 282036.4804760237,
+        "chance_alignment_prob": 0.0016027242885190418,
+        "chance_alignment_prob_95up": 0.003663855711974695,
+        "density_per_arcsec2": 1.4182562458759819e-05,
+        "evaluated": true,
+        "excess_mjy": 2.6025151671136837,
+        "flux_cut_mjy": 1.3012575835568418,
+        "n_sources": 4,
+        "radius_arcsec": 6.0,
+        "radius_basis": "half beam FWHM (no constraining image centroid)"
+      }
+    },
+    "chance_alignment_prob": 0.0016027242885190418,
+    "min_snr": 3.0,
+    "n_rows_in_cone": 338,
+    "p_max": 0.01
+  },
+  "note": "Measured AllWISE density: W3: 21 src >= 0.14 mJy in 282036 arcsec2 (n=7.45e-05/arcsec2), r=2.27\" -> P=0.0012; W4: 4 src >= 1.30 mJy in 282036 arcsec2 (n=1.42e-05/arcsec2), r=6.00\" -> P=0.0016 (limit P <= 0.01)",
+  "source_evidence": {
+    "bytes": 1455,
+    "path": "dossiers/3885323971121898880/evidence/vet_chance_alignment.json",
+    "sha256": "03cc74c9d6d9cff41c5a1bdb10fa73a68e71d755939e764165533937dfac08b3"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,16 @@
+{
+  "check": "parameter_agreement",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "teff_spec_k": 3904.2722,
+    "teff_xp_k": 3904.2722
+  },
+  "note": "Missing input: independent spectroscopic Teff (live teff_spec_k is a copy of Gaia GSP-Phot Teff)",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

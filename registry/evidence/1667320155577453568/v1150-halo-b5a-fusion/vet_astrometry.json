@@ -1,0 +1,21 @@
+{
+  "check": "astrometry",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "nss_flag": 0,
+    "parallax_snr": 1118.9678,
+    "ruwe": 0.98972267
+  },
+  "note": "RUWE=0.99, parallax_SNR=1119.0, NSS=0",
+  "source_evidence": {
+    "bytes": 191,
+    "path": "runs/v1150-halo-b5a-underluminous/vet_evidence/1667320155577453568/vet_astrometry.json",
+    "sha256": "31817b4e7a79825381f686dd19e631f8f4e0a887adeba1862c7deb1ddcd87e37"
+  },
+  "status": "pass"
+}

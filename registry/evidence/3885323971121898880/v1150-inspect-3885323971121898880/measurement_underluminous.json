@@ -1,0 +1,52 @@
+{
+  "caveats": [
+    "Requires dual parameter agreement and 3D dust map agreement."
+  ],
+  "channel": "underluminous",
+  "epochs": [
+    "Gaia-DR3"
+  ],
+  "extra": {
+    "ebv_star": 0.04137404580152671,
+    "ebv_star_source": "gaia_gspphot",
+    "extinction_cases": null
+  },
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "score": {
+    "channel": "underluminous",
+    "false_alarm_prob": 0.32965108436945,
+    "feature_contributions": {
+      "delta_m_xp": 0.3494998092471615,
+      "sigma_spec": 0.4408768295787242,
+      "sigma_xp": 0.4408768295787242
+    },
+    "flagged": false,
+    "rank_score": 0.4819454913296705,
+    "raw_statistic": 0.4408768295787242,
+    "source_id": "3885323971121898880",
+    "summary": "Underluminous dM=0.35 mag (0.44 sigma, ext_on=1)"
+  },
+  "source_id": "3885323971121898880",
+  "uncertainties": {
+    "delta_m_xp": 0.7927379843960565
+  },
+  "values": {
+    "a_g_applied": 0.10119677862595418,
+    "delta_m_spec": 0.3494998092471615,
+    "delta_m_xp": 0.3494998092471615,
+    "ebv_star_applied": 0.04137404580152671,
+    "extinction_applied": 1.0,
+    "mg_obs": 4.303470945878693,
+    "mg_pred_spec": 3.953971136631531,
+    "mg_pred_xp": 3.953971136631531,
+    "missing_opt_frac": 0.2752302206723165,
+    "parallax_snr": 81.74386,
+    "ruwe": 1.0089151,
+    "sigma_spec": 0.4408768295787242,
+    "sigma_xp": 0.4408768295787242
+  }
+}

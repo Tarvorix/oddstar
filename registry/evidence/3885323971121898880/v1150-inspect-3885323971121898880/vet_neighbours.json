@@ -1,0 +1,23 @@
+{
+  "check": "neighbours",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "blend_flux_fraction": 0.0,
+    "limit_fraction": 0.25,
+    "n_without_flux_estimate": 0,
+    "neighbour_count": 0,
+    "neighbours": []
+  },
+  "note": "0 catalogued neighbours inside W4 beam contributing 0.00% of the target W3/W4 flux",
+  "source_evidence": {
+    "bytes": 304,
+    "path": "dossiers/3885323971121898880/evidence/vet_neighbours.json",
+    "sha256": "1f2c1c3723f9bebec5af93bc7f0fd760d270d609d11371152f3aacd5db2e71e8"
+  },
+  "status": "pass"
+}

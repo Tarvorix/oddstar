@@ -1,0 +1,21 @@
+{
+  "check": "astrometry",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "nss_flag": 0,
+    "parallax_snr": 95.17588,
+    "ruwe": 1.0205945
+  },
+  "note": "RUWE=1.02, parallax_SNR=95.2, NSS=0",
+  "source_evidence": {
+    "bytes": 187,
+    "path": "dossiers/3263448268991427712/evidence/vet_astrometry.json",
+    "sha256": "6875fbf2405c00d8578d8f9b330b450a8a8c5e7bf927bf137fb31def59278785"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,72 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [
+        {
+          "band": "r",
+          "catalogue": "Pan-STARRS",
+          "id": "140452646395649584",
+          "mag": 19.943099975585938,
+          "n_detections": 63,
+          "sep_arcsec": 0.31
+        }
+      ],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "n_gaia_in_cone": 0,
+      "n_ps1_in_cone": 1,
+      "note": "Pan-STARRS 140452646395649584, r 19.94 is 0.31\" from the place where 1 first-epoch plate image(s) (1953) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+      "place": {
+        "east_arcsec": -0.03,
+        "epoch": 1952.5,
+        "n_images": 1,
+        "north_arcsec": 0.86,
+        "of_position": [
+          264.6395665,
+          27.0490352
+        ]
+      },
+      "verdict": true
+    },
+    "input_values": {
+      "dec_deg": 27.049167,
+      "nearest_gaia_track": {
+        "epoch": 2002.0,
+        "g_mag": 19.384632,
+        "n_gaia_stars": 113,
+        "plate_epoch": 1964.1,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 22.03,
+        "source_id": "4594590914719099392"
+      },
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 264.643089,
+      "usno_dec_deg": 27.049167,
+      "usno_epoch": 2000.0,
+      "usno_ra_deg": 264.643089
+    },
+    "match_radius_arcsec": 3.0,
+    "n_gaia_stars": 113,
+    "nearest_track_sep_arcsec": 22.03
+  },
+  "note": "No Gaia counterpart; paths of 113 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 22.03\" (Gaia DR3 4594590914719099392, at 2002.0) (match radius 3.0\"). Pan-STARRS 140452646395649584, r 19.94 is 0.31\" from the place where 1 first-epoch plate image(s) (1953) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+  "source_evidence": {
+    "bytes": 2014,
+    "path": "runs/v1130-halo-b5a-vanishing/vet_evidence/USNO-B1.0 1170-0326307/vet_proper_motion.json",
+    "sha256": "ad41054acac586071d63c8040f326c596d9ac21897f55af43ee11d2624948d46"
+  },
+  "status": "fail"
+}

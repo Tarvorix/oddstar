@@ -1,0 +1,45 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [
+      "https://mast.stsci.edu/api/v0/invoke"
+    ],
+    "sha256": []
+  },
+  "metrics": {
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 6.98,
+        "ensemble_w2_amp_mag": 0.057,
+        "n_comparison_stars": 10,
+        "n_visits": 22,
+        "target_ensemble_pearson_r": 0.651,
+        "target_variation": {
+          "active": true,
+          "chi2_w1": 0.16,
+          "chi2_w2": 1.42,
+          "jump_snr": 1.53,
+          "n_visits": 22,
+          "slope_snr": 4.07,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.105
+      },
+      "status": "fail"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_gap": null,
+    "tess": {
+      "status": "not_evaluated"
+    }
+  },
+  "note": "TESS: no sectors loaded (status=query_failed; ArchiveAccessError: GET https://mast.stsci.edu/api/v0/invoke failed after 3 attempt(s): ReadTimeout; ReadTimeout; ReadTimeout) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.057 mag (reduced chi2 6.98) vs target 0.105 mag, r=0.651; scan/zero-point systematic: ensemble varies by >= 0.50 x the target amplitude",
+  "source_evidence": {
+    "bytes": 1117,
+    "path": "runs/v1130-halo-b5a-ir_timedomain/vet_evidence/3626864143602936960/vet_systematics_window.json",
+    "sha256": "bcad7500393d98af4756450eb01ae5c18667e655d6fb1384a73d5004b86cb32b"
+  },
+  "status": "fail"
+}

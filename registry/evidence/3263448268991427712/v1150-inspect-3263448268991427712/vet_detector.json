@@ -1,0 +1,21 @@
+{
+  "check": "detector",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "input_values": {
+      "detector_artifact": null
+    },
+    "live_star": true,
+    "missing_inputs": [
+      "detector_artifact"
+    ]
+  },
+  "note": "Missing input: detector bad-pixel / ghost / cross-talk map lookup [spectra.detector_artifact] (query_status spectra=not run; no two-epoch survey spectrum was loaded for this star)",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

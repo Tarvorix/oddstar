@@ -1,0 +1,81 @@
+{
+  "check": "moving_object",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "frame_mjds": [
+      55337.09908,
+      55339.612855,
+      55339.745158,
+      55339.877462,
+      55340.009766,
+      55340.075855,
+      55340.14207,
+      55340.208159,
+      55340.340462,
+      55340.472766,
+      55340.60507
+    ],
+    "match_radius_arcsec": 15.0,
+    "matches": [],
+    "max_pos_err_arcsec": 30.0,
+    "observer": "C51",
+    "unconstrained_bodies": {
+      "_reduced": "array",
+      "head": [
+        {
+          "class": "MB>Middle",
+          "name": "2019 GJ188",
+          "nominal_sep_arcsec": 331.6,
+          "pos_err_arcsec": 37.294,
+          "v_mag": 24.0
+        },
+        {
+          "class": "MB>Middle",
+          "name": "2020 PH52",
+          "nominal_sep_arcsec": 371.8,
+          "pos_err_arcsec": 7888.65,
+          "v_mag": 25.5
+        },
+        {
+          "class": "MB>Middle",
+          "name": "2021 QY17",
+          "nominal_sep_arcsec": 400.4,
+          "pos_err_arcsec": 7810.75,
+          "v_mag": 23.5
+        }
+      ],
+      "length": 452,
+      "n_scalars": 2260,
+      "sha256": "f1cfe3b39b1bf982500066e30e43bef1f91d8c808e3ec57f4b5bf6553b98f15c",
+      "shape": [
+        452
+      ]
+    },
+    "visits": [
+      {
+        "closest_approach_arcsec": 36.7,
+        "epoch_mjd": 55340.075855,
+        "frame_mjd_range": [
+          55337.09908,
+          55340.60507
+        ],
+        "n_bodies": 3024,
+        "n_frames": 11,
+        "query_radius_arcsec": 8588.1,
+        "status": "ok"
+      }
+    ]
+  },
+  "note": "No known Solar System body within 15\" at any of 11 2010 frame epochs (1 SkyBoT visit queries, observer C51); 452 catalogued body(ies) in the search cone have an ephemeris uncertainty above 30\" and were tested at their nominal position only",
+  "source_evidence": {
+    "bytes": 78400,
+    "path": "dossiers/3885323971121898880/evidence/vet_moving_object.json",
+    "sha256": "c046a6744e51074bfdc352d5bd2df2ad746c29a0b562ca378c33564b24c1699a"
+  },
+  "status": "pass"
+}

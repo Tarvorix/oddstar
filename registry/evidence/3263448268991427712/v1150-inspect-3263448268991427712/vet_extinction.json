@@ -1,0 +1,26 @@
+{
+  "check": "extinction",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "ebv_3d": null,
+    "ebv_3d_err": null,
+    "ebv_los": 0.0935,
+    "ebv_los_source": "vetting_archive.dust.ebv_sf11_los",
+    "ebv_planck": null,
+    "ebv_sfd": null,
+    "ebv_star": 0.02076335877862595,
+    "ebv_star_source": "gaia_gspphot",
+    "heavy_dust": false,
+    "heavy_dust_threshold": 0.3,
+    "los_minus_applied": 0.07273664122137405,
+    "tolerance": 0.2
+  },
+  "note": "applied E(B-V)=0.021 [gaia_gspphot], line-of-sight=0.093, 3D at distance=n/a: the line-of-sight column exceeds the applied reddening by 0.073 and no 3D map says where that dust lies, so the star's intrinsic colour and luminosity are uncertain (see the two-case extinction summary)",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

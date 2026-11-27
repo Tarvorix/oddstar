@@ -1,0 +1,63 @@
+{
+  "check": "youth",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "association": {
+      "reason": "no SIMBAD-listed young group membership (catalogue incompleteness: not evidence of age)",
+      "verdict": "none_listed"
+    },
+    "kinematics": {
+      "parallax_mas": 1.4450988149795798,
+      "parallax_snr": 81.7,
+      "pmdec_mas_yr": -27.898887241621335,
+      "pmra_mas_yr": 41.57437347593816,
+      "verdict": "not_young",
+      "vtan_kms": 164.2,
+      "vtan_min_kms": 85.0
+    },
+    "query_status": {
+      "galex": "ok",
+      "xray_2rxs": "ok",
+      "xray_erass1": "ok",
+      "young_association": "ok"
+    },
+    "uv": {
+      "bp_rp0": 0.6837838091603059,
+      "ebv_source": "gaia_gspphot",
+      "ebv_used": 0.04137404580152671,
+      "excess_sigma_mag": 0.5001025465853921,
+      "nuv_err": 0.010127048,
+      "nuv_excess_mag": 1.293516868532656,
+      "nuv_expected_photosphere": 18.500379692960138,
+      "nuv_mag": 17.54613,
+      "sep_arcsec": 0.6,
+      "verdict": "non_constraining"
+    },
+    "xray": {
+      "lx_threshold_erg_s": 1e+29,
+      "surveys": {
+        "erass1": {
+          "detected": false,
+          "flux_limit_erg_cm2_s": 5e-14,
+          "lx_upper_limit_erg_s": 2.864744333113107e+30,
+          "verdict": "non_constraining"
+        },
+        "rosat_2rxs": {
+          "detected": false,
+          "flux_limit_erg_cm2_s": 1e-13,
+          "lx_upper_limit_erg_s": 5.729488666226214e+30,
+          "verdict": "non_constraining"
+        }
+      },
+      "verdict": "non_constraining"
+    }
+  },
+  "note": "Youth not constrained: UV: non_constraining (NUV excess +1.29+/-0.50 mag); X-ray: non_constraining (rosat_2rxs Lx<5.7e+30, erass1 Lx<2.9e+30 vs 1e+29 erg/s); association: none_listed; kinematics: not_young (tangential velocity 164.2 km/s, old-population limit 85) [queries: galex=ok; xray_2rxs=ok; xray_erass1=ok; young_association=ok]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

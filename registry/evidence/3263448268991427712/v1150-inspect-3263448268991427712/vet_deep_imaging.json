@@ -1,0 +1,43 @@
+{
+  "check": "deep_imaging",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contaminant": null,
+    "extended_neighbours": [],
+    "faint_point_sources_1p8_8arcsec": [
+      {
+        "psf_minus_kron": null,
+        "r_kron": null,
+        "r_psf": null,
+        "sep_arcsec": 3.55,
+        "survey": "PS1"
+      },
+      {
+        "psf_minus_kron": null,
+        "r_kron": null,
+        "r_psf": null,
+        "sep_arcsec": 1.93,
+        "survey": "PS1"
+      }
+    ],
+    "query_status": {
+      "deep_optical_ls_dr10": "ok",
+      "deep_optical_ps1": "ok",
+      "subarcsec_imaging_mast": "ok"
+    },
+    "screened_surveys": [
+      "PS1 DR2 mean catalogue (MAST)",
+      "Legacy Survey DR10 Tractor catalogue (with unWISE forced W3/W4)"
+    ],
+    "subarcsec_assessment": null,
+    "subarcsec_observations": []
+  },
+  "note": "No sub-arcsec imaging assessed; seeing-limited screen (PS1 DR2 mean catalogue (MAST), Legacy Survey DR10 Tractor catalogue (with unWISE forced W3/W4)) found no contaminant (0 extended neighbour(s) recorded without comparable mid-IR flux, 2 faint point source(s) 1.8-8\" recorded) but cannot clear the beam (L001) [queries: deep_optical_ps1=ok; deep_optical_ls_dr10=ok; subarcsec_imaging_mast=ok]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

@@ -1,0 +1,24 @@
+{
+  "check": "metallicity",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "feh": -1.3827,
+    "feh_subdwarf_max": -1.0,
+    "is_subdwarf": true,
+    "simbad_entry": false,
+    "simbad_query_status": "ok",
+    "simbad_type": null
+  },
+  "note": "[Fe/H]=-1.3827 dex (subdwarf below -1.0), SIMBAD: no entry (metal-poor subdwarf locus)",
+  "source_evidence": {
+    "bytes": 327,
+    "path": "dossiers/3263448268991427712/evidence/vet_metallicity.json",
+    "sha256": "1ef0a27b733262ea4d3dcda554dac6768777af55825a44865215ff9d9fc55c59"
+  },
+  "status": "fail"
+}

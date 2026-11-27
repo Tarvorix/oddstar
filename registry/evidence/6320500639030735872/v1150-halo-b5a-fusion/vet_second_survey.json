@@ -1,0 +1,55 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "optical_dips": {
+        "detrend_edge_zone_candidates": [
+          {
+            "btjd": 3799.443,
+            "depth_qlp_detrended": 0.0015,
+            "depth_qlp_vs_interior": -0.0795,
+            "depth_tesscut_detrended": -0.0004,
+            "depth_tesscut_vs_interior": 0.0404,
+            "edge_distance_days": 0.143,
+            "sector": 91
+          }
+        ],
+        "note": "No TESS dip event found by the detrend, but 1 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 91 BTJD 3799.443, 0.14 d from the edge (QLP/TESScut depth vs interior -0.0795/0.0404, detrended 0.002/-0.000); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it",
+        "status": "not_evaluated",
+        "tess_events": []
+      }
+    },
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0183,
+    "n_surveys": 2,
+    "signals": [
+      "optical_dips"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 3072,
+        "query_log": null,
+        "status": "ok",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 562,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "ok",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "optical_dips: No TESS dip event found by the detrend, but 1 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 91 BTJD 3799.443, 0.14 d from the edge (QLP/TESScut depth vs interior -0.0795/0.0404, detrended 0.002/-0.000); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}
