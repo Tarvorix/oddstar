@@ -34,7 +34,7 @@
 | `oddstar spherex verdict --ids <gaia_id>` | Measure a star and its nearest comparison stars on the SPHEREx images, apply the colour rule of `docs/spherex.md` and store the result for the `spherex_colours` check of `vet --live` and `inspect --live` (8 to 30 minutes per comparison star that is not stored yet, by how busy the archive is; images it refuses are asked for again in a second pass) |
 | `oddstar fuse <runs...>` | Join channel scores on `source_id`, calibrate FAP, assign tiers and rank |
 | `oddstar dossier <source_id>` | Generate `dossier.json`, `dossier.md`, and evidence plots |
-| `oddstar inspect <source_id>` | One-star mode: run all channels, vetting, fusion, and dossier for one ID |
+| `oddstar inspect <source_id>` | One-star mode: run all channels, vetting, fusion, and dossier for one ID. With `--live` the star's TESS light curve and LAMOST spectra are loaded the way the sample searches load them, so the dip and line channels measure the star itself |
 | `oddstar inspect <source_id> --register` | Also register the one-star result in the ledger and export its committed evidence |
 | `oddstar evidence export <source_id> [--run-id]` | Write the compact committed evidence directory `registry/evidence/<source_id>/<run_id>/` (no ledger write) |
 | `oddstar evidence verify [<source_id>]` | Verify ledger evidence references against directories and SHA-256 hashes; count `legacy_without_evidence` |

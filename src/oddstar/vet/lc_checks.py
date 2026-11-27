@@ -21,6 +21,13 @@ matched running median can erase or distort a dip. `analyze_tess_sector` screens
 flux, and the detrend-based checks (pipeline_agreement, systematics_window, neighbour_signal, sso_crossing,
 second_survey) report `not_evaluated` instead of `pass` while a dip candidate lies there.
 
+The signal under test (`signals`, config 1.14.0): `vet_target` passes the light-curve channels that flagged the star
+(`ir_timedomain`, `optical_dips`). An edge-zone dip candidate guards a claimed optical dip. For a star flagged for
+its infrared variation only, no optical dip is claimed: systematics_window and neighbour_signal keep the verdict of
+their NEOWISE part when that part passed (the candidate stays in the note and the metrics), and second_survey does
+not test the dip context. A TESS part that fails still fails the check, the TESS-only checks (pipeline_agreement,
+sso_crossing) are unchanged, and a direct call without `signals` tests every context the data hold, as before.
+
 The dip the search flagged (`lightcurves.search_dip`, written by `vet` and `inspect` from the search measurement):
 the search reads one extraction of every sector, the vetting light curves need both extractions on matched cadences,
 so a sector can be missing from them. When fewer than `SEARCH_DIP_MIN_BOX_COVERAGE` of the search box lies in the
@@ -89,6 +96,15 @@ def _combine(parts: list[str]) -> str:
     if "pass" in parts:
         return "pass"
     return "not_evaluated"
+
+
+def _dip_claimed(signals: set[str] | None) -> bool:
+    """Whether an optical dip is among the signals under test; unknown signals (None) test every context present."""
+    return signals is None or "optical_dips" in signals
+
+
+EDGE_REPORTED_ONLY = ("The star was flagged for its infrared variation and no optical dip is claimed: the TESS dip candidate "
+                      "in the detrend edge zone is reported, and the verdict is that of the NEOWISE part")
 
 
 def _tess_log(lc: dict[str, Any]) -> str:
@@ -743,7 +759,7 @@ def _neowise_systematics(neo: dict[str, Any], cfg: PipelineConfig) -> dict[str, 
     return {"status": "pass", "note": base + "; target W2 variation is not shared by field stars in the same frames", "metrics": metrics}
 
 
-def check_systematics_window(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path) -> VettingResult:
+def check_systematics_window(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path, signals: set[str] | None = None) -> VettingResult:
     lc = star.get("lightcurves", {})
     neo = star.get("neowise", {}) or {}
     statuses: list[str] = []
@@ -772,7 +788,12 @@ def check_systematics_window(star: dict[str, Any], cfg: PipelineConfig, out_dir:
     metrics["neowise_variation_untested"] = ir_untested
     gap, gap_txt = _gap_block(lc, cfg, "its background, segment edge and centroid were not tested")
     metrics["search_dip_gap"] = gap
-    if status == "pass" and tess.get("edge_blocked"):
+    metrics["signals"] = sorted(signals) if signals is not None else None
+    ir_stands = bool(tess.get("edge_blocked") and not _dip_claimed(signals) and neow["status"] == "pass")
+    metrics["edge_zone_reported_only"] = ir_stands
+    if status == "pass" and ir_stands:
+        notes.insert(0, EDGE_REPORTED_ONLY)
+    elif status == "pass" and tess.get("edge_blocked"):
         status = "not_evaluated"
         notes.insert(0, "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass")
     elif status == "pass" and gap:
@@ -957,7 +978,7 @@ def _neowise_neighbour(star: dict[str, Any], cfg: PipelineConfig) -> dict[str, A
     return {"status": "pass", "note": head + tail, "metrics": metrics}
 
 
-def check_neighbour_signal(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path) -> VettingResult:
+def check_neighbour_signal(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path, signals: set[str] | None = None) -> VettingResult:
     lc = star.get("lightcurves", {})
     neo = star.get("neowise", {}) or {}
     statuses: list[str] = []
@@ -983,7 +1004,12 @@ def check_neighbour_signal(star: dict[str, Any], cfg: PipelineConfig, out_dir: P
     status = _combine(statuses)
     gap, gap_txt = _gap_block(lc, cfg, "the flux deficit was not located on the pixels")
     metrics["search_dip_gap"] = gap
-    if status == "pass" and tess.get("edge_blocked"):
+    metrics["signals"] = sorted(signals) if signals is not None else None
+    ir_stands = bool(tess.get("edge_blocked") and not _dip_claimed(signals) and neow["status"] == "pass")
+    metrics["edge_zone_reported_only"] = ir_stands
+    if status == "pass" and ir_stands:
+        notes.insert(0, EDGE_REPORTED_ONLY)
+    elif status == "pass" and tess.get("edge_blocked"):
         status = "not_evaluated"
         notes.insert(0, "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass")
     elif status in ("pass", "not_evaluated") and gap:
@@ -1520,12 +1546,14 @@ def _dip_context(lc: dict[str, Any], series: list[dict[str, Any]], cfg: Pipeline
     return ctx
 
 
-def check_second_survey(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path) -> VettingResult:
+def check_second_survey(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path, signals: set[str] | None = None) -> VettingResult:
     """Do independent optical surveys confirm, contradict, or fail to constrain the flagged signal?
 
-    Two signal contexts are evaluated from the data present (the check does not know which channel flagged):
-    the NEOWISE IR variation (when it passes the ir_timedomain thresholds) and any TESS dip event above
-    `min_dip_depth_frac`. Any failing context fails the check; any context that cannot be constrained keeps it
+    Two signal contexts exist: the NEOWISE IR variation (when it passes the ir_timedomain thresholds) and any TESS
+    dip event above `min_dip_depth_frac`. The infrared context is tested whenever the data hold such a variation.
+    The dip context is tested unless `signals` (the light-curve channels that flagged the star) is known and holds
+    no optical dip: then no dip is claimed, and a dip candidate in the detrend edge zone is listed in the metrics
+    without holding the check. Any failing context fails the check; any context that cannot be constrained keeps it
     `not_evaluated`; it passes only when every applicable context passes.
     """
     lc = star.get("lightcurves", {})
@@ -1549,8 +1577,10 @@ def check_second_survey(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path
         return make_vet_result(out_dir, check="second_survey", status="not_evaluated",
                                note="No ZTF/ASAS-SN optical coverage at target position" + (f" ({surv_txt})" if surv_txt else ""), metrics=metrics)
     ctxs = {"ir_timedomain": _ir_context(star, series, cfg), "optical_dips": _dip_context(lc, series, cfg)}
-    applicable = {k: v for k, v in ctxs.items() if v is not None}
+    applicable = {k: v for k, v in ctxs.items() if v is not None and (k != "optical_dips" or _dip_claimed(signals))}
     metrics["contexts"] = applicable
+    metrics["signals"] = sorted(signals) if signals is not None else None
+    metrics["contexts_not_under_test"] = sorted(k for k, v in ctxs.items() if v is not None and k not in applicable)
     if "ir_timedomain" in applicable and applicable["ir_timedomain"].get("optical_response"):
         metrics["optical_response"] = applicable["ir_timedomain"]["optical_response"]
     if not applicable:
@@ -1563,13 +1593,17 @@ def check_second_survey(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path
     return make_vet_result(out_dir, check="second_survey", status=status, note=note, metrics=metrics)
 
 
-def run_lc_vetting(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path) -> list[VettingResult]:
-    checks = [
-        check_neighbour_signal,
-        check_systematics_window,
-        check_pipeline_agreement,
-        check_sso_crossing,
-        check_known_variable,
-        check_second_survey,
+LC_SIGNAL_CHANNELS = frozenset({"ir_timedomain", "optical_dips"})
+
+
+def run_lc_vetting(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path, signals: set[str] | None = None) -> list[VettingResult]:
+    """The six light-curve checks. `signals`: the light-curve channels that flagged the star, or None when unknown."""
+    sig = None if signals is None else set(signals) & LC_SIGNAL_CHANNELS
+    return [
+        check_neighbour_signal(star, cfg, out_dir, sig),
+        check_systematics_window(star, cfg, out_dir, sig),
+        check_pipeline_agreement(star, cfg, out_dir),
+        check_sso_crossing(star, cfg, out_dir),
+        check_known_variable(star, cfg, out_dir),
+        check_second_survey(star, cfg, out_dir, sig),
     ]
-    return [fn(star, cfg, out_dir) for fn in checks]

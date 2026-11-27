@@ -806,6 +806,26 @@ def _export_for_registration(
     )
 
 
+def _attach_single_star_search_data(star: dict[str, Any], cfg: PipelineConfig, cache: RawCache) -> tuple[dict[str, Any], list[str]]:
+    """The survey data `search --live` loads for a whole sample, for the one star of `inspect --live`.
+
+    The vetting enrichment stores its TESS light curves where only the checks read them, and loads no spectra.
+    Without the search's own inputs the dip channel has no light curve and the line channel no spectrum, and both
+    report "not flagged" for a star they never looked at. This attaches the same QLP light curve
+    (`lightcurves.tess_time_btjd` / `tess_flux_qlp` / `tess_sector`, with `tess_fetch`) and the same two LAMOST
+    epochs (`spectra`, with `spectra_fetch`) the sample searches use, so that the two channels measure the star the
+    way they measured the sample. A star without coverage or whose fetch failed keeps the reason in its fetch
+    record and is reported as not searched. Returns the star and the manifest ids of what was fetched.
+    """
+    from oddstar.io.lamost_bulk import enrich_sample_lamost
+    from oddstar.io.tess_bulk import enrich_sample_tess
+
+    (star,), _ = enrich_sample_tess([star], cfg, cache)
+    (star,), _ = enrich_sample_lamost([star], cfg, cache)
+    manifests = [str(mid) for key in ("tess_fetch", "spectra_fetch") for mid in ((star.get(key) or {}).get("manifest_ids") or [])]
+    return star, manifests
+
+
 def _inspect_single_target(
     source_id: str,
     cfg: PipelineConfig,
@@ -825,8 +845,9 @@ def _inspect_single_target(
         from oddstar.io.spherex import attach_colours
 
         star = attach_colours(star, cache)  # the stored SPHEREx comparison, when `oddstar spherex verdict` made one
+        star, search_mans = _attach_single_star_search_data(star, cfg, cache)
         sample_stars, bg_mans = fetch_live_halo_bulge_sample(cfg, cache, limit=1000)
-        manifests = [m.manifest_id for m in (*live_mans, *bg_mans)]
+        manifests = [*(m.manifest_id for m in (*live_mans, *bg_mans)), *search_mans]
     else:
         # Record stage-1 raw fetch manifests across primary archives
         manifests = []

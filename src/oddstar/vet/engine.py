@@ -43,7 +43,10 @@ def vet_target(
     if "ir_excess" in target_channels:
         _merge(run_ir_vetting(star_or_cadence, cfg, out_dir))
     if "ir_timedomain" in target_channels or "optical_dips" in target_channels:
-        _merge(run_lc_vetting(star_or_cadence, cfg, out_dir))
+        # The checks are told which light-curve channel flagged the star, so that a guard for a claimed optical dip
+        # does not hold up the verdict on an infrared variation. Nothing flagged: every context the data hold is tested.
+        lc_signals = (flagged_channels & {"ir_timedomain", "optical_dips"}) or None
+        _merge(run_lc_vetting(star_or_cadence, cfg, out_dir, lc_signals))
     if "ir_timedomain" in target_channels:
         # A luminous giant varies in the infrared by tenths of a magnitude over months to years (long-period and
         # semi-regular variables). Until config 1.7.0 this route ran the six light-curve checks only, and such a

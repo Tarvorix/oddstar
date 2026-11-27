@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pytest
 import requests
 
@@ -43,7 +44,7 @@ def _fake_neowise_rows(ra: float = RA, dec: float = DEC, pmra: float = PMRA, pmd
             rows.append({"ra": f"{pra + dra:.7f}", "dec": f"{pdec + ddec:.7f}", "mjd": f"{t0 + 0.13 * k:.6f}",
                          "w1mpro": f"{10.512 + jump + 0.02 * math.sin(3 * v + k):.3f}", "w1sigmpro": "0.021",
                          "w2mpro": f"{10.488 + jump + 0.03 * math.cos(v * k):.3f}" if (v, k) != (4, 2) else None,
-                         "w2sigmpro": "0.025", "qual_frame": "0" if (v, k) == (7, 5) else "10", "qi_fact": "1.0"})
+                         "w2sigmpro": "0.025", "qual_frame": "0" if (v, k) == (7, 5) else "10", "qi_fact": "1.0", "moon_masked": "00"})
     return rows
 
 
@@ -67,7 +68,7 @@ def _ipac(cols: list[str], rows: list[dict[str, Any]]) -> str:
 class FakeIrsa:
     """IRSA Gator/TAP stand-in: per-position behaviour 'ok' (rows), 'empty', 'fail' or 'flaky' (fails once)."""
 
-    COLS = ["ra", "dec", "mjd", "w1mpro", "w1sigmpro", "w2mpro", "w2sigmpro", "qual_frame", "qi_fact"]
+    COLS = ["ra", "dec", "mjd", "w1mpro", "w1sigmpro", "w2mpro", "w2sigmpro", "qual_frame", "qi_fact", "moon_masked"]
 
     def __init__(self, behaviour: dict[str, str], rows_by_key: dict[str, list[dict[str, Any]]]) -> None:
         self.behaviour = behaviour
@@ -145,6 +146,13 @@ def test_section_3c_output_is_byte_identical_after_refactor(tmp_path: Path, cfg:
     # under test is unchanged, so the recorded radius is put back before hashing.
     assert out["neowise"]["comparison"]["radius_arcsec"] == 600.0
     golden = dict(out["neowise"], comparison=dict(out["neowise"]["comparison"], radius_arcsec=150.0))
+    # It also predates config 1.15.0, which records the exposure cut and the visit size. No fake exposure is
+    # Moon-flagged and every visit has 12 or 13 exposures, so no exposure and no visit is dropped and the visits are
+    # the ones the golden record holds; the new record is checked here and left out of the hash.
+    cuts = golden.pop("frame_cuts")
+    assert cuts == {"exclude_moon_masked": True, "min_frames_per_visit": 8, "n_frames_quality": 21 * 13 - 2,
+                    "n_dropped_moon_masked": 0, "n_moon_masked_unknown": 0, "dropped_visits": [],
+                    "n_visits_dropped_few_frames": 0, "n_frames_kept": 21 * 13 - 2}
     assert hashlib.sha256(json.dumps(golden).encode()).hexdigest() == SECTION_3C_GOLDEN_SHA256
 
 
@@ -161,6 +169,161 @@ def test_bin_neowise_visits_drops_bad_frames_and_keeps_pm_vectors() -> None:
     assert list(neo)[:5] == ["mjd", "w1_mjy", "w2_mjy", "w1_err_mjy", "w2_err_mjy"]
     assert bin_neowise_visits([{"mjd": "56650.0", "w1mpro": "10.0", "w2mpro": "10.0", "qual_frame": "0"}],
                               ra=RA, dec=DEC, pmra=0.0, pmdec=0.0) is None
+
+
+# ------------------------------------------------------------------- exposure cut and visit size (config 1.15.0)
+
+
+def _moon_rows() -> list[dict[str, Any]]:
+    """21 visits of 13 clean exposures, plus the case of Gaia DR3 3885323971121898880: one visit that is a single
+    Moon-flagged exposure 0.37 mag faint in W2, and one visit of three clean exposures."""
+    rows = _fake_neowise_rows()
+    t_moon = 56650.0 + 182.6 * 21
+    rows.append({"ra": f"{RA:.7f}", "dec": f"{DEC:.7f}", "mjd": f"{t_moon:.6f}", "w1mpro": "10.510", "w1sigmpro": "0.021",
+                 "w2mpro": "10.860", "w2sigmpro": "0.174", "qual_frame": "10", "qi_fact": "1.0", "moon_masked": "11"})
+    t_few = 56650.0 + 182.6 * 22
+    for k in range(3):
+        rows.append({"ra": f"{RA:.7f}", "dec": f"{DEC:.7f}", "mjd": f"{t_few + 0.13 * k:.6f}", "w1mpro": "10.512", "w1sigmpro": "0.021",
+                     "w2mpro": "10.640", "w2sigmpro": "0.025", "qual_frame": "10", "qi_fact": "1.0", "moon_masked": "00"})
+    return rows
+
+
+def test_moon_masked_flag_reads_both_bands_and_numeric_forms() -> None:
+    from oddstar.io.neowise_bulk import moon_masked_flag
+
+    assert moon_masked_flag("00") is False and moon_masked_flag(0) is False and moon_masked_flag("0") is False
+    for flagged in ("11", "01", "10", 1, 10, 11, "1.0", " 01 "):
+        assert moon_masked_flag(flagged) is True, flagged
+    for absent in (None, "", "null", "nan"):
+        assert moon_masked_flag(absent) is None, absent
+
+
+def test_one_moon_exposure_is_not_a_visit_and_a_short_visit_is_dropped(cfg: Any) -> None:
+    from oddstar.io.neowise_bulk import exposure_cut_settings
+
+    rows = _moon_rows()
+    # Without the cuts (the rule until config 1.14.0) the single Moon exposure is a visit of its own, 0.37 mag faint
+    # in W2 with the floor error of a full visit, and the channel flags the star on that jump
+    old = bin_neowise_visits(rows, ra=RA, dec=DEC, pmra=PMRA, pmdec=PMDEC)
+    assert old is not None and old[0]["visit_n_frames"][-2:] == [1, 3] and len(old[0]["mjd"]) == 23
+    w2 = old[0]["w2_mjy"]
+    assert -2.5 * math.log10(w2[21] / np.median(w2[:21])) == pytest.approx(0.37, abs=0.02)
+    ch = build_channel("ir_timedomain", cfg, Path("."))
+    star_old = dict(_star("1", RA, DEC), neowise=old[0], vetting_archive={"query_status": {"neowise": "ok"}})
+    m_old = ch.measure(star_old, {})
+    assert ch.score(m_old).flagged and m_old.values["max_jump_snr"] > float(cfg.channels["ir_timedomain"]["jump_snr_threshold"])
+
+    # With the config values: the Moon exposure is dropped, the three-exposure visit is dropped, 21 visits are left
+    settings = exposure_cut_settings(cfg)
+    assert settings == {"exclude_moon_masked": True, "min_frames_per_visit": 8}
+    new = bin_neowise_visits(rows, ra=RA, dec=DEC, pmra=PMRA, pmdec=PMDEC, **settings)
+    assert new is not None
+    neo, windows, _ = new
+    assert len(neo["mjd"]) == len(windows) == 21 and min(neo["visit_n_frames"]) >= 8
+    cuts = neo["frame_cuts"]
+    assert cuts["n_dropped_moon_masked"] == 1 and cuts["n_moon_masked_unknown"] == 0
+    assert cuts["n_visits_dropped_few_frames"] == 1 and cuts["dropped_visits"][0]["n_frames"] == 3
+    assert cuts["n_frames_kept"] == sum(neo["visit_n_frames"]) == 21 * 13 - 2
+    # The 21 visits kept are the visits of the old rule, value for value
+    assert neo["w2_mjy"] == old[0]["w2_mjy"][:21] and neo["w1_err_mjy"] == old[0]["w1_err_mjy"][:21]
+    star_new = dict(_star("1", RA, DEC), neowise=neo, vetting_archive={"query_status": {"neowise": "ok"}})
+    assert not ch.score(ch.measure(star_new, {})).flagged
+
+    # A real change seen in full visits is still found: the cuts remove exposures, not signals
+    neo_step = bin_neowise_visits(_fake_neowise_rows(step_mag=0.3), ra=RA, dec=DEC, pmra=PMRA, pmdec=PMDEC, **settings)
+    assert neo_step is not None
+    assert ch.score(ch.measure(dict(_star("2", RA, DEC), neowise=neo_step[0], vetting_archive={"query_status": {"neowise": "ok"}}), {})).flagged
+
+    # Nothing but short or Moon-flagged visits: no light curve at all
+    assert bin_neowise_visits(rows[-4:], ra=RA, dec=DEC, pmra=PMRA, pmdec=PMDEC, **settings) is None
+
+
+def test_survey_fetch_asks_for_the_moon_column_and_applies_the_cuts(tmp_path: Path, cfg: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    from oddstar.io import neowise_bulk as nbk
+
+    assert "moon_masked" in nbk.BULK_GATOR_SELCOLS.split(",") and "moon_masked" in nbk.BULK_TAP_COLUMNS
+    star = _star("1", RA, DEC)
+    key = FakeIrsa.key(RA, DEC)
+    fake = FakeIrsa({key: "ok"}, {key: _moon_rows()})
+    asked: list[str] = []
+    real_get = fake.get
+
+    def get(url: str, params: dict[str, Any] | None = None, timeout: float = 0) -> Any:
+        asked.append(str((params or {}).get("selcols")))
+        return real_get(url, params, timeout)
+
+    monkeypatch.setattr(requests, "get", get)
+    monkeypatch.setattr(requests, "post", fake.post)
+    out, summary = enrich_sample_neowise([star], cfg, RawCache(tmp_path / "raw"), sleep=lambda s: None)
+    assert asked == [nbk.BULK_GATOR_SELCOLS] and summary["n_ok"] == 1
+    neo = out[0]["neowise"]
+    assert len(neo["mjd"]) == 21 and neo["frame_cuts"]["n_dropped_moon_masked"] == 1 and neo["frame_cuts"]["n_visits_dropped_few_frames"] == 1
+    assert out[0]["neowise_fetch"]["n_visits"] == 21 and out[0]["neowise_fetch"]["n_rows"] == 21 * 13 + 4
+    assert not build_channel("ir_timedomain", cfg, Path(".")).score(build_channel("ir_timedomain", cfg, Path(".")).measure(out[0], {})).flagged
+
+
+def test_comparison_stars_drop_moon_masked_exposures() -> None:
+    from oddstar.io.optical_timeseries import build_neowise_comparison
+
+    windows = [(56650.0 + 182.6 * v, 56650.0 + 182.6 * v + 1.6) for v in range(6)]
+    rows = []
+    for i in range(4):  # four field stars 60" apart, each seen 6 times per visit; in visit 3 half the exposures are Moon-flagged and 0.4 mag faint in W2
+        for v, (lo, _) in enumerate(windows):
+            for k in range(6):
+                moon = v == 3 and k < 3
+                rows.append({"ra": f"{RA + (i + 1) * 60.0 / 3600.0 / math.cos(math.radians(DEC)):.7f}", "dec": f"{DEC:.7f}", "mjd": f"{lo + 0.13 * k:.6f}",
+                             "w1mpro": "10.500", "w2mpro": "10.900" if moon else "10.500", "qual_frame": "10", "moon_masked": "11" if moon else "00"})
+    kw = dict(ra=RA, dec=DEC, visit_windows=windows, target_w1_mag=10.5, exclude_arcsec=8.0, mag_window=1.0, min_stars=3, max_stars=10)
+    kept = build_neowise_comparison(rows, **kw)
+    cut = build_neowise_comparison(rows, exclude_moon_masked=True, **kw)
+    assert kept["status"] == cut["status"] == "ok" and kept["n_detections_dropped_moon_masked"] == 0
+    assert cut["n_detections_dropped_moon_masked"] == 4 * 3 and cut["n_detections"] == kept["n_detections"] - 12
+    # Half of six exposures 0.4 mag faint moves the visit median by 0.2 mag; without them the ensemble is flat
+    assert kept["ensemble_dw2_mag"][3] == pytest.approx(0.2, abs=0.01) and cut["ensemble_dw2_mag"][3] == pytest.approx(0.0, abs=0.001)
+
+
+def test_a_fetch_without_the_moon_column_is_a_failed_fetch_in_search_and_in_vetting(tmp_path: Path, cfg: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The Moon cut must not be skipped in silence: rows without the column give no light curve and say why.
+
+    This is what happened to vetting in the first run of config 1.15.0: it took Gator's default columns, which do not
+    hold `moon_masked`, kept every exposure and vetted visits the search had not scored.
+    """
+    from oddstar.io import neowise_bulk as nbk
+
+    bare = [{k: v for k, v in r.items() if k != "moon_masked"} for r in _fake_neowise_rows()]
+    binned = bin_neowise_visits(bare, ra=RA, dec=DEC, pmra=PMRA, pmdec=PMDEC, **nbk.exposure_cut_settings(cfg))
+    assert binned is not None and binned[0]["frame_cuts"]["n_moon_masked_unknown"] == 21 * 13 - 2
+    why = nbk.missing_moon_column(binned[0])
+    assert why is not None and why.startswith("failed: moon_masked missing in 271 of 271 exposures")
+    assert nbk.missing_moon_column(bin_neowise_visits(_fake_neowise_rows(), ra=RA, dec=DEC, pmra=PMRA, pmdec=PMDEC, **nbk.exposure_cut_settings(cfg))[0]) is None
+    assert nbk.missing_moon_column(bin_neowise_visits(bare, ra=RA, dec=DEC, pmra=PMRA, pmdec=PMDEC)[0]) is None  # cut not asked for
+
+    # Search: the star is not searched
+    key = FakeIrsa.key(RA, DEC)
+    fake = FakeIrsa({key: "ok"}, {key: bare})
+    monkeypatch.setattr(requests, "get", fake.get)
+    monkeypatch.setattr(requests, "post", fake.post)
+    out, summary = enrich_sample_neowise([_star("1", RA, DEC)], cfg, RawCache(tmp_path / "raw"), sleep=lambda s: None)
+    assert summary["n_failed"] == 1 and out[0]["neowise"]["mjd"] == [] and out[0]["neowise_fetch"]["status"] == why
+    assert neowise_search_status(out[0], int(cfg.channels["ir_timedomain"]["min_visits"]))[0] == "failed"
+
+    # Vetting: no light curve, and the query status says why. It sends the request the survey fetch sends.
+    asked: list[dict[str, Any]] = []
+    cache = RawCache(tmp_path / "raw2")
+
+    def gator(**kw: Any) -> Any:
+        if kw["catalog"] == "neowiser_p1bs_psd" and kw["radius_arcsec"] == 3.0:
+            asked.append(kw)
+            man = cache.put(archive="neowise", release="neowise_r", request_signature="fake", query_text="q", payload=b"[]", row_count=0)
+            return bare, man, False
+        raise ArchiveAccessError("offline")
+
+    monkeypatch.setattr(ls, "_gator_cone_cached", gator)
+    star = {"source_id": "123", "name": "x", "ra_deg": RA, "dec_deg": DEC, "pmra_mas_yr": PMRA, "pmdec_mas_yr": PMDEC,
+            "mags": {"G": 11.0, "W1": 10.5, "W2": 10.5}, "flux_mjy": {}, "flux_err_mjy": {}, "vetting_archive": {"query_status": {}}}
+    vetted, _ = ls.enrich_star_live_for_vetting(star, cfg, cache, enrich_optical=False, sleep=lambda s: None)
+    assert asked and asked[0]["selcols"] == nbk.BULK_GATOR_SELCOLS
+    assert vetted["vetting_archive"]["query_status"]["neowise"] == why and not (vetted.get("neowise") or {}).get("mjd")
 
 
 def _survey(n_ok: int = 2) -> tuple[list[dict[str, Any]], FakeIrsa]:

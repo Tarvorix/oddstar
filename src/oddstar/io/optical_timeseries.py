@@ -779,10 +779,12 @@ def build_neowise_comparison(
     min_stars: int,
     max_stars: int,
     link_arcsec: float = 1.5,
+    exclude_moon_masked: bool = False,
 ) -> dict[str, Any]:
     """Field-star ensemble on the target's NEOWISE visit grid from one `neowiser_p1bs_psd` cone.
 
-    Detections (`qual_frame > 0`) are grouped into stars by friends-of-friends linking within `link_arcsec` on the
+    Detections (`qual_frame > 0`, and since config 1.15.0 passing the Moon cut the target's exposures pass:
+    `oddstar.io.neowise_bulk.exposure_passes_cuts`) are grouped into stars by friends-of-friends linking within `link_arcsec` on the
     tangent plane. Stars within `exclude_arcsec` of the target, outside `|W1 - W1_target| <= mag_window`, or
     detected in fewer than half of the target's visits are dropped; the `max_stars` closest in W1 are kept. For
     each kept star and visit window the median W1/W2 is taken and the star's own median over visits removed. The
@@ -799,16 +801,23 @@ def build_neowise_comparison(
             return None
         return None if (math.isnan(x) or x <= -900.0) else x
 
+    from oddstar.io.neowise_bulk import exposure_passes_cuts
+
     det = []
+    n_cut = 0
     cos_d = math.cos(math.radians(dec))
     for r in rows:
         r_ra, r_dec, mjd, w1, w2 = (_f(r.get(k)) for k in ("ra", "dec", "mjd", "w1mpro", "w2mpro"))
         qf = _f(r.get("qual_frame"))
         if None in (r_ra, r_dec, mjd, w1, w2) or (qf is not None and qf <= 0):
             continue
+        if not exposure_passes_cuts(r, exclude_moon_masked=exclude_moon_masked):
+            n_cut += 1
+            continue
         dra = ((r_ra - ra + 540.0) % 360.0 - 180.0) * cos_d * 3600.0  # type: ignore[operator]
         det.append((dra, (r_dec - dec) * 3600.0, mjd, w1, w2))  # type: ignore[operator]
-    out: dict[str, Any] = {"n_detections": len(det), "n_stars": 0, "status": "too_few_comparison_stars", "stars": []}
+    out: dict[str, Any] = {"n_detections": len(det), "n_detections_dropped_moon_masked": n_cut, "n_stars": 0,
+                           "status": "too_few_comparison_stars", "stars": []}
     if len(det) < 2:
         return out
     arr = np.asarray(det, dtype=float)

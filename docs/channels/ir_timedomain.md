@@ -18,6 +18,7 @@ Defined in `configs/default.yaml` under `channels.ir_timedomain`:
 - `optical_flat_max_chi2: 2.5`, `min_visits: 6`
 - `neowise_bulk_max_attempts: 3`, `neowise_bulk_retry_backoff_s: 2.0` (survey NEOWISE fetch, since 1.1.0)
 - `neowise_bulk_workers: 4` (concurrent IRSA requests of the survey fetch under one shared rate limit, since 1.1.1)
+- `neowise_exclude_moon_masked: true`, `neowise_min_frames_per_visit: 8` (exposure cut and visit size, since 1.15.0)
 
 ## Known Impostors
 - Bright blended W1/W2 neighbours, Mira/LPV long-period variables, and scan-direction detector systematics.
@@ -79,3 +80,55 @@ Fixtures set explicit `w1_w2_neighbour_blend` / `scan_systematic` flags (present
   `second_survey_comparable_frac` (optical change comparable to the IR one: photospheric/accretion variability or a blended
   variable, contradicting circumstellar dust); `not_evaluated` when no season overlaps the window; otherwise `pass` with the
   classification and numbers, never described as clean when a significant change was found.
+
+## The checks know which channel flagged the star (config 1.14.0)
+`systematics_window`, `neighbour_signal` and `second_survey` each have a TESS part and a NEOWISE part. A dip candidate
+in the detrend edge zone of a TESS sector (see `optical_dips.md`) keeps the TESS part `not_evaluated`, and until config
+1.14.0 it also turned a `pass` of the whole check into `not_evaluated`, whatever the star had been flagged for. That
+guard exists for a claimed optical dip: the running median can erase a dip next to a data gap, so "no dip found"
+must not pass. A star flagged by this channel only claims no optical dip.
+
+`vet_target` now passes the light-curve channels that flagged the star (`signals`) to the checks. For a star flagged
+by `ir_timedomain` and not by `optical_dips`:
+
+- `systematics_window` and `neighbour_signal` keep the verdict of their NEOWISE part when that part passed. The note
+  starts by saying the TESS candidate is reported only, the TESS part stays `not_evaluated` in the metrics with its
+  candidates, and the metrics hold `signals` and `edge_zone_reported_only`.
+- `second_survey` tests the infrared context only; the metrics list the dip context under `contexts_not_under_test`.
+- Nothing else changes: a NEOWISE part that is `not_evaluated` carries no pass, a TESS part that fails still fails
+  the check, and `pipeline_agreement` and `sso_crossing` (TESS only) stay `not_evaluated` while a candidate lies in
+  the edge zone.
+
+A star flagged by both channels, a star flagged by no light-curve channel, and a direct call of a check without
+`signals` behave as before. One-star mode (`inspect --live`) scores every channel, so the dip channel has to leave
+the star unflagged on its own TESS light curve for this to apply; since 1.14.0 one-star mode gives the dip channel
+that light curve (`_attach_single_star_search_data`).
+
+The case that led to the rule: halo batch 5 (config 1.13.0), Gaia DR3 3885323971121898880 and 3263448268991427712,
+both flagged by this channel only. In the batch run the TESS archive did not answer, the three checks passed on their
+NEOWISE parts and two checks were open. Re-run with TESS loaded, one edge-zone bin (sector 22, 0.10 d from the edge)
+and fifteen (sector 31) left five checks open, although the detrend found no dip above the threshold in either star.
+
+## Exposure cut and visit size (config 1.15.0)
+A visit is the median of the single exposures of one pass of the satellite (about a week every half year; 14
+exposures at the median). Until config 1.15.0 every exposure with `qual_frame > 0` was used and a visit could be one
+exposure. Now, in the search and in vetting alike (`oddstar.io.neowise_bulk.bin_neowise_visits` with
+`exposure_cut_settings(cfg)`):
+
+- an exposure whose `moon_masked` flags W1 or W2 is dropped (`neowise_exclude_moon_masked`). Such exposures are off
+  by more than 0.3 mag in W2 8.0 per cent of the time against 0.89 per cent for the rest;
+- a visit left with fewer than `neowise_min_frames_per_visit` (8) exposures is dropped whole. Visits of 5 to 7
+  exposures are off by more than 0.1 mag in W2 3.8 per cent of the time, visits of 8 to 9 0.86 per cent, visits of
+  12 or more 0.2 per cent;
+- the field stars of the `systematics_window` ensemble lose their Moon-flagged detections too;
+- the search and vetting send the same request (one column set that holds `moon_masked`), so vetting reads the rows
+  the search scored. A fetch whose rows lack the column is a failed fetch and the star is not searched or vetted on it;
+- `neowise.frame_cuts` records what was dropped (exposures, visits with date and size).
+
+The numbers are from the 370,600 exposures of halo batch 5 (`configs/CHANGELOG.md`, 1.15.0). The case that led to
+the rule is Gaia DR3 3885323971121898880: a jump of S/N 8.75 that was one exposure 5.8 degrees from the Moon
+(`review/adversarial-2026-11-27.md`, lesson L009).
+
+Known and not handled: exposures inside the South Atlantic Anomaly are kept (measured, see the changelog), and a slow
+fade of a few mmag per year common to the stars of a field is not removed before `slope_snr` is computed.
+

@@ -105,3 +105,10 @@ Defined in `configs/default.yaml` under `channels.spectral_lines`:
 
 ## Lessons Applied
 - Require multi-exposure persistence and joint sky-spectrum matching.
+
+## One-star mode (config 1.14.0)
+`inspect --live` now loads the two LAMOST epochs of the star the way `search spectral_lines --live` does
+(`enrich_sample_lamost`), so the channel and the spectral checks read the star's own spectra. Before, one-star mode
+loaded no spectrum and the channel reported "not flagged" on nothing. A star with one usable epoch or none keeps the
+reason in `spectra_fetch`.
+

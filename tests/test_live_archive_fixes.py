@@ -624,7 +624,7 @@ def test_comparison_cone_asks_only_for_stars_near_the_target_brightness(tmp_path
     out, _ = ls.enrich_star_live_for_vetting(star, cfg, cache, enrich_optical=False, sleep=lambda s: None)
     itd = cfg.channels["ir_timedomain"]
     assert asked["radius_arcsec"] == float(itd["neowise_comparison_radius_arcsec"]) == 600.0
-    assert asked["selcols"] == "ra,dec,mjd,w1mpro,w2mpro,qual_frame"
+    assert asked["selcols"] == "ra,dec,mjd,w1mpro,w2mpro,qual_frame,moon_masked"  # moon_masked since config 1.15.0
     lo, hi = (float(x) for x in asked["constraints"].replace("w1mpro between ", "").split(" and "))
     half = float(itd["neowise_comparison_mag_window"]) + ls.NEOWISE_COMPARISON_FETCH_MARGIN_MAG
     assert hi - lo == pytest.approx(2 * half, abs=0.011) and (lo + hi) / 2 == pytest.approx(10.51, abs=0.05)

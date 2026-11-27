@@ -2,6 +2,148 @@
 
 All threshold, sample-cut, and prompt changes must be logged here under Ground Rule R4 before running validation or search.
 
+## [1.15.0] - 2026-11-27
+
+### Infrared time domain: Moon-flagged exposures are dropped and a visit needs eight exposures
+Halo batch 5 (run `v1130-halo-b5a-ir_timedomain`, config 1.13.0) flagged Gaia DR3 3885323971121898880 for a W2 jump
+of S/N 8.75 and fusion put it at Tier C with a false-alarm probability of 4.9e-7. Three review rounds
+(`review/adversarial-2026-11-27.md`) found the jump to be one exposure: the "visit" of 2023.93 is the single
+exposure 56796r/046, `moon_masked` 11, taken 5.8 degrees from the Moon, with a W2 sky level of 801 against about 50
+and W2 = 12.675 +/- 0.174 against a median of 12.306, 2.1 times its own error. The pipeline kept every exposure
+with `qual_frame > 0`, formed a visit from any number of exposures, and gave a one-exposure visit the error floor
+of a full visit (2 per cent of the flux), which turned a 2.1-sigma point into S/N 8.75.
+
+Measured before the rule was fixed, on the 370,600 exposures (`qual_frame > 0`, W1 and W2 present) and 21,206
+visits of the 997 batch stars with a light curve, fetched again with `moon_masked`, `saa_sep`, `qi_fact` and the
+per-band S/N. Deviations are from each star's median over its clean exposures.
+
+| Exposures | n | W2 robust scatter | W2 off by > 0.3 mag | W1 off by > 0.3 mag |
+| --- | --- | --- | --- | --- |
+| `moon_masked` 00 | 360,380 | 0.050 mag | 0.89 % | 0.35 % |
+| `moon_masked` 01 (W2 flagged) | 3,594 | 0.059 mag | 1.56 % | 0.42 % |
+| `moon_masked` 11 (both flagged) | 6,626 | 0.080 mag | 8.00 % | 0.45 % |
+| clean, `saa_sep` < 0 | 20,115 | 0.055 mag | 3.48 % | 1.66 % |
+| clean, `saa_sep` >= 0 | 340,265 | 0.049 mag | 0.74 % | 0.27 % |
+| clean, `qi_fact` 0.5 | 76,853 | 0.056 mag | 0.96 % | 0.24 % |
+| clean, `qi_fact` 1.0 | 283,527 | 0.047 mag | 0.87 % | 0.38 % |
+
+For stars of W2 13 to 14.5 the Moon-flagged rate is 21.2 per cent against 2.5 per cent. With Moon-flagged
+exposures removed, the W2 median of a visit against the star's median, by the number of exposures left in the visit:
+
+| Exposures in the visit | Visits | Off by > 0.1 mag |
+| --- | --- | --- |
+| 1 to 2 | 65 | 10.8 % |
+| 3 to 4 | 69 | 2.9 % |
+| 5 to 7 | 186 | 3.8 % |
+| 8 to 9 | 464 | 0.86 % |
+| 10 to 11 | 3,772 | 0.40 % |
+| 12 to 15 | 9,322 | 0.19 % |
+| 16 and more | 7,321 | 0.15 % |
+
+A visit holds 14 exposures at the median, 10 at the 5th percentile and 8 at the 1st, before any cut.
+
+The rule:
+
+- **`neowise_exclude_moon_masked: true`**: an exposure whose `moon_masked` flags W1 or W2 is dropped (2.8 per cent
+  of the exposures). Vetting now sends the request the survey fetch sends (one column set that holds `moon_masked`;
+  until now vetting took Gator's default columns, which do not hold it), so it reads from the cache the rows the
+  search scored. A fetch whose rows lack the column, with the cut switched on, is a failed fetch: the star is not
+  searched, or its infrared checks are `not_evaluated`, and the status says why.
+- **`neowise_min_frames_per_visit: 8`**: a visit left with fewer than eight exposures is dropped whole (1.5 per cent
+  of the visits; one star of 997 falls below `min_visits`). Eight is where the rate of 0.1 mag deviations comes down
+  to that of normal visits, and it is the 1st percentile of the visit size.
+- **Vetting reads the same visits**: `enrich_star_live_for_vetting` bins the same rows with the same two values,
+  and the comparison-star ensemble of `systematics_window` drops Moon-flagged detections of the field stars. A first
+  run of this version showed why the rows must be the same: with vetting on the default columns the cut was skipped
+  there, and Gaia DR3 3732696398384550400, flagged by the search on a W1 chi-square above 5 and Rejected in the
+  1.13.0 run as saturated, came out of vetting with a W1 chi-square of 4.46 and no failed check.
+- **On record**: `neowise.frame_cuts` holds the two values, the number of exposures dropped, of rows without the
+  column and of visits dropped with their dates and sizes.
+
+Not changed, with the reason:
+
+- **South Atlantic Anomaly**: exposures inside it (`saa_sep` < 0) are off by more than 0.3 mag 3.5 per cent of the
+  time against 0.7 per cent, but they are up to a fifth of a star's exposures, a visit median of eight or more
+  absorbs that rate, and with the cut applied five stars that were not flagged became flagged; the three looked at
+  went from a slope S/N of 3.5 to 3.9 to one of 4.1 to 4.4 on thinner visits (threshold 4.0). No cut.
+- **`qi_fact`**: 0.96 against 0.87 per cent. No cut.
+- **Thresholds of the channel** (`reduced_chi2_threshold`, `slope_snr_threshold`, `jump_snr_threshold`), the visit
+  error floor and `min_visits`.
+- **A slow fade common to the stars**: round 1 of the review measured up to 4 mmag per year of fading in W1 and W2
+  in all four stars of the field. `slope_snr` does not account for it. A rule needs that drift measured over the
+  sample first.
+
+Effect expected on halo batch 5, computed from the cached exposures before the run (thresholds unchanged): 9 stars
+flagged instead of 15. Lost: 3885323971121898880 (its light curve is flat without the Moon exposure: reduced
+chi-square 0.46, jump S/N 1.14), 2516103584161556864 and 3579354864642143104 (Moon cut), 2160490806133919616 and
+3644993269278668416 (visits of one to four exposures), and 3263448268991427712 (slope S/N 4.63 with every visit,
+3.90 once its visits of 7, 6 and 5 exposures are dropped; threshold 4.0). No star is newly flagged. Of the six,
+3885323971121898880 and 3263448268991427712 were Tier C in fusion run `v1130-halo-b5a-fusion`; the other four were
+already Rejected or Explained by vetting.
+
+### Effect on the certificates
+`oddstar/io/neowise_bulk.py`, `oddstar/io/live_survey.py` and `oddstar/io/optical_timeseries.py` are part of the
+certificate fingerprint, so all certificates are reissued. The fixtures of the validation suites carry visits that
+are already binned, so no check result of the benchmark and impostor suites is expected to change.
+
+## [1.14.0] - 2026-11-27
+
+### Light-curve checks: an edge-zone dip candidate guards a claimed dip, not an infrared flag
+Halo batch 5 (runs `v1130-halo-b5a-*`, config 1.13.0, 1,000 stars after random_index 679111607) left two stars at
+Tier C that `ir_timedomain` alone had flagged: Gaia DR3 3885323971121898880 (W2 jump S/N 8.75) and
+3263448268991427712 (W2 slope S/N 4.03). During their vetting the TESS archive did not answer, so the TESS parts of
+the checks were `not_evaluated`, `systematics_window`, `neighbour_signal` and `second_survey` passed on their
+NEOWISE parts, and `pipeline_agreement` and `sso_crossing` stayed open: two open checks each. Both stars were then
+run through `inspect --live` with TESS answering. The detrend found no dip above `min_dip_depth_frac` in either
+star, but one bin of the first (sector 22, 0.10 d from a segment edge) and fifteen of the second (sector 31) are dip
+candidates in the detrend edge zone, and the rule of that zone turned all three passes into `not_evaluated`: five
+open checks each. The infrared measurements behind the three passes were the same numbers in both runs.
+
+The edge-zone rule says that "no dip found" must not pass where the running median can erase a dip. That protects
+a claimed optical dip. Neither star was flagged for one. The checks could not know: they were not told which
+channel had flagged the star.
+
+The rule, written after these two stars were vetted and before any star is vetted with it. No threshold changes.
+
+- **`vet_target` passes the light-curve channels that flagged the star** (`ir_timedomain`, `optical_dips`) to
+  `run_lc_vetting` as `signals`. When no channel flagged the star, or a check is called directly, `signals` is
+  unknown and every check behaves as before.
+- **`systematics_window` and `neighbour_signal`**: for a star flagged by `ir_timedomain` and not by `optical_dips`,
+  an edge-zone candidate no longer turns the check from `pass` to `not_evaluated` when the NEOWISE part of the
+  check passed. The note starts by saying so, the TESS part stays `not_evaluated` with its candidates in the
+  metrics, and the metrics hold `signals` and `edge_zone_reported_only`.
+- **`second_survey`**: for such a star the dip context is not tested (listed under `contexts_not_under_test`). The
+  infrared context is tested whenever the data hold an infrared variation, whichever channel flagged.
+- **Not changed**: a NEOWISE part that is `not_evaluated` carries no pass; a TESS part that fails still fails the
+  check; `pipeline_agreement` and `sso_crossing` read TESS only and stay `not_evaluated` while a candidate lies in
+  the edge zone; a star flagged by both channels is held by the candidate as before.
+
+Effect expected on the two stars: `systematics_window`, `neighbour_signal` and `second_survey` pass again,
+`pipeline_agreement` and `sso_crossing` stay open (two open checks, as in the batch run). No tier changes: both are
+Tier C before and after. This change says nothing about whether their infrared flags are real. The flag of
+3885323971121898880 rests on one visit (2023.93) that holds a single exposure, 0.39 mag faint in W2 with W1
+unchanged; `ir_timedomain` still forms a visit from one exposure and applies no cut on Moon or sky level, and a
+rule for that needs thresholds measured on real exposures first.
+
+### One-star mode: the dip and line channels read the star's own survey data
+`inspect --live` loaded TESS only as `lightcurves.tess_sectors`, which the checks read and `optical_dips` does not,
+and loaded no spectra. Both channels therefore measured nothing and reported "not flagged": Gaia DR3
+6320500639030735872, flagged by the batch dip search (depth 0.047, S/N 12.4, sector 51), came back from one-star
+mode with `n_points_searched` 0, no flagged channel and tier Explained. One-star mode now attaches the QLP light
+curve (`enrich_sample_tess`) and the two LAMOST epochs (`enrich_sample_lamost`) the sample searches use, before
+the channels measure; the manifests of what was fetched are in the dossier provenance. A star without coverage or
+whose fetch failed keeps the reason in `tess_fetch` / `spectra_fetch`. No threshold changes.
+
+The dossier light-curve plot assumed the QLP and TESScut series share the TESS time axis. The survey loader fills
+the QLP series only, so the plot raised once a real light curve was present; each series is now drawn only when it
+is on that axis.
+
+### Effect on the certificates
+`oddstar/vet/lc_checks.py`, `oddstar/vet/engine.py` and `oddstar/dossier/plots.py` are part of the certificate
+fingerprint, so all certificates are reissued. The fixtures of the validation suites carry explicit vetting flags
+and no edge-zone candidate with a passing NEOWISE part, so no check result of the benchmark and impostor suites is
+expected to change.
+
 ## [1.13.0] - 2026-11-19
 
 ### Dip checks: the dip the search flagged must be in the light curves the checks read

@@ -1,4 +1,4 @@
-version: "1.13.0"
+version: "1.15.0"
 
 storage:
   max_cache_gb: 10.0
@@ -86,6 +86,11 @@ channels:
     second_survey_min_abs_corr: 0.6
     second_survey_slope_sigma: 3.0
     second_survey_comparable_frac: 0.5
+    # Exposure cut and visit size (since 1.15.0; search and vetting; measured on 370,600 exposures of halo batch 5,
+    # see configs/CHANGELOG.md): an exposure whose moon_masked flags W1 or W2 is dropped, and a visit left with
+    # fewer exposures than the minimum is dropped whole
+    neowise_exclude_moon_masked: true
+    neowise_min_frames_per_visit: 8
     # Survey-scale NEOWISE-only fetch (oddstar.io.neowise_bulk); rate limit comes from archives.neowise
     neowise_bulk_max_attempts: 3
     neowise_bulk_retry_backoff_s: 2.0

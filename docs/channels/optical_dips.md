@@ -128,3 +128,17 @@ box at normal brightness. Of the 68 flagged stars of that run it was the only on
 
 Not covered: the search still accepts such a sector. A sector whose flux is noise on a level near zero should not be
 searched at all; that rule needs a threshold and a measurement on real sectors.
+
+## One-star mode searches the star's own light curve (config 1.14.0)
+`search optical_dips --live` reads the QLP light curve of every sample star (`enrich_sample_tess`). `inspect --live`
+did not: the single-star fetch stores TESS only as `lightcurves.tess_sectors`, which the checks read and the channel
+does not, so the channel measured zero points and reported "not flagged" for a star it had not looked at (halo batch
+5, Gaia DR3 6320500639030735872: flagged in the batch search, `n_points_searched` 0 in one-star mode). One-star mode
+now attaches the same QLP light curve before the channels measure (and the two LAMOST epochs for `spectral_lines`);
+a star without TESS coverage or whose fetch failed keeps the reason in `tess_fetch` and is not searched. The dossier
+light-curve plot draws the QLP and TESScut series only when each is on the plotted time axis (the survey loader fills
+the QLP series alone, which made the plot fail once a real light curve was present).
+
+The edge-zone guard of the detrend-based checks applies to a claimed dip. For a star flagged by `ir_timedomain` only
+see "The checks know which channel flagged the star" in `ir_timedomain.md`.
+

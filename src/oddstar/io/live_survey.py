@@ -1711,12 +1711,19 @@ def enrich_star_live_for_vetting(
 
     # 3c. NEOWISE-R multi-epoch W1/W2 light curve (IRSA Gator fast path -> IRSA TAP). The query and the visit binning
     #     are shared with the survey-scale NEOWISE-only path in oddstar.io.neowise_bulk.
-    from oddstar.io.neowise_bulk import bin_neowise_visits, fetch_neowise_single_exposures
+    from oddstar.io.neowise_bulk import bin_neowise_visits, exposure_cut_settings, fetch_neowise_single_exposures, missing_moon_column
 
+    # The same request as the survey fetch (same columns, so the same cached rows), the same exposure cut and the same
+    # visit size (config 1.15.0): vetting reads the visits the search scored
     neo_rows, neo_manifests, qs["neowise"], _ = fetch_neowise_single_exposures(ra, dec, cache)
     manifests.extend(neo_manifests)
 
-    binned = bin_neowise_visits(neo_rows, ra=ra, dec=dec, pmra=pmra, pmdec=pmdec) if neo_rows else None
+    frame_cuts = exposure_cut_settings(cfg)
+    binned = bin_neowise_visits(neo_rows, ra=ra, dec=dec, pmra=pmra, pmdec=pmdec, **frame_cuts) if neo_rows else None
+    no_column = missing_moon_column(binned[0]) if binned is not None else None
+    if no_column:
+        # The Moon cut was asked for and could not be made: no light curve, and the checks say why
+        qs["neowise"], binned = no_column, None
     if binned is not None:
         neo_dict, v_win, target_w1_mag = binned
         # Field-star ensemble on the same visit grid for systematics_window (vetting-only; channel inputs unchanged)
@@ -1733,12 +1740,13 @@ def enrich_star_live_for_vetting(
             c_rows, m_cmp, _ = _gator_cone_cached(
                 catalog="neowiser_p1bs_psd", ra=ra, dec=dec, radius_arcsec=comp_r,
                 archive="neowise", release="neowise_r_field", cache=cache, timeout_s=180,
-                selcols="ra,dec,mjd,w1mpro,w2mpro,qual_frame", constraints=comp_filter,
+                selcols="ra,dec,mjd,w1mpro,w2mpro,qual_frame,moon_masked", constraints=comp_filter,
             )
             manifests.append(m_cmp)
             comp = build_neowise_comparison(
                 c_rows, ra=ra, dec=dec, visit_windows=v_win,
                 target_w1_mag=target_w1_mag,
+                exclude_moon_masked=frame_cuts["exclude_moon_masked"],
                 exclude_arcsec=float(itd["neowise_comparison_exclude_arcsec"]),
                 mag_window=float(itd["neowise_comparison_mag_window"]),
                 min_stars=int(itd["neowise_comparison_min_stars"]),

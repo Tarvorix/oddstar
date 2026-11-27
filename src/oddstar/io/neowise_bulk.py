@@ -40,11 +40,13 @@ NEOWISE_CATALOG = "neowiser_p1bs_psd"
 NEOWISE_CONE_RADIUS_ARCSEC = 3.0
 _TAP_CIRCLE_DEG = 0.00083
 # Columns of the section 3c TAP backup query (kept verbatim so its cache signature is unchanged)
-VETTING_TAP_COLUMNS = "mjd, w1mpro, w1sigmpro, w2mpro, w2sigmpro, qual_frame, qi_fact"
-# Survey mode keeps only the columns the visit binning reads (plus sigmas/qi_fact for provenance), which cuts the cached
-# payload by roughly an order of magnitude relative to Gator's default column set.
-BULK_GATOR_SELCOLS = "ra,dec,mjd,w1mpro,w1sigmpro,w2mpro,w2sigmpro,qual_frame,qi_fact"
-BULK_TAP_COLUMNS = "ra, dec, mjd, w1mpro, w1sigmpro, w2mpro, w2sigmpro, qual_frame, qi_fact"
+# One column set for the survey fetch and for vetting section 3c (since config 1.15.0; until then vetting took
+# Gator's default columns, which do not hold `moon_masked`). Both paths therefore send the same request, vetting reads
+# from the cache the rows the search scored, and the exposure cut sees the same column in both. The columns are those
+# the visit binning and the cut read, plus sigmas, `qi_fact`, `saa_sep` and the per-band S/N for provenance: roughly a
+# tenth of the default payload.
+BULK_GATOR_SELCOLS = "ra,dec,mjd,w1mpro,w1sigmpro,w2mpro,w2sigmpro,qual_frame,qi_fact,saa_sep,moon_masked,w1snr,w2snr"
+BULK_TAP_COLUMNS = "ra, dec, mjd, w1mpro, w1sigmpro, w2mpro, w2sigmpro, qual_frame, qi_fact, saa_sep, moon_masked, w1snr, w2snr"
 # Frames separated by more than this many days start a new visit (NEOWISE visits are ~1 week every ~6 months)
 VISIT_GAP_DAYS = 120.0
 
@@ -58,8 +60,8 @@ def fetch_neowise_single_exposures(
     dec: float,
     cache: RawCache,
     *,
-    gator_selcols: str | None = None,
-    tap_columns: str = VETTING_TAP_COLUMNS,
+    gator_selcols: str | None = BULK_GATOR_SELCOLS,
+    tap_columns: str = BULK_TAP_COLUMNS,
 ) -> tuple[list[dict[str, Any]], list[ManifestRecord], str, bool]:
     """NEOWISE-R single-exposure rows within 3" of (ra, dec): IRSA Gator first, IRSA TAP as backup.
 
@@ -97,6 +99,51 @@ def fetch_neowise_single_exposures(
     return rows, manifests, status, from_cache
 
 
+def exposure_cut_settings(cfg: PipelineConfig) -> dict[str, Any]:
+    """The exposure cuts and the visit size of `channels.ir_timedomain` (config 1.15.0), as `bin_neowise_visits` keywords."""
+    itd = cfg.channels["ir_timedomain"]
+    return {
+        "exclude_moon_masked": bool(itd["neowise_exclude_moon_masked"]),
+        "min_frames_per_visit": int(itd["neowise_min_frames_per_visit"]),
+    }
+
+
+def missing_moon_column(neo: dict[str, Any] | None) -> str | None:
+    """Why a binned light curve cannot be used when the Moon cut is on but could not be applied, else None.
+
+    `bin_neowise_visits` keeps an exposure whose row has no `moon_masked` value and counts it. For the live paths that
+    is a fetch that did not return the column: the cut was asked for and not made, so the light curve must not be
+    scored or vetted as if it had been. Both live callers turn this into a failed fetch.
+    """
+    cuts = (neo or {}).get("frame_cuts") or {}
+    n_unknown = int(cuts.get("n_moon_masked_unknown") or 0)
+    if cuts.get("exclude_moon_masked") and n_unknown > 0:
+        return (f"failed: moon_masked missing in {n_unknown} of {int(cuts.get('n_frames_quality') or 0)} exposures, "
+                f"so the Moon cut could not be applied")
+    return None
+
+
+def moon_masked_flag(value: Any) -> bool | None:
+    """Whether a `moon_masked` value flags W1 or W2 ("00" is clean; "01", "10", "11" are not). None when absent.
+
+    The column is a two-character string, one character per band. A parser that read it as a number gives 0, 1, 10
+    or 11, which mean the same once padded to two digits.
+    """
+    if value is None:
+        return None
+    text = str(value).strip()
+    if text.endswith(".0"):
+        text = text[:-2]
+    if not text or text.lower() in {"null", "nan", "none"}:
+        return None
+    return any(ch != "0" for ch in text.zfill(2))
+
+
+def exposure_passes_cuts(row: dict[str, Any], *, exclude_moon_masked: bool) -> bool:
+    """Whether one single-exposure row passes the Moon cut. A row without the `moon_masked` column is kept."""
+    return not (exclude_moon_masked and moon_masked_flag(row.get("moon_masked")))
+
+
 def bin_neowise_visits(
     rows: list[dict[str, Any]],
     *,
@@ -104,18 +151,31 @@ def bin_neowise_visits(
     dec: float,
     pmra: float,
     pmdec: float,
+    exclude_moon_masked: bool = False,
+    min_frames_per_visit: int = 1,
 ) -> tuple[dict[str, Any], list[tuple[float, float]], float] | None:
     """Bin NEOWISE-R single-exposure rows into visits.
 
-    Returns (neowise_dict, visit_windows, target_w1_mag), or None when no row passes the frame-quality and photometry
-    filters. `neowise_dict` holds per-visit `mjd`, median `w1_mjy`/`w2_mjy`, robust errors, the Gaia proper-motion
-    track residuals (median and per-visit RA*cos(Dec)/Dec vectors, when the rows carry positions) and `visit_n_frames`.
+    Returns (neowise_dict, visit_windows, target_w1_mag), or None when no visit is left. `neowise_dict` holds
+    per-visit `mjd`, median `w1_mjy`/`w2_mjy`, robust errors, the Gaia proper-motion track residuals (median and
+    per-visit RA*cos(Dec)/Dec vectors, when the rows carry positions), `visit_n_frames` and `frame_cuts`.
     `visit_windows` are the first/last frame MJD of each visit (used for the vetting comparison-star ensemble) and
-    `target_w1_mag` the median single-frame W1 magnitude.
+    `target_w1_mag` the median single-frame W1 magnitude of the exposures kept.
+
+    Exposure cuts (config 1.15.0; the keyword defaults apply none, the pipeline passes `exposure_cut_settings(cfg)`):
+    an exposure needs `qual_frame > 0` and W1 and W2 photometry, as before; with `exclude_moon_masked` an exposure
+    whose `moon_masked` flags either band is dropped. A visit left with fewer than `min_frames_per_visit` exposures
+    is dropped whole: its median rests on a few exposures where a normal visit has 10 to 26. A row without the
+    `moon_masked` column cannot be judged and is kept; `frame_cuts` counts such rows, every dropped exposure and
+    every dropped visit.
     """
     from oddstar.io.live_survey import _safe_float
 
     pts: list[tuple[float, float, float, float | None, float | None]] = []
+    cuts: dict[str, Any] = {
+        "exclude_moon_masked": bool(exclude_moon_masked), "min_frames_per_visit": int(min_frames_per_visit),
+        "n_frames_quality": 0, "n_dropped_moon_masked": 0, "n_moon_masked_unknown": 0,
+    }
     for row in rows:
         qf = _safe_float(row.get("qual_frame"))
         mjd_val = _safe_float(row.get("mjd"))
@@ -124,18 +184,32 @@ def bin_neowise_visits(
         r_ra = _safe_float(row.get("ra"))
         r_dec = _safe_float(row.get("dec"))
         if (qf is None or qf > 0) and mjd_val is not None and w1_val is not None and w2_val is not None:
+            cuts["n_frames_quality"] += 1
+            if exclude_moon_masked and moon_masked_flag(row.get("moon_masked")) is None:
+                cuts["n_moon_masked_unknown"] += 1
+            if not exposure_passes_cuts(row, exclude_moon_masked=exclude_moon_masked):
+                cuts["n_dropped_moon_masked"] += 1
+                continue
             pts.append((mjd_val, w1_val, w2_val, r_ra, r_dec))
     pts.sort(key=lambda x: x[0])
     if not pts:
         return None
 
     # Bin into ~180-day semi-annual visits and check PM-corrected astrometric trajectory
-    bins: list[tuple[float, list[tuple[float, float, float, float | None, float | None]]]] = []
+    all_bins: list[tuple[float, list[tuple[float, float, float, float | None, float | None]]]] = []
     for item in pts:
-        if not bins or item[0] - bins[-1][0] > VISIT_GAP_DAYS:
-            bins.append((item[0], [item]))
+        if not all_bins or item[0] - all_bins[-1][0] > VISIT_GAP_DAYS:
+            all_bins.append((item[0], [item]))
         else:
-            bins[-1][1].append(item)
+            all_bins[-1][1].append(item)
+    bins = [b for b in all_bins if len(b[1]) >= int(min_frames_per_visit)]
+    cuts["dropped_visits"] = [{"mjd": round(float(np.median([x[0] for x in grp])), 4), "n_frames": len(grp)}
+                              for _, grp in all_bins if len(grp) < int(min_frames_per_visit)]
+    cuts["n_visits_dropped_few_frames"] = len(cuts["dropped_visits"])
+    cuts["n_frames_kept"] = sum(len(grp) for _, grp in bins)
+    if not bins:
+        return None
+    pts = [x for _, grp in bins for x in grp]
     v_mjd, v_w1, v_w2, v_e1, v_e2, pm_resids = [], [], [], [], [], []
     v_dra: list[float | None] = []
     v_ddec: list[float | None] = []
@@ -173,6 +247,7 @@ def bin_neowise_visits(
         neo_dict["pm_residual_ra_arcsec"] = v_dra
         neo_dict["pm_residual_dec_arcsec"] = v_ddec
     neo_dict["visit_n_frames"] = v_nfr
+    neo_dict["frame_cuts"] = cuts
     return neo_dict, v_win, float(np.median([x[1] for x in pts]))
 
 
@@ -226,7 +301,7 @@ def enrich_sample_neowise(
     Returns (stars, summary). All input stars are returned in their original order, as copies. Each processed star
     gets `neowise` (binned visits; empty lists when nothing usable), `vetting_archive.query_status["neowise"]` and a
     `neowise_fetch` record {status, attempts, n_rows, n_visits, from_cache, manifest_ids}. Status is "ok",
-    "no_coverage" (no rows, or no row passing the frame-quality filter) or "failed: ..." after
+    "no_coverage" (no rows, or no visit left by the exposure cuts and the visit size of `exposure_cut_settings`) or "failed: ..." after
     `channels.ir_timedomain.neowise_bulk_max_attempts` attempts with exponential backoff. Stars past `max_stars`
     are returned untouched with `neowise_fetch.status == "not_fetched"`; stars already through full vetting
     enrichment (`live_enriched`) keep their data and status.
@@ -244,6 +319,7 @@ def enrich_sample_neowise(
     `progress(done, n_requested, source_id, status)` is called in input order after each processed star.
     """
     rps, max_attempts, backoff_s, cfg_workers = _bulk_settings(cfg)
+    frame_cuts = exposure_cut_settings(cfg)
     n_workers = max(1, int(cfg_workers if workers is None else workers))
     pacer = _RequestPacer(1.0 / rps, sleep)
     t_start = time.monotonic()
@@ -290,10 +366,14 @@ def enrich_sample_neowise(
             if attempt < max_attempts:
                 sleep(backoff_s * (2 ** (attempt - 1)))
 
-        binned = bin_neowise_visits(rows, ra=ra, dec=dec, pmra=pmra, pmdec=pmdec) if rows else None
-        if status == "ok" and binned is None:
+        binned = bin_neowise_visits(rows, ra=ra, dec=dec, pmra=pmra, pmdec=pmdec, **frame_cuts) if rows else None
+        no_column = missing_moon_column(binned[0]) if binned is not None else None
+        if status == "ok" and no_column:
+            status, binned, note = no_column, None, ""
+        elif status == "ok" and binned is None:
             status = "no_coverage"
-            note = f"{len(rows)} rows, none passing qual_frame > 0 with W1 and W2 photometry"
+            note = (f"{len(rows)} rows, no visit of at least {frame_cuts['min_frames_per_visit']} exposure(s) passing qual_frame > 0 "
+                    f"with W1 and W2 photometry and the Moon cut")
         else:
             note = ""
         s["neowise"] = binned[0] if (binned is not None and status == "ok") else json.loads(json.dumps(EMPTY_NEOWISE))

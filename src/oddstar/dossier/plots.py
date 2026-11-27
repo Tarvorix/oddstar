@@ -263,9 +263,16 @@ def render_lightcurves_plot(star: dict[str, Any], out_path: Path) -> Path:
     t_tess = lc.get("tess_time_btjd", [])
     f_qlp = lc.get("tess_flux_qlp", [])
     f_cut = lc.get("tess_flux_tesscut", [])
-    if t_tess:
+    # The survey loader fills the QLP series only (the TESScut series of the same times belongs to the fixtures and to
+    # the vetting's own extraction), so each series is drawn only when it is on this time axis.
+    drawn = False
+    if t_tess and len(f_qlp) == len(t_tess):
         ax1.plot(t_tess, f_qlp, ".", ms=2.5, alpha=0.8, label="TESS QLP")
+        drawn = True
+    if t_tess and len(f_cut) == len(t_tess):
         ax1.plot(t_tess, f_cut, "-", lw=0.8, alpha=0.65, label="TESScut aperture")
+        drawn = True
+    if drawn:
         ax1.legend(fontsize=8)
     ax1.set_ylabel("TESS rel. flux")
     ax1.set_title(f"Time-Domain Photometry — {star.get('name', star['source_id'])}")
