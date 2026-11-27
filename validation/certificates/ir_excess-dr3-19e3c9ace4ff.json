@@ -1,10 +1,10 @@
 {
   "channel": "ir_excess",
-  "gaia_release": "dr4",
+  "gaia_release": "dr3",
   "split": "all",
-  "config_hash": "21a4efbb0c08",
-  "git_commit": "4c40b4d786c2bd8aa67084a0d8d0cf5fda437afd",
-  "timestamp_utc": "2026-11-20T04:00:32.342898+00:00",
+  "config_hash": "19e3c9ace4ff",
+  "git_commit": "c6dac8572a82d39156affbff58cfd0945dbf7b9d",
+  "timestamp_utc": "2026-11-27T16:43:17.777249+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
   "blind_total": 13,
@@ -93,39 +93,39 @@
   "expected_false_positives": 3.333333333333333,
   "calibration_curve": [
     {
-      "stat": 0.37785869310728226,
+      "stat": 0.38075422248131086,
       "fap": 0.5
     },
     {
-      "stat": 0.9255569747401845,
+      "stat": 0.9464140192984692,
       "fap": 0.25
     },
     {
-      "stat": 1.4028896176272196,
+      "stat": 1.4311844895930481,
       "fap": 0.09999999999999998
     },
     {
-      "stat": 1.8705648445010639,
+      "stat": 1.862636465276538,
       "fap": 0.050000000000000044
     },
     {
-      "stat": 2.3961961832470196,
+      "stat": 2.346839838987648,
       "fap": 0.010000000000000009
     },
     {
-      "stat": 4.277589236957066,
+      "stat": 4.258870287829756,
       "fap": 0.0001
     },
     {
-      "stat": 5.777589236957066,
+      "stat": 5.758870287829756,
       "fap": 1e-6
     },
     {
-      "stat": 8.777589236957066,
+      "stat": 8.758870287829756,
       "fap": 1e-9
     },
     {
-      "stat": 14.777589236957066,
+      "stat": 14.758870287829756,
       "fap": 1e-12
     }
   ],
@@ -134,17 +134,17 @@
       {
         "source_id": "5721914390814200960",
         "flagged": true,
-        "raw_stat": 8.578245179187759
+        "raw_stat": 8.578245179187764
       },
       {
         "source_id": "3687158017250050176",
         "flagged": true,
-        "raw_stat": 20.319025573365153
+        "raw_stat": 20.319025573365142
       },
       {
         "source_id": "2996362101189875200",
         "flagged": true,
-        "raw_stat": 19.874251578227128
+        "raw_stat": 19.875173585367268
       },
       {
         "source_id": "1638028353993041792",
@@ -154,7 +154,7 @@
       {
         "source_id": "5290837497970360960",
         "flagged": true,
-        "raw_stat": 19.668286145096083
+        "raw_stat": 19.661324339200586
       },
       {
         "source_id": "6048418276566039424",
@@ -164,37 +164,37 @@
       {
         "source_id": "66549657436283904",
         "flagged": true,
-        "raw_stat": 18.82924896811775
+        "raw_stat": 18.834489154341792
       },
       {
         "source_id": "6485732215620751360",
         "flagged": true,
-        "raw_stat": 19.248346247068458
+        "raw_stat": 19.23653321518445
       },
       {
         "source_id": "6438274350302427904",
         "flagged": true,
-        "raw_stat": 20.560070621752743
+        "raw_stat": 20.56429029495777
       },
       {
         "source_id": "6133409280036818688",
         "flagged": true,
-        "raw_stat": 20.322159712238804
+        "raw_stat": 20.322935570822576
       },
       {
         "source_id": "5551530885782831616",
         "flagged": true,
-        "raw_stat": 20.421779325168355
+        "raw_stat": 20.426177410955074
       },
       {
         "source_id": "4066368953121417984",
         "flagged": true,
-        "raw_stat": 19.69875104944475
+        "raw_stat": 19.69960581174146
       },
       {
         "source_id": "115725517896200320",
         "flagged": true,
-        "raw_stat": 20.60777384382339
+        "raw_stat": 20.607859181238908
       }
     ],
     "impostor_rejection": [
@@ -300,7 +300,7 @@
       "oddstar/channels/ir_excess/__init__.py": "45bcc6159941913251e0074cff42f1ea77aa27a04e90a9e9db17af0ae52d22a6",
       "oddstar/channels/ir_excess/channel.py": "0c602ba4efe96ee020dfdaf009c0ad6c7ca65cf996b68ea2f0b546ebbd0ef545",
       "oddstar/config.py": "46af545c91b0db22ac5d71dcec4529e1d1cebfe3b62cb3be2b5268481ef3df0c",
-      "oddstar/dossier/plots.py": "d304dad52af137199576932c3562f600003172fbff1f4712ef4bdc8a2b472e4d",
+      "oddstar/dossier/plots.py": "d13bd23ecfd0e93f449a3cf3f6a4d5669acb632be6c0ec5c1008b0156d7e7b3c",
       "oddstar/errors.py": "6e2757f307284892a5d69bf8967ee111d49bcd4c4100bf82316d02d7fb09ed30",
       "oddstar/fuse/engine.py": "5f0a7a028b801f8eb314818735eac801eae6f9a07ed4fc8c000c96412e590b7d",
       "oddstar/io/archive_http.py": "e33c678e4975fa13a236540103d3af1e1d5a5894fbad9be0a5fbcc956e134889",
@@ -316,14 +316,14 @@
       "oddstar/validate/fingerprint.py": "94a922c6bd78f5ae3dbc606b482957a8a8f9cc8c522f695d88e814a8a7f81a91",
       "oddstar/validate/harness.py": "d63ed92087688d45acb51f58b4b68bd7f81a3ca298b9c8cf540bf1d656a46388",
       "oddstar/vet/common.py": "0107f4da0f5b310f759688785f0c9347c5785db6ca6129452441ced3cb96622e",
-      "oddstar/vet/engine.py": "aeb74a5b12a2a16bff0a33aeeb6890fd758709200c40f49a3bdad131efc3d945",
+      "oddstar/vet/engine.py": "7af6c638644e4d6cdcc4c5134f62cfe6e19fd3e30a01b6e50cb384a1d4712dc1",
       "oddstar/vet/ir_checks.py": "298ccaf4a17aa5e58f088577681773aa90e9ba5bfdbdbf77a9e9c61772bcf1f6",
-      "oddstar/vet/lc_checks.py": "a523bd3ff3609b767663eb57e55a50e10f595e1c33a62fc5110ed7a3732fdf54",
+      "oddstar/vet/lc_checks.py": "fae9345d3fb188dec4e49a57d8376d3563b88bb10fb5b2c53b8503338e0c21e7",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
       "oddstar/vet/underluminous_checks.py": "50f9093f9d224f15068f8b456ca535032df7e3f835bd2e5a6ab5d680f6ed74a0",
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "31cf7b92e6b420701a8eec8eef5fe6d3d4cef1588ae55477545984b032e1fb6c"
+  "code_fingerprint": "28abb8ab4cffbab750f1c6e16b27e9b04c15dcdf818e2eb9b6a5e2f0ce660b04"
 }
