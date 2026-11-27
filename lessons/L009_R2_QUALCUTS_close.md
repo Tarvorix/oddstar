@@ -5,7 +5,7 @@
 - **Automated Check / Vetting Rule**: `oddstar.io.neowise_bulk.bin_neowise_visits with exposure_cut_settings(cfg)`
 - **Linked Test**: `tests/test_neowise_bulk.py::test_survey_fetch_asks_for_the_moon_column_and_applies_the_cuts`
 - **Added to Impostors**: `False`
-- **Commit (introduced the lesson files)**: `not recorded yet (filled by `oddstar lessons record-sha` after the commit that adds this lesson)`
+- **Commit (introduced the lesson files)**: `c2e098a25cc4748e8e1dcf9bb8c5ceb6236e32fd`
 
 ## What Happened
 Round 2 noted that keeping only moon_masked 00 exposures leaves no measurement at 2023.9 and asked for Moon-affected exposures to be dropped and for several exposures per visit before a visit-level change counts.

@@ -5,7 +5,7 @@
 - **Automated Check / Vetting Rule**: `oddstar.io.neowise_bulk.bin_neowise_visits with exposure_cut_settings(cfg)`
 - **Linked Test**: `tests/test_neowise_bulk.py::test_one_moon_exposure_is_not_a_visit_and_a_short_visit_is_dropped`
 - **Added to Impostors**: `False`
-- **Commit (introduced the lesson files)**: `not recorded yet (filled by `oddstar lessons record-sha` after the commit that adds this lesson)`
+- **Commit (introduced the lesson files)**: `c2e098a25cc4748e8e1dcf9bb8c5ceb6236e32fd`
 
 ## What Happened
 Round 2 measured moon_masked 11, W2 sky 801 against about 50, W2 S/N 6.2 and an offset of 2.1 sigma for the exposure behind the flagged jump; the star's 25 Moon-flagged exposures scatter by 0.34 mag in W2 against 0.06 mag for the clean ones.

@@ -5,7 +5,7 @@
 - **Automated Check / Vetting Rule**: `oddstar.io.neowise_bulk.bin_neowise_visits with exposure_cut_settings(cfg)`
 - **Linked Test**: `tests/test_neowise_bulk.py::test_one_moon_exposure_is_not_a_visit_and_a_short_visit_is_dropped`
 - **Added to Impostors**: `False`
-- **Commit (introduced the lesson files)**: `not recorded yet (filled by `oddstar lessons record-sha` after the commit that adds this lesson)`
+- **Commit (introduced the lesson files)**: `c2e098a25cc4748e8e1dcf9bb8c5ceb6236e32fd`
 
 ## What Happened
 Round 3 reproduced W2 12.675 +/- 0.174 in exposure 56796r/046 against 12.305 for the other 20 visits, found the Moon 5.8 degrees away and about half lit, and found the other stars of the exposure fainter in W2 by 0.12 to 0.37 mag.

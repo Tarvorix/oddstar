@@ -6,7 +6,7 @@
 - **Linked Test**: `tests/test_neowise_bulk.py::test_moon_masked_flag_reads_both_bands_and_numeric_forms`
 - **Additional Tests**: `tests/test_neowise_bulk.py::test_a_fetch_without_the_moon_column_is_a_failed_fetch_in_search_and_in_vetting`
 - **Added to Impostors**: `False`
-- **Commit (introduced the lesson files)**: `not recorded yet (filled by `oddstar lessons record-sha` after the commit that adds this lesson)`
+- **Commit (introduced the lesson files)**: `c2e098a25cc4748e8e1dcf9bb8c5ceb6236e32fd`
 
 ## What Happened
 Round 3 found cc_flags 0 and ph_qual AB for the exposure; only moon_masked, the sky level, the S/N and the exposure count show the problem. The pipeline read none of those.
