@@ -919,14 +919,26 @@ def _fetch_live_two_stage(
     idx_query = " ".join(
         f"SELECT g.source_id, g.random_index FROM gaiadr3.gaia_source AS g WHERE {base_where_gaia}".split()
     )
-    idx_rows, idx_man, _ = _tap_query_cached(
-        urls=GAIA_TAP_URLS,
-        query=idx_query,
-        archive="gaia",
-        release=f"{cfg.gaia.release}_{reg}_index",
-        cache=cache,
-        timeout_s=90,
-    )
+    try:
+        idx_rows, idx_man, _ = _tap_query_cached(
+            urls=GAIA_TAP_URLS,
+            query=idx_query,
+            archive="gaia",
+            release=f"{cfg.gaia.release}_{reg}_index",
+            cache=cache,
+            timeout_s=90,
+        )
+    except ArchiveAccessError:
+        # ESA closed and no mirror answered the whole-region query in time: read the same list from a mirror in
+        # patches of sky and store it as this index, so the next call reads one stored answer.
+        from oddstar.io import mirror_sample
+
+        idx_rows, stored, _ = mirror_sample.region_index_from_mirror(
+            where_gaia=base_where_gaia, reg=reg, cfg=cfg, cache=cache,
+            store_as_signature=_tap_signature(GAIA_TAP_URLS, idx_query), store_query_text=idx_query,
+        )
+        assert stored is not None
+        idx_man = stored
     if len(idx_rows) >= GAIA_SYNC_ROW_CAP:
         rows, mans = _fetch_live_sliced(
             where_gaia=base_where_gaia, key="random_index", reg=reg, n_lim=n_lim, after_key=after_random_index, cfg=cfg, cache=cache,
@@ -954,15 +966,23 @@ def _fetch_live_two_stage(
             ORDER BY g.random_index ASC
             """.split()
         )
-        b_rows, b_man, _ = _tap_query_cached(
-            urls=GAIA_TAP_URLS,
-            query=batch_query,
-            archive="gaia",
-            release=f"{cfg.gaia.release}_{reg}_batch",
-            cache=cache,
-            timeout_s=60,
-        )
-        manifests.append(b_man)
+        try:
+            b_rows, b_man, _ = _tap_query_cached(
+                urls=GAIA_TAP_URLS,
+                query=batch_query,
+                archive="gaia",
+                release=f"{cfg.gaia.release}_{reg}_batch",
+                cache=cache,
+                timeout_s=60,
+            )
+            manifests.append(b_man)
+        except ArchiveAccessError:
+            # Only ESA holds the AllWISE/2MASS tables this join reads. Same stars, same cuts, from a Gaia mirror
+            # (cross-match tables) and IRSA (the two catalogues).
+            from oddstar.io import mirror_sample
+
+            b_rows, b_mans = mirror_sample.joined_rows_from_mirror([r["source_id"] for r in chunk], cfg, cache)
+            manifests.extend(b_mans)
         matched_rows.extend(b_rows)
 
     matched_rows.sort(key=lambda r: int(r["random_index"]))
@@ -1170,19 +1190,27 @@ def fetch_single_star_live(
     JOIN gaiadr1.tmass_original_valid AS tm ON tmj.original_psc_source_id = tm.designation
     WHERE g.source_id = {clean}
     """
-    rows, man, _ = _tap_query_cached(
-        urls=GAIA_TAP_URLS,
-        query=" ".join(query.split()),
-        archive="gaia",
-        release=cfg.gaia.release,
-        cache=cache,
-        timeout_s=45,
-    )
+    try:
+        rows, man, _ = _tap_query_cached(
+            urls=GAIA_TAP_URLS,
+            query=" ".join(query.split()),
+            archive="gaia",
+            release=cfg.gaia.release,
+            cache=cache,
+            timeout_s=45,
+        )
+        mans = [man]
+    except ArchiveAccessError:
+        # ESA closed: the same row from a Gaia mirror and IRSA (the single-star form has no uniqueness cut, so a
+        # star the sample cuts drop is still not found here, and is reported as such below)
+        from oddstar.io import mirror_sample
+
+        rows, mans = mirror_sample.joined_rows_from_mirror([clean], cfg, cache)
     if not rows:
         raise ArchiveAccessError(f"Gaia DR3 {clean} not found with unique AllWISE+2MASS match", retryable=False)
     star = _row_to_star_dict(rows[0], gaia_release=cfg.gaia.release)
     enriched, extra_mans = enrich_star_live_for_vetting(star, cfg, cache)
-    return enriched, [man, *extra_mans]
+    return enriched, [*mans, *extra_mans]
 
 
 def _safe_float(val: Any) -> float | None:

@@ -4,7 +4,7 @@
 
 ## Architecture
 
-1. **Ingest (`oddstar.io`)**: Stage 1 is the sole network-capable stage. Queries go through rate-limited archive fetchers into a content-addressed raw cache (`data/raw/<archive>/<sha256>`) with an enforced `10.0 GB` budget and SHA-256 manifest logging.
+1. **Ingest (`oddstar.io`)**: Stage 1 is the sole network-capable stage. Queries go through rate-limited archive fetchers into a content-addressed raw cache (`data/raw/<archive>/<sha256>`) with an enforced `10.0 GB` budget and SHA-256 manifest logging. The live sample (Gaia DR3 joined with AllWISE and 2MASS) is read from the ESA Gaia archive; when ESA does not answer, the same stars are read from a Gaia DR3 mirror and IRSA instead (`oddstar.io.mirror_sample`, which states the checks made and the one known difference in the values).
 2. **Sample (`oddstar.sample`)**: Builds parent samples with explicit cut accounting and HEALPix-partitioned tabular storage (`nside=16`).
 3. **Channels (`oddstar.channels`)**: Eight independent implementations of the unified `Channel` protocol (`sample`, `measure`, `score`, `evidence`).
 4. **Validation Gate (`oddstar.validate`)**: Four mandatory tests per channel (blind benchmark recovery, impostor rejection, synthetic injection completeness grid, empirical false-alarm calibration). `oddstar search` is locked out without a valid certificate matching the exact git commit and config SHA-256 hash.
