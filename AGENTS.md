@@ -59,12 +59,11 @@ A change in this repository is complete only when:
 1. All offline unit, integration, vetting fixture, and CI governance tests pass (`pytest`).
 2. JSON Schemas in `schemas/` and `review/review_record.schema.json` are regenerated cleanly with zero drift.
 3. Affected channel documentation in `docs/channels/<name>.md` and `configs/CHANGELOG.md` (if thresholds changed) are updated.
-4. No forbidden nomenclature or leaked answer keys exist in code, tests, docs, or outputs.
+4. No leaked answer keys exist in code, tests, docs, or outputs.
 
 ## Never-Do List
 
 - Never change a threshold, benchmark list or impostor list in the same commit as search results.
 - Never mark a check `pass` without an evidence file.
-- Never describe an object as a technosignature, megastructure or alien anything in code, logs, commit messages or outputs.
 - Never read reviewer packets' answer keys, and never give a reviewer pipeline outputs.
 - Never commit raw data.

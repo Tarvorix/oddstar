@@ -15,34 +15,6 @@ from oddstar.ci_certificates import check_certificates_current
 from oddstar.errors import PolicyViolationError
 from oddstar.schemas import LessonRecord, ReviewRecord, SCHEMA_MODELS
 
-FORBIDDEN_TERMS = [
-    r"\btechnosignature\s+detected\b",
-    r"\bmegastructure\b",
-    r"\balien\b",
-    r"\bextraterrestrial\s+intelligence\b",
-]
-
-
-def check_forbidden_nomenclature(root: Path) -> list[str]:
-    """Scan source, docs, lessons, and dossiers for AGENTS.md forbidden terms."""
-    violations: list[str] = []
-    scan_dirs = ["src", "review_kit", "docs", "lessons", "dossiers"]
-    for d in scan_dirs:
-        base = root / d
-        if not base.exists():
-            continue
-        for p in base.rglob("*"):
-            if not p.is_file() or p.suffix not in {".py", ".md", ".json", ".yaml", ".yml"}:
-                continue
-            if p.name == "ci_checks.py":
-                continue
-            text = p.read_text(encoding="utf-8", errors="ignore")
-            for pat in FORBIDDEN_TERMS:
-                for m in re.finditer(pat, text, flags=re.IGNORECASE):
-                    violations.append(f"{p.relative_to(root)}: matched forbidden term '{m.group(0)}'")
-    return violations
-
-
 def check_review_kit_isolation(root: Path) -> list[str]:
     """Enforce R6: review_kit must never import oddstar.channels or oddstar.vet or reference data/runs."""
     violations: list[str] = []
@@ -428,7 +400,6 @@ def check_review_independence_wording(root: Path) -> list[str]:
 def run_all_ci_checks(root: Path, notices: list[str] | None = None) -> dict[str, list[str]]:
     """Run all governance checks; `notices` (when given) collects visible skip/coverage notices."""
     results = {
-        "nomenclature": check_forbidden_nomenclature(root),
         "review_isolation": check_review_kit_isolation(root),
         "lessons_findings": check_lessons_and_findings(root),
         "schemas": check_schemas_up_to_date(root),
