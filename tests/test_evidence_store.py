@@ -148,6 +148,30 @@ def test_rejected_exports_only_the_failing_cause(tmp_path: Path, cfg: Any) -> No
     assert exp.index.flagged_channels == ["ir_excess"]
 
 
+def test_same_check_from_two_channel_runs_keeps_both_files(tmp_path: Path, cfg: Any) -> None:
+    """A star flagged in two channels carries the same check twice; neither evidence file overwrites the other."""
+    root = _workspace(tmp_path)
+    vet = []
+    for run in ("run-generic_outlier", "run-ir_excess"):
+        ev = root / "runs" / run / "vet_evidence" / SID
+        ev.mkdir(parents=True)
+        (ev / "vet_wise_quality.json").write_text(json.dumps({"check": "wise_quality", "status": "fail"}), encoding="utf-8")
+        vet.append(VettingResult(check="wise_quality", status="fail", evidence=str(ev / "vet_wise_quality.json"),
+                                 note="cc_flags=H000", metrics={"cc_flags": "H000"}))
+    exp = export_candidate_evidence(
+        root=root, cfg=cfg, source_id=SID, run_id="fuse-two", tier="Rejected", vetting=vet,
+        scores=[_score(), _score(True, "generic_outlier")], config_hash="abc", git_commit="0" * 40, pipeline_version="0.1.0",
+    )
+    assert [f.path for f in exp.index.files] == ["vet_wise_quality.json", "vet_wise_quality_2.json"]
+    assert [r["evidence"] for r in exp.vetting_rows] == ["vet_wise_quality.json", "vet_wise_quality_2.json"]
+    sources = [json.loads((exp.directory / f.path).read_text(encoding="utf-8"))["source_evidence"]["path"] for f in exp.index.files]
+    assert sources == [f"runs/run-generic_outlier/vet_evidence/{SID}/vet_wise_quality.json",
+                       f"runs/run-ir_excess/vet_evidence/{SID}/vet_wise_quality.json"]
+    for f in exp.index.files:
+        assert sha256_file(exp.directory / f.path) == f.sha256
+    assert verify_evidence(root)["problems"] == []
+
+
 # ------------------------------------------------------------------------------- fuse, verify, CI check
 
 

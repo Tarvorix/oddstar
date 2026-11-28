@@ -5,7 +5,8 @@ Vetting evidence written by `make_vet_result` lives under git-ignored `runs/` or
 the tracked directory `registry/evidence/<source_id>/<run_id>/`:
 
 - `vet_<check>.json` per vetting check (check, status, note, reduced metrics, and the raw-cache manifest IDs, SHA-256
-  values and query URLs found in the check's evidence and metrics),
+  values and query URLs found in the check's evidence and metrics); when a star was vetted in more than one channel
+  run and the same check appears again, the further rows are `vet_<check>_2.json`, `vet_<check>_3.json`,
 - `measurement_<channel>.json` per channel measurement (values, uncertainties, caveats, reduced extras, score),
 - small rendered evidence PNGs (above `evidence.max_image_bytes` only their SHA-256 and size are recorded),
 - `index.json`: every file with its SHA-256, config hash, git commit, pipeline version, UTC time, tier, flagged
@@ -359,7 +360,14 @@ def export_candidate_evidence(
             "images": image_refs,
         }
         payload = guard_payload(payload, max_elements=lim["max_elements"], max_chars=lim["max_chars"], max_bytes=lim["max_bytes"])
-        fname = _write(f"vet_{_safe(v.check)}.json", _dump(payload), "vetting", check=v.check)
+        # A star flagged in two channels is vetted in two runs and can carry the same check twice. Each row keeps
+        # its own file: the second is `vet_<check>_2.json`, in the order the rows were given.
+        base = f"vet_{_safe(v.check)}"
+        name, n = f"{base}.json", 1
+        while any(f.path == name for f in files):
+            n += 1
+            name = f"{base}_{n}.json"
+        fname = _write(name, _dump(payload), "vetting", check=v.check)
         rows.append({"check": v.check, "status": v.status, "evidence": fname})
 
     score_by_ch = {s.channel: s for s in scores}
