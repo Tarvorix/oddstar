@@ -1,0 +1,32 @@
+{
+  "check": "tmass_quality",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "bl_flg": "111",
+    "brightest_neighbour": null,
+    "cc_flg": "c00",
+    "cone_radius_arcsec": 10.0,
+    "contaminated_bands": [
+      "J"
+    ],
+    "designation": "11581748+0822308",
+    "k_m": 12.948,
+    "k_msigcom": 0.033,
+    "n_tmass_neighbours": 0,
+    "ph_qual": "AAA",
+    "rd_flg": "222",
+    "sep_arcsec": 0.067
+  },
+  "note": "2MASS 11581748+0822308: cc_flg=c00, ph_qual=AAA, bl_flg=111, Ks error 0.033; no other 2MASS source with Ks in the cone; contamination or confusion flag set in J",
+  "source_evidence": {
+    "bytes": 574,
+    "path": "dossiers/3899891606837752576/evidence/vet_tmass_quality.json",
+    "sha256": "0f44cd7c35096a510d7a1a26fe17b8ef905a7344b8bb953779ef201b8eb85048"
+  },
+  "status": "fail"
+}

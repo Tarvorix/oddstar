@@ -1,0 +1,39 @@
+{
+  "check": "tmass_quality",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "bl_flg": "111",
+    "brightest_neighbour": {
+      "cc_flg": "00c",
+      "designation": "17384282-1916599",
+      "k_flux_ratio": 1.955,
+      "k_m": 8.309,
+      "sep_arcsec": 4.66
+    },
+    "cc_flg": "ccc",
+    "cone_radius_arcsec": 10.0,
+    "contaminated_bands": [
+      "J",
+      "Ks"
+    ],
+    "designation": "17384299-1916561",
+    "k_m": 9.037,
+    "k_msigcom": 0.2,
+    "n_tmass_neighbours": 1,
+    "ph_qual": "AAC",
+    "rd_flg": "211",
+    "sep_arcsec": 0.179
+  },
+  "note": "2MASS 17384299-1916561: cc_flg=ccc, ph_qual=AAC, bl_flg=111, Ks error 0.200; brightest 2MASS neighbour within 10\": 17384282-1916599 at 4.7\" with 1.96 x the Ks flux (reported, not a veto); contamination or confusion flag set in J, Ks",
+  "source_evidence": {
+    "bytes": 798,
+    "path": "dossiers/4120051454339127808/evidence/vet_tmass_quality.json",
+    "sha256": "93691a1435181496a294193570e32ec96bd52b815b574ff8137363525bf421ad"
+  },
+  "status": "fail"
+}

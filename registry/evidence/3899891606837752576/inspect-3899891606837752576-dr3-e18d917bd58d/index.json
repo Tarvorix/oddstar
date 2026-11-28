@@ -1,0 +1,58 @@
+{
+  "config_hash": "e18d917bd58d",
+  "config_hash_full": "e18d917bd58d8d864bb75eeb7d88588043d8f9e6898be704df5350554f20b852",
+  "files": [
+    {
+      "bytes": 534,
+      "channel": null,
+      "check": "single_frames",
+      "kind": "vetting",
+      "path": "vet_single_frames.json",
+      "sha256": "6d8df49855f31fae7bbf10e8b706bcbd4288f04ded3a01c5bc701d0351066c8a"
+    },
+    {
+      "bytes": 876,
+      "channel": null,
+      "check": "tmass_quality",
+      "kind": "vetting",
+      "path": "vet_tmass_quality.json",
+      "sha256": "86ed986b4ae46c3e432792b5755884625470df2359286b46f7c78d88c97d1fea"
+    },
+    {
+      "bytes": 616,
+      "channel": null,
+      "check": "wise_quality",
+      "kind": "vetting",
+      "path": "vet_wise_quality.json",
+      "sha256": "fb564154573f91a0a4150a53e64b6236cdc83b84e8cb275ac1e54614a2a5b169"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier"
+  ],
+  "git_commit": "36dd357f5aaf5364ddccd36c9bb58345e8e0d660",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "inspect-3899891606837752576-dr3-e18d917bd58d",
+  "scope": "rejection_only",
+  "source_id": "3899891606837752576",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-28T03:39:34.956554+00:00",
+  "vetting": [
+    {
+      "check": "single_frames",
+      "evidence": "vet_single_frames.json",
+      "status": "fail"
+    },
+    {
+      "check": "tmass_quality",
+      "evidence": "vet_tmass_quality.json",
+      "status": "fail"
+    },
+    {
+      "check": "wise_quality",
+      "evidence": "vet_wise_quality.json",
+      "status": "fail"
+    }
+  ]
+}
