@@ -1,0 +1,58 @@
+{
+  "config_hash": "4d39a9bb40dd",
+  "config_hash_full": "4d39a9bb40dda4f2a07925eb91b2060b000eb4055a26c8c7e2666c7ffe80421c",
+  "files": [
+    {
+      "bytes": 1222,
+      "channel": null,
+      "check": "centroid_offset",
+      "kind": "vetting",
+      "path": "vet_centroid_offset.json",
+      "sha256": "1eaa2f347a3b7f65fb65dd927dd83c9dd3fa250cc2db0bdca7fc88a1fed0d334"
+    },
+    {
+      "bytes": 532,
+      "channel": null,
+      "check": "single_frames",
+      "kind": "vetting",
+      "path": "vet_single_frames.json",
+      "sha256": "efbe9eec2779d8d92bd311f81f0c776d42fc3eeead3bd7e7e59853081b702283"
+    },
+    {
+      "bytes": 617,
+      "channel": null,
+      "check": "wise_quality",
+      "kind": "vetting",
+      "path": "vet_wise_quality.json",
+      "sha256": "b99dccc2fe7866c5d41af6352099084fe84ee1b03aab2d8b39e4e26704cb9d96"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier"
+  ],
+  "git_commit": "1558d5d83c37826297cb6ea58d6b95c03637781a",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "inspect-4120051454339127808-dr3-4d39a9bb40dd",
+  "scope": "rejection_only",
+  "source_id": "4120051454339127808",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-28T02:10:07.471996+00:00",
+  "vetting": [
+    {
+      "check": "centroid_offset",
+      "evidence": "vet_centroid_offset.json",
+      "status": "fail"
+    },
+    {
+      "check": "single_frames",
+      "evidence": "vet_single_frames.json",
+      "status": "fail"
+    },
+    {
+      "check": "wise_quality",
+      "evidence": "vet_wise_quality.json",
+      "status": "fail"
+    }
+  ]
+}
