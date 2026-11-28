@@ -1,0 +1,24 @@
+{
+  "check": "metallicity",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "feh": -0.8592,
+    "feh_subdwarf_max": -1.0,
+    "is_subdwarf": false,
+    "simbad_entry": true,
+    "simbad_query_status": "ok",
+    "simbad_type": "RR*"
+  },
+  "note": "[Fe/H]=-0.86 dex (disk metallicity), SIMBAD type=RR*",
+  "source_evidence": {
+    "bytes": 294,
+    "path": "runs/v1170-halo-b7a-generic_outlier/vet_evidence/2621694491844692096/vet_metallicity.json",
+    "sha256": "436f267b171b9ae687cddebff6aa2119a40eb35dca085fd736a0a5d37cc4b3f1"
+  },
+  "status": "pass"
+}

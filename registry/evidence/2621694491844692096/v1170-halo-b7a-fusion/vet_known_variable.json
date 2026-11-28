@@ -1,0 +1,46 @@
+{
+  "check": "known_variable",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "gaia_phot_variable_flag": "VARIABLE",
+    "periodic_eb_detected": false,
+    "rotation": {
+      "best_fap": 0.0,
+      "fap_max": 0.001,
+      "n_sectors_consistent": 1,
+      "n_sectors_detected": 1,
+      "n_sectors_searched": 1,
+      "period_days": 0.3327
+    },
+    "simbad_entry": true,
+    "simbad_query_status": "ok",
+    "simbad_type": "RR*",
+    "tess_period_search": [
+      {
+        "amplitude_5_95_frac": 0.32325,
+        "bls_depth": 0.1477,
+        "bls_n_eclipses": 13,
+        "bls_n_predicted": 13,
+        "bls_period_days": 1.6683,
+        "bls_snr": 6.84,
+        "ls_fap": 0.0,
+        "ls_period_days": 0.3327,
+        "ls_power": 0.9518,
+        "periodic_eb": false,
+        "sector": 70
+      }
+    ]
+  },
+  "note": "SIMBAD type=RR*, periodic_EB_detected=False; rotation/spot modulation candidate P=0.333 d (best FAP 0.0e+00, 1/1 sectors consistent; reported, not a veto); Gaia phot_variable_flag=VARIABLE",
+  "source_evidence": {
+    "bytes": 1007,
+    "path": "runs/v1170-halo-b7a-generic_outlier/vet_evidence/2621694491844692096/vet_known_variable.json",
+    "sha256": "cb4baabdf2c9f1d280a2fe2433b80e6202f7df48dc7c582028e254cbf0677d23"
+  },
+  "status": "fail"
+}

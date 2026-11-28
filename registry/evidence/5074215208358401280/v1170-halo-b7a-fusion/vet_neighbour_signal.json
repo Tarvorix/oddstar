@@ -1,0 +1,166 @@
+{
+  "check": "neighbour_signal",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "measured_pull_arcsec": 0.0272,
+        "measured_pull_err_arcsec": 0.0296,
+        "median_residual_arcsec": 0.0505,
+        "n_visits": 21,
+        "pm_arcsec_yr": 0.0554,
+        "residual_per_w2_frac_arcsec": [
+          -0.4145,
+          -0.0983
+        ],
+        "residual_trend_arcsec_yr": [
+          -0.0013,
+          0.0006
+        ],
+        "residual_w2_sigma": 1.32,
+        "scan_parity_offset_arcsec": [
+          0.0047,
+          -0.0088
+        ],
+        "star_offset_from_2010_arcsec_at_peak": 0.78,
+        "static_blend_frac": 0.0256,
+        "static_blend_frac_err": 0.0298,
+        "stationary_source_pull_predicted_arcsec": 0.0,
+        "track_arcsec": 0.582
+      },
+      "status": "pass"
+    },
+    "search_dip_gap": null,
+    "signals": [
+      "optical_dips"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 1415.3799,
+            "depth_qlp_detrended": 0.0275,
+            "depth_qlp_vs_interior": 0.0259,
+            "depth_tesscut_detrended": 0.03,
+            "depth_tesscut_vs_interior": 0.0298,
+            "edge_distance_days": 1.49,
+            "sector": 4
+          },
+          {
+            "btjd": 1415.6299,
+            "depth_qlp_detrended": 0.0311,
+            "depth_qlp_vs_interior": 0.0286,
+            "depth_tesscut_detrended": 0.0329,
+            "depth_tesscut_vs_interior": 0.0317,
+            "edge_distance_days": 1.24,
+            "sector": 4
+          },
+          {
+            "btjd": 2146.2476,
+            "depth_qlp_detrended": 0.0385,
+            "depth_qlp_vs_interior": 0.03,
+            "depth_tesscut_detrended": 0.0383,
+            "depth_tesscut_vs_interior": 0.0249,
+            "edge_distance_days": 1.615,
+            "sector": 31
+          }
+        ],
+        "length": 13,
+        "n_scalars": 91,
+        "sha256": "dd7b3b91836f8ffe1289be08c3e443404f4bdb02e258fdb9a12c23edaba6ea25",
+        "shape": [
+          13
+        ]
+      },
+      "edge_blocked": true,
+      "events": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 1415.6299,
+            "centroid_shift_px": [
+              -0.00419,
+              -0.00223
+            ],
+            "deficit_location_px": [
+              0.131,
+              0.013
+            ],
+            "deficit_offset_px": 0.131,
+            "deficit_offset_sigma": 5.66,
+            "depth_tesscut": 0.0329,
+            "flag": false,
+            "n_in": 12,
+            "n_out": 122,
+            "nearest_neighbour": null,
+            "sector": 4
+          },
+          {
+            "btjd": 1432.1299,
+            "centroid_shift_px": [
+              -0.00508,
+              -0.00251
+            ],
+            "deficit_location_px": [
+              0.127,
+              0.005
+            ],
+            "deficit_offset_px": 0.127,
+            "deficit_offset_sigma": 3.4,
+            "depth_tesscut": 0.0325,
+            "flag": false,
+            "n_in": 12,
+            "n_out": 164,
+            "nearest_neighbour": null,
+            "sector": 4
+          },
+          {
+            "btjd": 2146.2476,
+            "centroid_shift_px": [
+              -0.00786,
+              -0.0045
+            ],
+            "deficit_location_px": [
+              0.054,
+              0.046
+            ],
+            "deficit_offset_px": 0.071,
+            "deficit_offset_sigma": 1.51,
+            "depth_tesscut": 0.0383,
+            "flag": false,
+            "n_in": 12,
+            "n_out": 126,
+            "nearest_neighbour": null,
+            "sector": 31
+          }
+        ],
+        "length": 17,
+        "n_scalars": 221,
+        "sha256": "d37f2211f7d91b34654ab4004a05c0d30e83c1c9844530f357fd827913e8f409",
+        "shape": [
+          17
+        ]
+      },
+      "n_sectors": 2,
+      "status": "not_evaluated"
+    },
+    "tess_gaia_neighbours": {
+      "query_log": [
+        "ok (0 sources)"
+      ],
+      "radius_arcsec": 42.0,
+      "sources": [],
+      "status": "ok"
+    }
+  },
+  "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: difference-image flux deficit of 17 dip event(s) consistent with the target (largest offset 0.13 px, 5.7 sigma; limit 3 sigma and 0.30 px); Gaia DR3 within 42.0\": 0 source(s), brightest flux ratio 0.000; 13 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 31 BTJD 2146.748, 2.12 d from the edge (QLP/TESScut depth vs interior 0.0421/0.038, detrended 0.050/0.050); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it | NEOWISE: 21 visits, median PM-track residual 0.051\"; along-track residual trend implies a stationary flux share 0.026 +/- 0.030 over a 0.58\" track; residual-W2 dependence 1.3 sigma (0.027 +/- 0.030\" over the W2 range; a stationary source at the star's 2010.5 position carrying the variable flux would pull 0.000\")",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

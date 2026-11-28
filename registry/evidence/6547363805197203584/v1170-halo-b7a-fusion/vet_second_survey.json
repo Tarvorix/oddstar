@@ -1,0 +1,78 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "optical_dips": {
+        "detrend_edge_zone_candidates": [],
+        "independent_dimming": [],
+        "note": "TESS events s1 BTJD 1331.31 (depth 0.030, the search's box, not in the vetted light curves): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip",
+        "search_dip_gap": {
+          "box_coverage": 0.0,
+          "fetch_log": [
+            "s1: ok (855 matched cadences, 855 30-min bins)"
+          ],
+          "note": "the dip the search flagged (sector 1, BTJD 1331.307, depth 0.030, 6 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s1: ok (855 matched cadences, 855 30-min bins))",
+          "search_dip": {
+            "btjd": 1331.3075,
+            "depth": 0.03017,
+            "duration_hours": 6.0,
+            "sector": 1,
+            "snr": 48.522
+          },
+          "vetted_sectors": [
+            1,
+            28,
+            68,
+            95,
+            96
+          ]
+        },
+        "simultaneous": [],
+        "status": "not_evaluated",
+        "tess_events": [
+          {
+            "btjd": 1331.3075,
+            "btjd_end": 1331.4325,
+            "btjd_start": 1331.1825,
+            "depth_coincident": 0.03017,
+            "from_search": true,
+            "pad_days": 0.0,
+            "sector": 1
+          }
+        ]
+      }
+    },
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0143,
+    "n_surveys": 1,
+    "signals": [
+      "optical_dips"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 1269,
+        "query_log": null,
+        "status": "ok",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 0,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "no_coverage",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "optical_dips: TESS events s1 BTJD 1331.31 (depth 0.030, the search's box, not in the vetted light curves): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip (not usable: ['ztf'])",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

@@ -1,0 +1,67 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 17.55,
+        "ensemble_w2_amp_mag": 0.0738,
+        "n_comparison_stars": 10,
+        "n_visits": 21,
+        "target_ensemble_pearson_r": 0.729,
+        "target_variation": {
+          "active": true,
+          "chi2_w1": 0.25,
+          "chi2_w2": 1.59,
+          "jump_snr": 2.36,
+          "n_visits": 21,
+          "slope_snr": 4.18,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.098
+      },
+      "status": "fail"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [],
+      "edge_blocked": false,
+      "events": [
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 3.24469,
+          "bkg_excess_sigma": 27.94,
+          "bkg_flag": true,
+          "btjd": 3802.4574,
+          "centroid_jump_px": 0.0169,
+          "centroid_jump_sigma": 5.83,
+          "deepest_coincident": true,
+          "depth": 0.0015,
+          "edge_distance_days": 0.248,
+          "edge_flag": true,
+          "jump_flag": false,
+          "sector": 91
+        }
+      ],
+      "n_sectors": 1,
+      "status": "pass"
+    }
+  },
+  "note": "TESS: 0 event bin(s) above 0.030 in 1 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.074 mag (reduced chi2 17.55) vs target 0.098 mag, r=0.729; scan/zero-point systematic: target variation correlates with the field ensemble (r >= 0.70) and ensemble varies by >= 0.50 x the target amplitude",
+  "source_evidence": {
+    "bytes": 1973,
+    "path": "runs/v1170-halo-b7a-ir_timedomain/vet_evidence/6285255072246927232/vet_systematics_window.json",
+    "sha256": "982fa78ddb319f8d4612724f0430496133c6b4fb65c17f306bbdce5decd66887"
+  },
+  "status": "fail"
+}

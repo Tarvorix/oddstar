@@ -1,0 +1,38 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {},
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0102,
+    "n_surveys": 1,
+    "signals": [
+      "optical_dips"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 1174,
+        "query_log": null,
+        "status": "ok",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 0,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "no_coverage",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "No flagged signal to test: NEOWISE W2 variation below ir_timedomain thresholds (or absent) and no TESS dip above 0.030; survey coverage: ASAS-SN: ok; ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok) (not usable: ['ztf'])",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

@@ -1,0 +1,35 @@
+{
+  "check": "sso_crossing",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "detrend_edge_zone_candidates": [],
+    "events": [],
+    "n_sectors": 2,
+    "search_dip_gap": {
+      "box_coverage": 0.0,
+      "fetch_log": [
+        "s69: only 0 good cadences"
+      ],
+      "note": "the dip the search flagged (sector 69, BTJD 3200.393, depth 0.205, 48 h box) is not in the light curves loaded for vetting: sector 69 is not among the vetted sectors [2, 29] (fetch log: s69: only 0 good cadences)",
+      "search_dip": {
+        "btjd": 3200.39305,
+        "depth": 0.20535,
+        "duration_hours": 48.0,
+        "sector": 69,
+        "snr": 19.319
+      },
+      "vetted_sectors": [
+        2,
+        29
+      ]
+    }
+  },
+  "note": "Not evaluated for the flagged dip: the dip the search flagged (sector 69, BTJD 3200.393, depth 0.205, 48 h box) is not in the light curves loaded for vetting: sector 69 is not among the vetted sectors [2, 29] (fetch log: s69: only 0 good cadences), so no Solar System body query was made at its time",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

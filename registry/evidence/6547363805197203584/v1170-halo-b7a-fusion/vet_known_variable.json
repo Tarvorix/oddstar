@@ -1,0 +1,98 @@
+{
+  "check": "known_variable",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "gaia_phot_variable_flag": "NOT_AVAILABLE",
+    "periodic_eb_detected": false,
+    "rotation": {
+      "best_fap": 3.506e-43,
+      "fap_max": 0.001,
+      "n_sectors_consistent": 1,
+      "n_sectors_detected": 3,
+      "n_sectors_searched": 5,
+      "period_days": 7.5614
+    },
+    "simbad_entry": false,
+    "simbad_query_status": "ok",
+    "simbad_type": null,
+    "tess_period_search": [
+      {
+        "amplitude_5_95_frac": 1.0138,
+        "bls_depth": 0.9192,
+        "bls_n_eclipses": 1,
+        "bls_n_predicted": 2,
+        "bls_period_days": 5.5759,
+        "bls_snr": 2.94,
+        "ls_fap": 0.8319,
+        "ls_period_days": 3.0256,
+        "ls_power": 0.0138,
+        "periodic_eb": false,
+        "sector": 1
+      },
+      {
+        "amplitude_5_95_frac": 0.01146,
+        "bls_depth": 0.0028,
+        "bls_n_eclipses": 4,
+        "bls_n_predicted": 5,
+        "bls_period_days": 3.2241,
+        "bls_snr": 2.53,
+        "ls_fap": 3.236e-06,
+        "ls_period_days": 7.5614,
+        "ls_power": 0.0491,
+        "periodic_eb": false,
+        "sector": 28
+      },
+      {
+        "amplitude_5_95_frac": 0.02998,
+        "bls_depth": 0.0051,
+        "bls_n_eclipses": 5,
+        "bls_n_predicted": 7,
+        "bls_period_days": 2.2834,
+        "bls_snr": 3.07,
+        "ls_fap": 3.506e-43,
+        "ls_period_days": 12.0731,
+        "ls_power": 0.1914,
+        "periodic_eb": false,
+        "sector": 68
+      },
+      {
+        "amplitude_5_95_frac": 0.00634,
+        "bls_depth": 0.003,
+        "bls_n_eclipses": 2,
+        "bls_n_predicted": 3,
+        "bls_period_days": 6.3719,
+        "bls_snr": 3.88,
+        "ls_fap": 0.001528,
+        "ls_period_days": 6.0576,
+        "ls_power": 0.0293,
+        "periodic_eb": false,
+        "sector": 95
+      },
+      {
+        "amplitude_5_95_frac": 0.00681,
+        "bls_depth": 0.003,
+        "bls_n_eclipses": 2,
+        "bls_n_predicted": 3,
+        "bls_period_days": 6.0101,
+        "bls_snr": 2.8,
+        "ls_fap": 1.439e-33,
+        "ls_period_days": 6.2367,
+        "ls_power": 0.1798,
+        "periodic_eb": false,
+        "sector": 96
+      }
+    ]
+  },
+  "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=7.561 d (best FAP 3.5e-43, 1/5 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NOT_AVAILABLE",
+  "source_evidence": {
+    "bytes": 2408,
+    "path": "runs/v1170-halo-b7a-optical_dips/vet_evidence/6547363805197203584/vet_known_variable.json",
+    "sha256": "1bedea039a7b9303a135aa0dd0b7759423f03d0e1093bcc1f49dce4d10cabafa"
+  },
+  "status": "pass"
+}

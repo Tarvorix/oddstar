@@ -1,0 +1,224 @@
+{
+  "record_version": 1,
+  "run_id": "v1170-halo-b7a-ir_excess",
+  "searches": [
+    {
+      "certificate": "validation/certificates/ir_excess-dr3-e18d917bd58d.json",
+      "channel": "ir_excess",
+      "config_hash": "e18d917bd58d",
+      "cuts": [
+        {
+          "count_after": 1000,
+          "count_before": 1000,
+          "cut_name": "gaia_halo_live",
+          "description": "Live Gaia DR3 x AllWISE x 2MASS region='halo' (n=1000, after_random_index=872767843)"
+        }
+      ],
+      "flagged": [
+        {
+          "false_alarm_prob": 7.223107278982489e-07,
+          "rank_score": 10.665858745408793,
+          "raw_statistic": 6.592772005853033,
+          "source_id": "3491857653450572032",
+          "summary": "W4_obs/W4_phot=0.97 (chi_emp_w4=-0.13, model chi_w4=3.88, f_dust=0.0000, T_dust=0K [0-0]; photosphere=sample_locus, N_locus=999)"
+        },
+        {
+          "false_alarm_prob": 9.48105002206372e-10,
+          "rank_score": 12.0,
+          "raw_statistic": 9.070551956259955,
+          "source_id": "4654933010513857408",
+          "summary": "W4_obs/W4_phot=0.92 (chi_emp_w4=-0.18, model chi_w4=1.99, f_dust=0.0000, T_dust=0K [0-0]; photosphere=sample_locus, N_locus=999)"
+        }
+      ],
+      "gaia_release": "dr3",
+      "git_commit": "36dd357f5aaf5364ddccd36c9bb58345e8e0d660",
+      "n_flagged": 2,
+      "n_searched": 1000,
+      "sample": {
+        "file": "samples/0aab8343f2b61883.json",
+        "n": 1000,
+        "source_ids_sha256": "0aab8343f2b618834924b95acc063bfa33bfdcf01df49fccc86c5a12962ebf42"
+      },
+      "search_payload_sha256": "e270c36ed62e34685cd4eab7651b9fdea4bc5d45fe999a802e1df9fa8e7c7168",
+      "seed": 20261116,
+      "vetting": {
+        "3491857653450572032": [
+          {
+            "check": "xmatch_integrity",
+            "note": "Gaia-to-WISE propagated sep=0.058 arcsec, neighbours=1",
+            "status": "pass"
+          },
+          {
+            "check": "wise_quality",
+            "note": "cc_flags=H000, ext_flg=0, ph_qual=AAAB, w4rchi2=1.22, w4m=14, w4nm=0/14",
+            "status": "fail"
+          },
+          {
+            "check": "centroid_offset",
+            "note": "Image centroid offset beyond 0.35 beam in ['W3', 'W4']: W3 offset=10.51\"+/-0.11\" (limit 2.27\", fail); W4 offset=28.41\"+/-1.04\" (limit 4.20\", fail)",
+            "status": "fail"
+          },
+          {
+            "check": "neighbours",
+            "note": "1 catalogued neighbours inside W4 beam contributing 4.39% of the target W3/W4 flux (flux basis: RP with assumed M-dwarf colours)",
+            "status": "pass"
+          },
+          {
+            "check": "radio_counterpart",
+            "note": "No radio continuum counterparts within 10.0 arcsec (remember <10% of dusty galaxies are radio-loud)",
+            "status": "pass"
+          },
+          {
+            "check": "deep_imaging",
+            "note": "Seeing-limited screen found a likely contaminant: LS DR10 source at 11.02\" (non-PSF source inside the W4 beam with unWISE flux >= 50% of the target excess)",
+            "status": "fail"
+          },
+          {
+            "check": "chance_alignment",
+            "note": "Measured AllWISE density: W3: 13 src >= 0.52 mJy in 282036 arcsec2 (n=4.61e-05/arcsec2), r=2.27\" -> P=0.0007; W4: 6 src >= 1.71 mJy in 282036 arcsec2 (n=2.13e-05/arcsec2), r=4.20\" -> P=0.0012 (limit P <= 0.01)",
+            "status": "pass"
+          },
+          {
+            "check": "extragalactic_colours",
+            "note": "WISE colors W1-W2=-0.06, W2-W3=1.00; photosphere-subtracted excess colours W1-W2=-0.18, W2-W3=+4.17, W3-W4=+2.74 (reported only: hot circumstellar dust occupies the same colour region as AGN, so excess colours alone do not discriminate)",
+            "status": "pass"
+          },
+          {
+            "check": "cirrus",
+            "note": "line-of-sight SFD E(B-V)=0.0579 (S&F 0.0498, I100=2.9713 MJy/sr); Atlas background rms W3=0.06, W4=0.51 mJy/beam within limits (E(B-V) <= 0.25, rms <= 5.0 mJy)",
+            "status": "pass"
+          },
+          {
+            "check": "single_frames",
+            "note": "4/16 single frames consistent (25.00%), max/median=220.49",
+            "status": "fail"
+          },
+          {
+            "check": "moving_object",
+            "note": "1 of 2 visit ephemeris queries not usable: [\"failed: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\\\n# Ticket: 188307047304818802\\\\nSkyBoT asteroid conesearch -> numIntAstromJ2000_para[1]: computeEphemeris: \\\\nProgram received signal SIGBUS: Access to an undefined portion of a memory object.\\\\n\\\\n'\"] [queries: wise_l1b=ok; skybot=failed: ArchiveAccessError: SkyBoT returned error \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "second_instrument",
+            "note": "No archival Spitzer, AKARI, IRAS or Herschel photometry near 22 micron at this position (SPHEREx ends at 5 micron: see spherex_colours) [queries: second_instrument=ok]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "spherex_colours",
+            "note": "No SPHEREx comparison is stored for this star (`oddstar spherex verdict` measures it and its comparison stars) [queries: spherex_colours=not_measured]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "youth",
+            "note": "Youth not constrained: UV: non_constraining (NUV excess +0.95+/-0.50 mag); X-ray: non_constraining (rosat_2rxs Lx<2.7e+30, erass1 Lx<1.4e+30 vs 1e+29 erg/s); association: none_listed; kinematics: not_young (tangential velocity 208.0 km/s, old-population limit 85) [queries: galex=ok; xray_2rxs=ok; xray_erass1=ok; young_association=ok]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=4.76, Teff=5563 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          },
+          {
+            "check": "binary",
+            "note": "Faint-star Gaia RVS (RUWE=1.00, implied RV scatter=8.10 km/s without p-value): close SB1 binary unconstrained",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "vision_rubric",
+            "note": "Real-pixel rubric: W3 centroid offset 10.51\" > 0.35 beam and > 3 sigma (0.11\"); W4 centroid offset 28.41\" > 0.35 beam and > 3 sigma (1.04\"); W4 extended: FWHM 62.6\" = 3.04 x point-source reference 20.6\"; W4 secondary peak brighter than the target peak within the beam (1 secondary)",
+            "status": "fail"
+          }
+        ],
+        "4654933010513857408": [
+          {
+            "check": "xmatch_integrity",
+            "note": "Gaia-to-WISE propagated sep=0.132 arcsec, neighbours=1",
+            "status": "pass"
+          },
+          {
+            "check": "wise_quality",
+            "note": "cc_flags=0000, ext_flg=0, ph_qual=AAAC, w4rchi2=1.02, w4m=31, w4nm=0/31",
+            "status": "fail"
+          },
+          {
+            "check": "centroid_offset",
+            "note": "Image centroid offset beyond 0.35 beam in ['W3', 'W4']: W3 offset=8.62\"+/-0.30\" (limit 2.27\", fail); W4 offset=9.74\"+/-1.04\" (limit 4.20\", fail)",
+            "status": "fail"
+          },
+          {
+            "check": "neighbours",
+            "note": "9 catalogued neighbours inside W4 beam contributing 47.80% of the target W3/W4 flux (flux basis: G with assumed M-dwarf colours, RP with assumed M-dwarf colours)",
+            "status": "fail"
+          },
+          {
+            "check": "radio_counterpart",
+            "note": "No radio continuum counterparts within 10.0 arcsec (remember <10% of dusty galaxies are radio-loud)",
+            "status": "pass"
+          },
+          {
+            "check": "deep_imaging",
+            "note": "No sub-arcsec imaging assessed; seeing-limited screen (Legacy Survey DR10 Tractor catalogue (with unWISE forced W3/W4)) found no contaminant (0 extended neighbour(s) recorded without comparable mid-IR flux, 3 faint point source(s) 1.8-8\" recorded) but cannot clear the beam (L001) [queries: deep_optical_ps1=no_coverage; deep_optical_ls_dr10=ok; subarcsec_imaging_mast=failed: ArchiveAccessError: GE\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "chance_alignment",
+            "note": "Measured AllWISE density: W3: 130 src >= 0.49 mJy in 282036 arcsec2 (n=4.61e-04/arcsec2), r=2.27\" -> P=0.0075; W4: 57 src >= 0.65 mJy in 282036 arcsec2 (n=2.02e-04/arcsec2), r=4.20\" -> P=0.0111 (limit P <= 0.01)",
+            "status": "fail"
+          },
+          {
+            "check": "extragalactic_colours",
+            "note": "WISE colors W1-W2=-0.04, W2-W3=1.65; photosphere-subtracted excess colours W1-W2=-0.04, W2-W3=+6.48, W3-W4=+1.75 (reported only: hot circumstellar dust occupies the same colour region as AGN, so excess colours alone do not discriminate)",
+            "status": "pass"
+          },
+          {
+            "check": "cirrus",
+            "note": "line-of-sight SFD E(B-V)=0.2427 (S&F 0.2087, I100=9.951 MJy/sr); Atlas background rms W3=0.05, W4=0.31 mJy/beam within limits (E(B-V) <= 0.25, rms <= 5.0 mJy)",
+            "status": "pass"
+          },
+          {
+            "check": "single_frames",
+            "note": "2/31 single frames consistent (6.45%), max/median=142.62",
+            "status": "fail"
+          },
+          {
+            "check": "moving_object",
+            "note": "No known Solar System body within 15\" at any of 31 2010 frame epochs (1 SkyBoT visit queries, observer C51); 1 catalogued body(ies) in the search cone have an ephemeris uncertainty above 30\" and were tested at their nominal position only",
+            "status": "pass"
+          },
+          {
+            "check": "second_instrument",
+            "note": "3 Spitzer_MIPS24 catalogue row(s) within 10\"; photometry not yet compared with W4 (inspect) [queries: second_instrument=ok]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "spherex_colours",
+            "note": "No SPHEREx comparison is stored for this star (`oddstar spherex verdict` measures it and its comparison stars) [queries: spherex_colours=not_measured]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "youth",
+            "note": "Youth not constrained: UV: non_constraining (NUV excess +1.25+/-0.50 mag); X-ray: non_constraining (rosat_2rxs Lx<1.5e+31, erass1 Lx<7.6e+30 vs 1e+29 erg/s); association: none_listed; kinematics: not_young (tangential velocity 173.1 km/s, old-population limit 85) [queries: galex=ok; xray_2rxs=ok; xray_erass1=ok; young_association=ok]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=3.66, Teff=5988 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          },
+          {
+            "check": "binary",
+            "note": "Faint-star Gaia RVS (RUWE=0.96, implied RV scatter=21.16 km/s without p-value): close SB1 binary unconstrained",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "vision_rubric",
+            "note": "Real-pixel rubric: W3 centroid offset 8.62\" > 0.35 beam and > 3 sigma (0.30\"); W3 extended: FWHM 22.6\" = 1.74 x point-source reference 13.0\"; W4 centroid offset 9.74\" > 0.35 beam and > 3 sigma (1.04\")",
+            "status": "fail"
+          }
+        ]
+      },
+      "vetting_payload_sha256": "86f1d7c32481f4b8d8eb71c2cc78d88c5e2e3662d12e2133c5b1db22b62ecee9"
+    }
+  ],
+  "timestamp_utc": "2026-11-28T03:22:24.800769+00:00"
+}

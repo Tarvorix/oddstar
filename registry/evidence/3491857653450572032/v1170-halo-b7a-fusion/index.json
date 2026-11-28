@@ -1,0 +1,98 @@
+{
+  "config_hash": "e18d917bd58d",
+  "config_hash_full": "e18d917bd58d8d864bb75eeb7d88588043d8f9e6898be704df5350554f20b852",
+  "files": [
+    {
+      "bytes": 1258,
+      "channel": null,
+      "check": "centroid_offset",
+      "kind": "vetting",
+      "path": "vet_centroid_offset.json",
+      "sha256": "d772fef783594a778b31d32ee47f4a37bbe9b5d4b9429b8776efe8257490fecb"
+    },
+    {
+      "bytes": 1264,
+      "channel": null,
+      "check": "centroid_offset",
+      "kind": "vetting",
+      "path": "vet_centroid_offset_2.json",
+      "sha256": "7956ac55ef1cb55ddf1969e0bf4c25eb39ae3b7d6873d70bdd2f2ea9ab93963b"
+    },
+    {
+      "bytes": 561,
+      "channel": null,
+      "check": "single_frames",
+      "kind": "vetting",
+      "path": "vet_single_frames.json",
+      "sha256": "b60d419ebd2bd8c00b296fc572ae6ba1fc4cf0a184098892726c66e08698b2e7"
+    },
+    {
+      "bytes": 567,
+      "channel": null,
+      "check": "single_frames",
+      "kind": "vetting",
+      "path": "vet_single_frames_2.json",
+      "sha256": "f06b7757ee9141185f67da81c7d9fee5c9fc9c0663c1d9169e4f2d24dd1944da"
+    },
+    {
+      "bytes": 641,
+      "channel": null,
+      "check": "wise_quality",
+      "kind": "vetting",
+      "path": "vet_wise_quality.json",
+      "sha256": "bac6c07de69913460acbaa21f1bd7cfb1220b99f076a03481594446f576d8285"
+    },
+    {
+      "bytes": 647,
+      "channel": null,
+      "check": "wise_quality",
+      "kind": "vetting",
+      "path": "vet_wise_quality_2.json",
+      "sha256": "e836ca819988ed162c9bb3eab6f6354f4aaf901d76d02feda93fffb874a734ee"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier",
+    "ir_excess"
+  ],
+  "git_commit": "69820e7036527f971797ff83da72d28d1f4bb575",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1170-halo-b7a-fusion",
+  "scope": "rejection_only",
+  "source_id": "3491857653450572032",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-28T08:55:05.709897+00:00",
+  "vetting": [
+    {
+      "check": "centroid_offset",
+      "evidence": "vet_centroid_offset.json",
+      "status": "fail"
+    },
+    {
+      "check": "centroid_offset",
+      "evidence": "vet_centroid_offset_2.json",
+      "status": "fail"
+    },
+    {
+      "check": "single_frames",
+      "evidence": "vet_single_frames.json",
+      "status": "fail"
+    },
+    {
+      "check": "single_frames",
+      "evidence": "vet_single_frames_2.json",
+      "status": "fail"
+    },
+    {
+      "check": "wise_quality",
+      "evidence": "vet_wise_quality.json",
+      "status": "fail"
+    },
+    {
+      "check": "wise_quality",
+      "evidence": "vet_wise_quality_2.json",
+      "status": "fail"
+    }
+  ]
+}

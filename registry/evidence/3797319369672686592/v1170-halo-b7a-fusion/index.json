@@ -1,0 +1,72 @@
+{
+  "config_hash": "e18d917bd58d",
+  "config_hash_full": "e18d917bd58d8d864bb75eeb7d88588043d8f9e6898be704df5350554f20b852",
+  "files": [
+    {
+      "bytes": 15794,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement.json",
+      "sha256": "2b72a88c986382c8270da2278220e13bc8ef16b107a0fa5303df0c3be68497e1"
+    },
+    {
+      "bytes": 580,
+      "channel": null,
+      "check": "single_frames",
+      "kind": "vetting",
+      "path": "vet_single_frames.json",
+      "sha256": "a780ca0b0cad60c2754c9537aac7560dabba8ef7cbeb333c26cbfedcde5d2a66"
+    },
+    {
+      "bytes": 3921,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "1bb98093828f35a76886ff7925882d5ff1506d58215382f39588ff4c7186316a"
+    },
+    {
+      "bytes": 649,
+      "channel": null,
+      "check": "wise_quality",
+      "kind": "vetting",
+      "path": "vet_wise_quality.json",
+      "sha256": "063f718126cf746ca5144ca3fbbb93b2b43cdc15d9df875a44b9225a0f5ae150"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier",
+    "optical_dips"
+  ],
+  "git_commit": "69820e7036527f971797ff83da72d28d1f4bb575",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1170-halo-b7a-fusion",
+  "scope": "rejection_only",
+  "source_id": "3797319369672686592",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-28T08:55:07.125488+00:00",
+  "vetting": [
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement.json",
+      "status": "fail"
+    },
+    {
+      "check": "single_frames",
+      "evidence": "vet_single_frames.json",
+      "status": "fail"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "fail"
+    },
+    {
+      "check": "wise_quality",
+      "evidence": "vet_wise_quality.json",
+      "status": "fail"
+    }
+  ]
+}

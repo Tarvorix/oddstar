@@ -1,0 +1,38 @@
+{
+  "check": "cosmic_ray",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "cr_spike_diff": true,
+    "diff_mad": 0.007946735999999881,
+    "input_values": {
+      "lsf_fwhm_a": 3.646,
+      "n_pixels": 101,
+      "pixel_a": 1.5,
+      "wavelength_max_a": 6650.0,
+      "wavelength_min_a": 6500.0
+    },
+    "lsf_fwhm_a": 3.646,
+    "max_abs_diff_over_mad": 120.58032379583445,
+    "peak_flux_exp1": 1.00968,
+    "peak_wavelength_a": 6635.0,
+    "peak_width_a": 0.0,
+    "thresholds": {
+      "spectral_cr_min_peak_flux": 1.5,
+      "spectral_cr_min_width_lsf_frac": 0.7,
+      "spectral_cr_spike_mad_sigma": 8.0,
+      "spectral_peak_width_flux_level": 1.3
+    }
+  },
+  "note": "Single-exposure spike: |exp1 - exp2| reaches 120.6 x MAD (> 8.0)",
+  "source_evidence": {
+    "bytes": 738,
+    "path": "runs/v1170-halo-b7a-spectral_lines/vet_evidence/3722110815827578112/vet_cosmic_ray.json",
+    "sha256": "88f5536c3b4db28e963abf9a70a8f6591fcb944b5d55326579869d17e3305cc9"
+  },
+  "status": "fail"
+}

@@ -1,0 +1,16 @@
+{
+  "check": "companion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "galex_uv_excess_mag": null,
+    "ruwe": 1.079904
+  },
+  "note": "Missing input: galex_uv_excess_mag (galex query)",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

@@ -1,0 +1,34 @@
+{
+  "record_version": 1,
+  "run_id": "v1170-halo-b7a-underluminous",
+  "searches": [
+    {
+      "certificate": "validation/certificates/underluminous-dr3-e18d917bd58d.json",
+      "channel": "underluminous",
+      "config_hash": "e18d917bd58d",
+      "cuts": [
+        {
+          "count_after": 1000,
+          "count_before": 1000,
+          "cut_name": "gaia_halo_live",
+          "description": "Live Gaia DR3 x AllWISE x 2MASS region='halo' (n=1000, after_random_index=872767843)"
+        }
+      ],
+      "flagged": [],
+      "gaia_release": "dr3",
+      "git_commit": "36dd357f5aaf5364ddccd36c9bb58345e8e0d660",
+      "n_flagged": 0,
+      "n_searched": 1000,
+      "sample": {
+        "file": "samples/0aab8343f2b61883.json",
+        "n": 1000,
+        "source_ids_sha256": "0aab8343f2b618834924b95acc063bfa33bfdcf01df49fccc86c5a12962ebf42"
+      },
+      "search_payload_sha256": "835e135b06e800c2a8e07b380abb28ab97146c71ad4b2f69500e9c2865a00d03",
+      "seed": 20261116,
+      "vetting": {},
+      "vetting_payload_sha256": "2356650aa7a1a1d35a593fd6460fde75aa71c3e7c38cd1f78c649b02ac449135"
+    }
+  ],
+  "timestamp_utc": "2026-11-28T03:15:46.238619+00:00"
+}

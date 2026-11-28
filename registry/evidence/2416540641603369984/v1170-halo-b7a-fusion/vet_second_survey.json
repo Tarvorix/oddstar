@@ -1,0 +1,78 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [
+      "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves"
+    ],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "optical_dips": {
+        "detrend_edge_zone_candidates": [],
+        "independent_dimming": [],
+        "note": "TESS events s69 BTJD 3200.39 (depth 0.205, the search's box, not in the vetted light curves): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip",
+        "search_dip_gap": {
+          "box_coverage": 0.0,
+          "fetch_log": [
+            "s69: only 0 good cadences"
+          ],
+          "note": "the dip the search flagged (sector 69, BTJD 3200.393, depth 0.205, 48 h box) is not in the light curves loaded for vetting: sector 69 is not among the vetted sectors [2, 29] (fetch log: s69: only 0 good cadences)",
+          "search_dip": {
+            "btjd": 3200.39305,
+            "depth": 0.20535,
+            "duration_hours": 48.0,
+            "sector": 69,
+            "snr": 19.319
+          },
+          "vetted_sectors": [
+            2,
+            29
+          ]
+        },
+        "simultaneous": [],
+        "status": "not_evaluated",
+        "tess_events": [
+          {
+            "btjd": 3200.39305,
+            "btjd_end": 3201.39305,
+            "btjd_start": 3199.39305,
+            "depth_coincident": 0.20535,
+            "from_search": true,
+            "pad_days": 0.0,
+            "sector": 69
+          }
+        ]
+      }
+    },
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0188,
+    "n_surveys": 2,
+    "signals": [
+      "optical_dips"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 1185,
+        "query_log": null,
+        "status": "ok",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 727,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" failed (GET https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves failed after 3 attempt(s): ReadTimeout; ReadTimeout; ReadTimeout)",
+          "r: paged 3.0\" 9/9 pages ok"
+        ],
+        "status": "ok",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "optical_dips: TESS events s69 BTJD 3200.39 (depth 0.205, the search's box, not in the vetted light curves): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

@@ -1,0 +1,38 @@
+{
+  "check": "sso_crossing",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "detrend_edge_zone_candidates": [],
+    "events": [],
+    "n_sectors": 5,
+    "search_dip_gap": {
+      "box_coverage": 0.0,
+      "fetch_log": [
+        "s1: ok (855 matched cadences, 855 30-min bins)"
+      ],
+      "note": "the dip the search flagged (sector 1, BTJD 1331.307, depth 0.030, 6 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s1: ok (855 matched cadences, 855 30-min bins))",
+      "search_dip": {
+        "btjd": 1331.3075,
+        "depth": 0.03017,
+        "duration_hours": 6.0,
+        "sector": 1,
+        "snr": 48.522
+      },
+      "vetted_sectors": [
+        1,
+        28,
+        68,
+        95,
+        96
+      ]
+    }
+  },
+  "note": "Not evaluated for the flagged dip: the dip the search flagged (sector 1, BTJD 1331.307, depth 0.030, 6 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s1: ok (855 matched cadences, 855 30-min bins)), so no Solar System body query was made at its time",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

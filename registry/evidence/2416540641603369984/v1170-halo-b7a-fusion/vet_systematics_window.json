@@ -1,0 +1,95 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 11.46,
+        "ensemble_w2_amp_mag": 0.1075,
+        "n_comparison_stars": 10,
+        "n_visits": 22,
+        "target_ensemble_pearson_r": 0.75,
+        "target_variation": {
+          "active": false,
+          "chi2_w1": 0.28,
+          "chi2_w2": 1.18,
+          "jump_snr": 2.09,
+          "n_visits": 22,
+          "slope_snr": 2.79,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.098
+      },
+      "status": "pass"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_gap": {
+      "box_coverage": 0.0,
+      "fetch_log": [
+        "s69: only 0 good cadences"
+      ],
+      "note": "the dip the search flagged (sector 69, BTJD 3200.393, depth 0.205, 48 h box) is not in the light curves loaded for vetting: sector 69 is not among the vetted sectors [2, 29] (fetch log: s69: only 0 good cadences)",
+      "search_dip": {
+        "btjd": 3200.39305,
+        "depth": 0.20535,
+        "duration_hours": 48.0,
+        "sector": 69,
+        "snr": 19.319
+      },
+      "vetted_sectors": [
+        2,
+        29
+      ]
+    },
+    "signals": [
+      "optical_dips"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [],
+      "edge_blocked": false,
+      "events": [
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.018798,
+          "bkg_excess_sigma": 0.79,
+          "bkg_flag": false,
+          "btjd": 1375.5478,
+          "centroid_jump_px": 0.0066,
+          "centroid_jump_sigma": 1.35,
+          "deepest_coincident": true,
+          "depth": 0.0016,
+          "edge_distance_days": 5.865,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 2
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.015945,
+          "bkg_excess_sigma": 0.44,
+          "bkg_flag": false,
+          "btjd": 2107.857,
+          "centroid_jump_px": 0.0092,
+          "centroid_jump_sigma": 2.36,
+          "deepest_coincident": true,
+          "depth": 0.0012,
+          "edge_distance_days": 4.878,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 29
+        }
+      ],
+      "n_sectors": 2,
+      "status": "pass"
+    }
+  },
+  "note": "Not evaluated for the flagged dip: the dip the search flagged (sector 69, BTJD 3200.393, depth 0.205, 48 h box) is not in the light curves loaded for vetting: sector 69 is not among the vetted sectors [2, 29] (fetch log: s69: only 0 good cadences), so its background, segment edge and centroid were not tested | TESS: 0 event bin(s) above 0.030 in 2 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.108 mag (reduced chi2 11.46) vs target 0.098 mag, r=0.75; target W2 shows no significant variation to attribute",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

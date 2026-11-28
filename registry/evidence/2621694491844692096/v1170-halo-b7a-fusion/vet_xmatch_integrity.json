@@ -1,0 +1,24 @@
+{
+  "check": "xmatch_integrity",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "allwise_dec_deg": -8.0188025,
+    "allwise_ra_deg": 339.2005125,
+    "gaia_xmatch_count": 1,
+    "pmdec_mas_yr": -7.9554969706828045,
+    "pmra_mas_yr": 17.390524680109813,
+    "propagated_sep_arcsec": 0.06152978214528754
+  },
+  "note": "Gaia-to-WISE propagated sep=0.062 arcsec, neighbours=1",
+  "source_evidence": {
+    "bytes": 368,
+    "path": "runs/v1170-halo-b7a-generic_outlier/vet_evidence/2621694491844692096/vet_xmatch_integrity.json",
+    "sha256": "962a4c1611940fa32e31b9ad18ab11cae88bc5301c4e5a3f5a853f8da0d9b204"
+  },
+  "status": "pass"
+}

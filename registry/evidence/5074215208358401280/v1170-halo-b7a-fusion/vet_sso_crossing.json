@@ -1,0 +1,73 @@
+{
+  "check": "sso_crossing",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "detrend_edge_zone_candidates": {
+      "_reduced": "array",
+      "head": [
+        {
+          "btjd": 1415.3799,
+          "depth_qlp_detrended": 0.0275,
+          "depth_qlp_vs_interior": 0.0259,
+          "depth_tesscut_detrended": 0.03,
+          "depth_tesscut_vs_interior": 0.0298,
+          "edge_distance_days": 1.49,
+          "sector": 4
+        },
+        {
+          "btjd": 1415.6299,
+          "depth_qlp_detrended": 0.0311,
+          "depth_qlp_vs_interior": 0.0286,
+          "depth_tesscut_detrended": 0.0329,
+          "depth_tesscut_vs_interior": 0.0317,
+          "edge_distance_days": 1.24,
+          "sector": 4
+        },
+        {
+          "btjd": 2146.2476,
+          "depth_qlp_detrended": 0.0385,
+          "depth_qlp_vs_interior": 0.03,
+          "depth_tesscut_detrended": 0.0383,
+          "depth_tesscut_vs_interior": 0.0249,
+          "edge_distance_days": 1.615,
+          "sector": 31
+        }
+      ],
+      "length": 13,
+      "n_scalars": 91,
+      "sha256": "dd7b3b91836f8ffe1289be08c3e443404f4bdb02e258fdb9a12c23edaba6ea25",
+      "shape": [
+        13
+      ]
+    },
+    "events": [
+      {
+        "btjd": 1415.6299,
+        "depth": 0.0311,
+        "n_bodies": 0,
+        "relevant": [],
+        "sector": 4
+      },
+      {
+        "btjd": 2146.7477,
+        "depth": 0.0501,
+        "n_bodies": 0,
+        "relevant": [],
+        "sector": 31
+      }
+    ],
+    "missing": [],
+    "observer": "C57",
+    "query_failed": [],
+    "radius_arcsec": 42.0,
+    "search_dip_gap": null
+  },
+  "note": "SkyBoT (TESS, C57) found no relevant body at 2 event(s), but 13 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 31 BTJD 2146.748, 2.12 d from the edge (QLP/TESScut depth vs interior 0.0421/0.038, detrended 0.050/0.050); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

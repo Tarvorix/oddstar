@@ -1,0 +1,91 @@
+{
+  "check": "neighbour_signal",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "measured_pull_arcsec": 0.0742,
+        "measured_pull_err_arcsec": 0.0506,
+        "median_residual_arcsec": 0.0603,
+        "n_visits": 22,
+        "pm_arcsec_yr": 0.057,
+        "residual_per_w2_frac_arcsec": [
+          -0.2617,
+          0.7834
+        ],
+        "residual_trend_arcsec_yr": [
+          -0.0019,
+          -0.0005
+        ],
+        "residual_w2_sigma": 2.33,
+        "scan_parity_offset_arcsec": [
+          -0.0227,
+          0.0217
+        ],
+        "star_offset_from_2010_arcsec_at_peak": 0.796,
+        "static_blend_frac": -0.0115,
+        "static_blend_frac_err": 0.0359,
+        "stationary_source_pull_predicted_arcsec": 0.0,
+        "track_arcsec": 0.599
+      },
+      "status": "pass"
+    },
+    "search_dip_gap": {
+      "box_coverage": 0.0,
+      "fetch_log": [
+        "s69: only 0 good cadences"
+      ],
+      "note": "the dip the search flagged (sector 69, BTJD 3200.393, depth 0.205, 48 h box) is not in the light curves loaded for vetting: sector 69 is not among the vetted sectors [2, 29] (fetch log: s69: only 0 good cadences)",
+      "search_dip": {
+        "btjd": 3200.39305,
+        "depth": 0.20535,
+        "duration_hours": 48.0,
+        "sector": 69,
+        "snr": 19.319
+      },
+      "vetted_sectors": [
+        2,
+        29
+      ]
+    },
+    "signals": [
+      "optical_dips"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [],
+      "edge_blocked": false,
+      "events": [],
+      "n_sectors": 2,
+      "status": "pass"
+    },
+    "tess_gaia_neighbours": {
+      "query_log": [
+        "ok (1 sources)"
+      ],
+      "radius_arcsec": 42.0,
+      "sources": [
+        {
+          "dec_deg": -15.765371529498937,
+          "flux_ratio": 0.00134,
+          "g_mag": 21.066568,
+          "id": "Gaia DR3 2416546517118293632",
+          "pmdec": 0.0,
+          "pmra": 0.0,
+          "ra_deg": 1.8240440946844254,
+          "rp_mag": 20.044424,
+          "sep_arcsec": 37.62
+        }
+      ],
+      "status": "ok"
+    }
+  },
+  "note": "Not evaluated for the flagged dip: the dip the search flagged (sector 69, BTJD 3200.393, depth 0.205, 48 h box) is not in the light curves loaded for vetting: sector 69 is not among the vetted sectors [2, 29] (fetch log: s69: only 0 good cadences), so the flux deficit was not located on the pixels | TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 1 source(s), brightest flux ratio 0.001 | NEOWISE: 22 visits, median PM-track residual 0.060\"; along-track residual trend implies a stationary flux share -0.011 +/- 0.036 over a 0.60\" track; residual-W2 dependence 2.3 sigma (0.074 +/- 0.051\" over the W2 range; a stationary source at the star's 2010.5 position carrying the variable flux would pull 0.000\")",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}
