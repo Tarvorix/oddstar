@@ -1,0 +1,20 @@
+{
+  "lesson_id": "L010_R2_QLPNOFLAG_close",
+  "finding_id": "F-6780526790741016576-20261128-R2-QLPNOFLAG",
+  "source_id": "6780526790741016576",
+  "title": "Round 2: QLP leaves the high-background cadences at QUALITY 0",
+  "what_happened": "All 14 cadences of the dip have QUALITY 0 in the QLP file, so the quality cut of the search and of the vetting keeps them. Round 2 asked for a background-excursion or multi-aperture depth test.",
+  "generic_lesson": "Same generic check as L010_dip_from_subtracted_background: the quality flag is not relied on. The background rise is measured at the box against its own segment and the depth is measured in four apertures; both are stored in the evidence of systematics_window.",
+  "automated_check": "oddstar.vet.lc_checks.search_dip_background (systematics_window fails on verdict 'background')",
+  "linked_test": "tests/test_search_dip_background.py::test_systematics_window_fails_the_background_dip_that_both_extractions_show",
+  "added_to_impostors": false,
+  "skill_updated": null,
+  "commit_sha": "",
+  "commit_sha_note": "",
+  "closes_finding": true,
+  "related_finding_ids": [],
+  "finding_source": "",
+  "additional_linked_tests": [
+    "tests/test_search_dip_background.py::test_extraction_measures_the_star_in_concentric_apertures"
+  ]
+}

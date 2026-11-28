@@ -1,0 +1,20 @@
+{
+  "lesson_id": "L010_R2_PIPEDISAGREE_close",
+  "finding_id": "F-6780526790741016576-20261128-R2-PIPEDISAGREE",
+  "source_id": "6780526790741016576",
+  "title": "Round 2: light-curve products with other background treatments disagree on the dip",
+  "what_happened": "For the same cadences other FFI products give depths from an 18% brightening to a 15% dip. The two extractions the pipeline compares (QLP and its own annulus-median aperture photometry) agree with each other because they share the background error.",
+  "generic_lesson": "Agreement of two extractions that subtract a background estimated around the star does not test that background. pipeline_agreement now says so in its note, and systematics_window measures the box in a way that separates the star's light from a flux per pixel (see L010_dip_from_subtracted_background).",
+  "automated_check": "oddstar.vet.lc_checks.search_dip_background (systematics_window fails on verdict 'background')",
+  "linked_test": "tests/test_search_dip_background.py::test_systematics_window_fails_the_background_dip_that_both_extractions_show",
+  "added_to_impostors": false,
+  "skill_updated": null,
+  "commit_sha": "",
+  "commit_sha_note": "",
+  "closes_finding": true,
+  "related_finding_ids": [],
+  "finding_source": "",
+  "additional_linked_tests": [
+    "tests/test_search_dip_background.py::test_vetting_rejects_the_star_instead_of_leaving_it_open"
+  ]
+}
