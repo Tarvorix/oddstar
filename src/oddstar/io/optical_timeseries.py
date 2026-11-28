@@ -43,6 +43,9 @@ TESSCUT_SIZE_PX = 13
 TESS_APERTURE_RADIUS_PX = 1.6
 TESS_ANNULUS_PX = (4.0, 6.0)
 TESS_CENTROID_RADIUS_PX = 2.5  # flux-weighted centroid region (extraction geometry, like the aperture radius)
+# Concentric apertures of the growth series (since 1.18.0), each with the same annulus background as the 1.6 px one.
+# A dimming of the star removes the same share of its light from each; a background error removes a fixed flux per pixel.
+TESS_GROWTH_RADII_PX = (1.0, 1.6, 2.5, 3.5)
 TESS_BIN_DAYS = 1.0 / 48.0  # 30-minute bins common to every QLP/FFI cadence (1800 s, 600 s, 200 s)
 
 Sleeper = Callable[[float], None]
@@ -568,13 +571,17 @@ def extract_tesscut_photometry(
     aperture area. Alongside it the per-cadence annulus background (per pixel), the background-subtracted
     flux-weighted centroid inside 2.5 px (offsets from the expected target pixel, in pixels), the expected target
     pixel itself, and the pixel offsets of any supplied neighbours (Gaia positions) are returned so vetting can
-    test scattered light, pointing jumps and difference-image centroid shifts on the same cadences.
+    test scattered light, pointing jumps and difference-image centroid shifts on the same cadences. `growth_flux`
+    holds the same photometry in the apertures of `TESS_GROWTH_RADII_PX` (rows, in that order) and `growth_n_px`
+    their pixel counts, so vetting can tell a deficit that follows the star's light from one that follows the
+    number of pixels.
     """
     from astropy.io import fits
     from astropy.wcs import WCS
 
     empty = {"time": np.asarray([]), "flux": np.asarray([]), "bkg_per_px": np.asarray([]), "centroid_dcol_px": np.asarray([]),
-             "centroid_drow_px": np.asarray([]), "n_ap_px": 0, "target_px": None, "neighbour_px": []}
+             "centroid_drow_px": np.asarray([]), "n_ap_px": 0, "target_px": None, "neighbour_px": [],
+             "growth_flux": np.zeros((len(TESS_GROWTH_RADII_PX), 0)), "growth_n_px": [0] * len(TESS_GROWTH_RADII_PX)}
     with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
         name = next(n for n in zf.namelist() if n.endswith(".fits"))
         raw = zf.read(name)
@@ -588,22 +595,9 @@ def extract_tesscut_photometry(
     mid_jyear = 2000.0 + ((float(np.median(t_ok)) if len(t_ok) else 1500.0) + BTJD_OFFSET - 2451545.0) / 365.25
     p_ra, p_dec = propagate_position(ra, dec, pmra, pmdec, 2016.0, mid_jyear)
     x0, y0 = (float(v) for v in wcs.world_to_pixel_values(p_ra, p_dec))
-    ny, nx = cube.shape[1], cube.shape[2]
-    yy, xx = np.mgrid[0:ny, 0:nx]
-    r = np.hypot(xx - x0, yy - y0)
-    ap = r <= TESS_APERTURE_RADIUS_PX
-    ann = (r >= TESS_ANNULUS_PX[0]) & (r <= TESS_ANNULUS_PX[1])
-    cen = r <= TESS_CENTROID_RADIUS_PX
-    if not ap.any() or not ann.any():
+    ph = cube_photometry(t, cube, q, x0, y0)
+    if ph is None:
         return empty
-    bkg = np.nanmedian(cube[:, ann], axis=1)
-    flux = np.nansum(cube[:, ap], axis=1) - bkg * float(ap.sum())
-    sub = np.clip(np.nan_to_num(cube[:, cen], nan=0.0) - bkg[:, None], 0.0, None)
-    w_sum = np.sum(sub, axis=1)
-    with np.errstate(invalid="ignore", divide="ignore"):
-        cx = np.sum(sub * xx[cen][None, :], axis=1) / w_sum - x0
-        cy = np.sum(sub * yy[cen][None, :], axis=1) / w_sum - y0
-    ok = np.isfinite(t) & np.isfinite(flux) & (q == 0) & (flux > 0) & np.isfinite(bkg) & np.isfinite(cx) & np.isfinite(cy)
     nb_px: list[dict[str, Any]] = []
     for nb in neighbours or []:
         try:
@@ -613,6 +607,31 @@ def extract_tesscut_photometry(
             continue
         nxp, nyp = (float(v) for v in wcs.world_to_pixel_values(n_ra, n_dec))
         nb_px.append({"id": nb.get("id"), "dcol_px": round(nxp - x0, 3), "drow_px": round(nyp - y0, 3), "flux_ratio": nb.get("flux_ratio")})
+    return dict(ph, neighbour_px=nb_px)
+
+
+def cube_photometry(t: np.ndarray, cube: np.ndarray, q: np.ndarray, x0: float, y0: float) -> dict[str, Any] | None:
+    """The photometry of `extract_tesscut_photometry` for a star at pixel (x0, y0) of an image cube (time, row, column).
+    None when the aperture or the annulus holds no pixel. `neighbour_px` is empty; the caller fills it."""
+    ny, nx = cube.shape[1], cube.shape[2]
+    yy, xx = np.mgrid[0:ny, 0:nx]
+    r = np.hypot(xx - x0, yy - y0)
+    ap = r <= TESS_APERTURE_RADIUS_PX
+    ann = (r >= TESS_ANNULUS_PX[0]) & (r <= TESS_ANNULUS_PX[1])
+    cen = r <= TESS_CENTROID_RADIUS_PX
+    if not ap.any() or not ann.any():
+        return None
+    bkg = np.nanmedian(cube[:, ann], axis=1)
+    flux = np.nansum(cube[:, ap], axis=1) - bkg * float(ap.sum())
+    growth_ap = [r <= rad for rad in TESS_GROWTH_RADII_PX]
+    growth = np.stack([np.nansum(cube[:, g], axis=1) - bkg * float(g.sum()) for g in growth_ap])
+    sub = np.clip(np.nan_to_num(cube[:, cen], nan=0.0) - bkg[:, None], 0.0, None)
+    w_sum = np.sum(sub, axis=1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        cx = np.sum(sub * xx[cen][None, :], axis=1) / w_sum - x0
+        cy = np.sum(sub * yy[cen][None, :], axis=1) / w_sum - y0
+    ok = np.isfinite(t) & np.isfinite(flux) & (q == 0) & (flux > 0) & np.isfinite(bkg) & np.isfinite(cx) & np.isfinite(cy)
+    ok &= np.isfinite(growth).all(axis=0)
     return {
         "time": t[ok],
         "flux": flux[ok],
@@ -621,7 +640,9 @@ def extract_tesscut_photometry(
         "centroid_drow_px": cy[ok],
         "n_ap_px": int(ap.sum()),
         "target_px": [round(x0, 3), round(y0, 3)],
-        "neighbour_px": nb_px,
+        "neighbour_px": [],
+        "growth_flux": growth[:, ok],
+        "growth_n_px": [int(g.sum()) for g in growth_ap],
     }
 
 
@@ -659,6 +680,44 @@ def _bin_with_counts(t: np.ndarray, width: float) -> tuple[np.ndarray, np.ndarra
     return inv, np.bincount(inv)
 
 
+def tess_sector_record(sector: int, t_q: np.ndarray, f_q: np.ndarray, ph: dict[str, Any]) -> dict[str, Any] | str:
+    """One sector of `fetch_tess_pipeline_pair`: the QLP series (t_q, f_q) and the TESScut photometry `ph` on matched
+    cadences in 30-minute bins. A string says why the sector has no record."""
+    t_c = ph["time"]
+    if len(t_q) < 2 or len(t_c) < 2:
+        return f"only {min(len(t_q), len(t_c))} good cadences"
+    keep, idx_c = match_cadence_index(t_q, t_c)
+    t_m, fq_m = t_q[keep], f_q[keep]
+    if len(t_m) < 50:
+        return f"only {len(t_m)} matched cadences"
+    fc_m = ph["flux"][idx_c]
+    inv, cnt = _bin_with_counts(t_m, TESS_BIN_DAYS)
+
+    def _b(v: np.ndarray) -> np.ndarray:
+        return np.bincount(inv, weights=v) / cnt
+
+    tb, fqb, fcb = _b(t_m), _b(fq_m), _b(fc_m)
+    med_c = float(np.median(fc_m))
+    bkg_frac = _b(ph["bkg_per_px"][idx_c]) * float(ph["n_ap_px"]) / max(1e-9, med_c)
+    return {
+        "sector": sector,
+        "time_btjd": [round(float(x), 5) for x in tb],
+        "flux_qlp_raw": [round(float(x), 6) for x in fqb / np.median(fqb)],
+        "flux_tesscut": [round(float(x), 6) for x in fcb / np.median(fcb)],
+        "n_per_bin": [int(x) for x in cnt],
+        "cadence_days": round(float(np.median(np.diff(t_m))), 6),
+        "bkg_frac": [round(float(x), 6) for x in bkg_frac],
+        "centroid_dcol_px": [round(float(x), 5) for x in _b(ph["centroid_dcol_px"][idx_c])],
+        "centroid_drow_px": [round(float(x), 5) for x in _b(ph["centroid_drow_px"][idx_c])],
+        "target_px": ph["target_px"],
+        "neighbour_px": ph["neighbour_px"],
+        "n_matched_cadences": int(len(t_m)),
+        "growth_radii_px": list(TESS_GROWTH_RADII_PX),
+        "growth_n_px": list(ph["growth_n_px"]),
+        "growth_flux": [[round(float(x), 3) for x in _b(row[idx_c])] for row in ph["growth_flux"]],
+    }
+
+
 def fetch_tess_pipeline_pair(
     *,
     ra: float,
@@ -677,8 +736,10 @@ def fetch_tess_pipeline_pair(
     `pipeline_agreement` check so both series receive an identical filter. Each sector also carries the number of
     native cadences per 30-min bin, the native cadence, the TESScut annulus background summed over the aperture as
     a fraction of the median target flux (`bkg_frac`), the flux-weighted centroid offsets (pixels) and the pixel
-    offsets of the supplied Gaia neighbours. `status` is `ok`, `no_coverage` (no TIC, no sector, or no QLP light
-    curve) or `query_failed` (every sector that exists failed to download or parse).
+    offsets of the supplied Gaia neighbours. `growth_flux` is the TESScut photometry in the concentric apertures of
+    `growth_radii_px` (one row each, in the units of the images, on the same bins) and `growth_n_px` their pixel
+    counts. `status` is `ok`, `no_coverage` (no TIC, no sector, or no QLP light curve) or `query_failed` (every
+    sector that exists failed to download or parse).
     """
     manifests: list[ManifestRecord] = []
     log: list[str] = []
@@ -718,41 +779,12 @@ def fetch_tess_pipeline_pair(
             n_failed += 1
             log.append(f"s{sector}: query_failed {type(exc).__name__}: {str(exc)[:160]}")
             continue
-        t_c = ph["time"]
-        if len(t_q) < 2 or len(t_c) < 2:
-            log.append(f"s{sector}: only {min(len(t_q), len(t_c))} good cadences")
+        rec = tess_sector_record(sector, t_q, f_q, ph)
+        if isinstance(rec, str):
+            log.append(f"s{sector}: {rec}")
             continue
-        keep, idx_c = match_cadence_index(t_q, t_c)
-        t_m, fq_m = t_q[keep], f_q[keep]
-        if len(t_m) < 50:
-            log.append(f"s{sector}: only {len(t_m)} matched cadences")
-            continue
-        fc_m = ph["flux"][idx_c]
-        inv, cnt = _bin_with_counts(t_m, TESS_BIN_DAYS)
-
-        def _b(v: np.ndarray) -> np.ndarray:
-            return np.bincount(inv, weights=v) / cnt
-
-        tb, fqb, fcb = _b(t_m), _b(fq_m), _b(fc_m)
-        med_c = float(np.median(fc_m))
-        bkg_frac = _b(ph["bkg_per_px"][idx_c]) * float(ph["n_ap_px"]) / max(1e-9, med_c)
-        out_sectors.append(
-            {
-                "sector": sector,
-                "time_btjd": [round(float(x), 5) for x in tb],
-                "flux_qlp_raw": [round(float(x), 6) for x in fqb / np.median(fqb)],
-                "flux_tesscut": [round(float(x), 6) for x in fcb / np.median(fcb)],
-                "n_per_bin": [int(x) for x in cnt],
-                "cadence_days": round(float(np.median(np.diff(t_m))), 6),
-                "bkg_frac": [round(float(x), 6) for x in bkg_frac],
-                "centroid_dcol_px": [round(float(x), 5) for x in _b(ph["centroid_dcol_px"][idx_c])],
-                "centroid_drow_px": [round(float(x), 5) for x in _b(ph["centroid_drow_px"][idx_c])],
-                "target_px": ph["target_px"],
-                "neighbour_px": ph["neighbour_px"],
-                "n_matched_cadences": int(len(t_m)),
-            }
-        )
-        log.append(f"s{sector}: ok ({len(t_m)} matched cadences, {len(tb)} 30-min bins)")
+        out_sectors.append(rec)
+        log.append(f"s{sector}: ok ({rec['n_matched_cadences']} matched cadences, {len(rec['time_btjd'])} 30-min bins)")
     if out_sectors:
         status = "ok"
     elif n_attempted and n_failed == n_attempted:

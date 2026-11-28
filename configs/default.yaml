@@ -1,4 +1,4 @@
-version: "1.17.0"
+version: "1.18.0"
 
 storage:
   max_cache_gb: 10.0
@@ -129,6 +129,12 @@ channels:
     systematics_bkg_depth_frac: 0.25
     systematics_centroid_jump_sigma: 5.0
     systematics_centroid_jump_min_px: 0.05
+    # Vetting-only (since 1.18.0): the search's box in concentric apertures. With a background rise at the box
+    # (systematics_bkg_sigma and systematics_bkg_depth_frac, against the rest of its segment) systematics_window fails
+    # when the part of the dip that follows the star's light, plus this many sigma, is below
+    # systematics_growth_min_star_ratio x the search depth and the part that follows the pixels is this many sigma
+    systematics_growth_sigma: 3.0
+    systematics_growth_min_star_ratio: 0.5
     # Vetting-only (since 1.1.0): neighbour_signal TESS difference-image centroid
     neighbour_centroid_window_days: 2.0
     neighbour_source_offset_sigma: 3.0

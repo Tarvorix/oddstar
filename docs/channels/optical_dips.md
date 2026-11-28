@@ -11,6 +11,10 @@ Aperiodic, asymmetric, or unusually deep optical dimming events and multi-year s
 2. Detrend each segment alone with an iterative upper-clipped sliding median filter preserving multi-day dips.
 3. Run a multi-duration boxcar matched filter (6 h to 3.5 days) inside each segment, leaving out the first and last
    `systematics_edge_margin_days`. Depth is the median deficit inside the best box; asymmetry is measured around its deepest point.
+   The S/N of a box is its mean deficit times the square root of the number of 30-minute samples in it, divided by the
+   robust scatter (1.4826 x the median absolute deviation) of the detrended samples of its segment. It assumes
+   independent samples: noise that is correlated over hours makes the true significance lower, and the figure says
+   nothing about where the deficit comes from (the star, a neighbour or the sky background).
 4. Compute a Box-Least-Squares (BLS) periodogram on the sector holding the best box to veto strictly periodic eclipsing binaries.
 5. Fit the long-baseline ZTF linear fading slope when ZTF photometry is loaded.
 
@@ -72,7 +76,8 @@ channel scores do not change.
   binned Pearson r must be >= `pipeline_min_binned_corr`. Per sector the evidence records the BTJD, both depths, the cadence count,
   the distance from the nearest segment edge and whether `min_dip_depth_frac` is exceeded for the deepest QLP, TESScut and
   coincident (min of both depths) bins. The note names the sector and time of the deepest coincident feature. Both extractions
-  come from the same FFI pixels, so a pass validates the extraction, not the astrophysical origin.
+  come from the same FFI pixels and both subtract a background estimated around the star, so a pass validates the
+  extraction, not the background (see "A dip made by the sky background") and not the astrophysical origin.
 - **`systematics_window`** (TESS part): tested bins are the deepest coincident bin and every bin above `min_dip_depth_frac`. A bin
   above threshold fails when it coincides with an annulus-background excursion (>= `systematics_bkg_sigma` robust sigma and
   >= `systematics_bkg_depth_frac` x the depth, in units of the target flux), lies within `systematics_edge_margin_days` of a segment
@@ -159,3 +164,42 @@ The case that led to the rule: Gaia DR3 6320500639030735872 in halo batch 5, box
 first day after a ten-day gap of sector 51, where the QLP series scatters by 2.2 per cent and the TESScut series is
 flat (0.0047 +/- 0.0007). On the 22 flagged stars of that run the rule changes this one verdict and no other.
 
+## A dip made by the sky background (config 1.18.0)
+QLP and the pipeline's TESScut extraction both subtract a background estimated around the star. When the sky
+brightens unevenly both over-subtract, both show the same dip, and `pipeline_agreement` passes. The event test of
+`systematics_window` compares the background at the event with its scatter over the whole sector, so a rise that is
+small against a sector of strongly varying background passes too.
+
+`search_dip_background` measures the box the search flagged against the rest of the segment that holds it (the
+reference of `search_dip_box`: within one `detrend_window_days`, 3 samples in the box, 5 outside), in two ways:
+
+- **The rise.** The TESScut annulus background under the aperture, in units of the star's flux, is higher in the box
+  than in the reference by at least `systematics_bkg_sigma` (5.0) times the scatter of the reference and at least
+  `systematics_bkg_depth_frac` (0.25) times the search's depth. These are the limits of the event test, applied to
+  the neighbourhood of the box.
+- **The growth of the dip with the aperture.** The TESScut extraction also measures the star in four concentric
+  apertures of radius 1.0, 1.6, 2.5 and 3.5 pixels (about 3, 8, 19 and 39 pixels), all with the same annulus
+  background. A dimming of the star removes the same share of the star's light from each. A background error
+  removes the same flux from every pixel, so the depth grows with the aperture. Each 30-minute sample is written as
+  flux_k = s x F_k + p x N_k (F_k the median flux of aperture k outside the box, N_k its pixel count) and solved
+  for s, the star's relative flux, and p, a flux per pixel. The growth is `background_like` when the depth of s in
+  the box plus `systematics_growth_sigma` (3.0) times its error is below `systematics_growth_min_star_ratio` (0.5)
+  times the search's depth, and the drop of p in the box is at least `systematics_growth_sigma` times its error.
+
+`systematics_window` fails when the background rose and the growth is `background_like`; the note starts with "Sky
+background, not the star" and the metrics hold `search_dip_background` (the rise, the depth in each aperture, the
+two parts of the dip and the verdict `background`, `excursion_untested`, `clear` or `not_measured`). When the
+background rose and the growth could not be measured (no aperture series, an aperture without positive flux), a
+check that would pass is `not_evaluated`. Everything else is left to the other rules: a rise without a growing
+depth, a growing depth without a rise, and a star that dims on top of a background error are not failed by this test.
+
+The case that led to the rule: Gaia DR3 6780526790741016576 in halo batch 7, box depth 0.037 and S/N 22.9 in TESS
+sector 1. In the box the background under the aperture is higher by 0.89 of the star's flux (10.3 sigma of the
+reference; 3.5 sigma of the whole sector), the depth is 0.019, 0.033, 0.052 and 0.072 in the four apertures, the
+part that follows the star's light is 0.0050 +/- 0.0015 and the part that follows the pixels is 0.023 in the 1.6
+pixel aperture. Three review rounds had reached the same conclusion from the archive data
+(`review/adversarial-2026-11-28b.md`).
+
+Not covered: comparison stars. The vetting cutout is 13 x 13 pixels and holds too few stars of similar brightness to
+compare with, so a dip is not yet tested against other stars of the same images. The centroid limit of
+`systematics_centroid_jump_min_px` is unchanged.

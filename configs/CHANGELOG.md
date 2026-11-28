@@ -2,6 +2,101 @@
 
 All threshold, sample-cut, and prompt changes must be logged here under Ground Rule R4 before running validation or search.
 
+## [1.18.0] - 2026-11-28
+
+### Dip checks: a dip made by the subtracted sky background
+Halo batch 7 (run `v1170-halo-b7a-optical_dips`, config 1.17.0) left Gaia DR3 6780526790741016576 at Tier C: box
+depth 0.037, S/N 22.9, 6 h wide, TESS sector 1 at BTJD 1342.641. Three review rounds
+(`review/adversarial-2026-11-28b.md`) found the dip to be an error of the subtracted sky background: the background
+of the whole field rises for about 7 hours, the depth grows with the aperture, other stars on the same pixels dip or
+brighten at the same cadences, and with a local background fit the dip is 0.3 per cent. Five checks had passed. Two
+of them should have caught it:
+
+- **`pipeline_agreement` passed** because both extractions subtract a background estimated around the star (QLP its
+  own, the pipeline's TESScut extraction the median of a 4 to 6 pixel annulus) and both over-subtract: QLP 0.0326,
+  TESScut 0.0335.
+- **`systematics_window` passed** because its event test compares the background at the event with the scatter of
+  the background over the whole sector. The background under the aperture was higher by 1.01 times the star's flux,
+  but sector 1 varies so much that this is 3.47 standard deviations, under the limit of 5.
+
+Measured before the rule was fixed, on the 165 stars that the five live dip runs flagged with a box above the
+channel thresholds (`v1110-halo`, `v1130-local1300`, `v1160-halo-b5a`, `v1160-halo-b6a`, `v1170-halo-b7a`): the
+TESScut images and the QLP file of the sector that holds each box, read again from MAST. For each box, against the
+rest of its segment within one detrend window: the rise of the annulus background, and the depth in four concentric
+apertures of radius 1.0, 1.6, 2.5 and 3.5 pixels, split into a part that follows the star's light and a part that
+follows the number of pixels.
+
+| The box of the search, 165 flagged stars | Stars | Of these, already failing a check at 1.17.0 |
+| --- | --- | --- |
+| background rose (5 sigma of the reference, 0.25 x depth) and the dip follows the pixels | 23 | 22 |
+| background rose, dip does not follow the pixels | 17 | 17 |
+| background rose, growth not measurable (an aperture without positive flux) | 2 | 2 |
+| background did not rise, dip follows the pixels | 49 | 49 |
+| background did not rise, dip does not follow the pixels | 70 | 69 |
+| background did not rise, growth not measurable | 1 | 1 |
+| not measured (box outside the vetted cadences, or no usable TESScut cadence in the sector) | 3 | 1 |
+
+The one star of the first row that fails no check at 1.17.0 is 6780526790741016576: background higher by 0.89 of
+the star's flux (10.3 sigma of the reference), depth 0.019, 0.033, 0.052 and 0.072 in 3, 8, 19 and 39 pixels, the
+part that follows the star's light 0.0050 +/- 0.0015, the part that follows the pixels 0.023 in the 1.6 pixel
+aperture. Of the other 22, 18 fail both `pipeline_agreement` and `systematics_window` already. The star of the
+fifth row that fails no check is 5074215208358401280, a variable with a period of 2.78 d whose box is 0.027 +/-
+0.002 deep in the star's light and the same in every aperture.
+
+Real dips, by injection into the same images: for 162 of the stars (three have no sector record or no segment of three days), three
+boxes at random times at least 1.5 d from the search's box, each 6 h and 24 h wide, with the star's own image
+reduced by 3, 5 and 10 per cent inside the box, then extracted and measured by the pipeline's functions.
+
+| 2,916 injected boxes | Count | Share |
+| --- | --- | --- |
+| background rose | 51 | 1.7 % |
+| dip follows the pixels | 47 | 1.6 % |
+| both (the rule fails the box) | 1 | 0.03 % |
+
+The one failed injection is a 3 per cent, 24 h box on 4698516173955854080 that fell on a background rise of 10.6
+sigma. The injected depth is recovered in the star's light at a median of 0.98 (3 per cent) to 0.99 (10 per cent)
+of its value. Of the 972 same boxes without an injection, 8 (0.8 per cent) get the verdict: that is how often
+these sectors hold such a background error at a random time. Either condition alone would fail 1.6 to 1.7 per cent
+of real dips, so the rule asks for both.
+
+The rule, written before any star is vetted with it. Two new values under `channels.optical_dips`; the two limits
+of the background rise are the existing `systematics_bkg_sigma` (5.0) and `systematics_bkg_depth_frac` (0.25).
+
+- **Four concentric apertures.** The TESScut extraction measures the star at radius 1.0, 1.6, 2.5 and 3.5 pixels
+  (`TESS_GROWTH_RADII_PX`), all with the same annulus background, and each sector of the vetting light curves
+  carries the four series on its 30-minute bins (`growth_flux`, `growth_n_px`, `growth_radii_px`).
+- **`search_dip_background`**: when `lightcurves.search_dip` is present and its sector is among the vetting light
+  curves, the box is measured against the rest of the segment that holds it, within one `detrend_window_days` (3
+  samples in the box, 5 outside, as `search_dip_box`). The background rose when `bkg_frac` is higher in the box by
+  at least `systematics_bkg_sigma` times the scatter of the reference and `systematics_bkg_depth_frac` times the
+  search's depth. For the growth, each sample is solved for the star's relative flux s and a flux per pixel p from
+  flux_k = s x F_k + p x N_k over the apertures.
+- **`systematics_growth_sigma: 3.0`, `systematics_growth_min_star_ratio: 0.5`**: the dip follows the pixels when
+  the depth of s in the box plus 3.0 times its error is below 0.5 times the search's depth and the drop of p in the
+  box is at least 3.0 times its error. The values are those of `pipeline_box_sigma` and `pipeline_depth_min_ratio`,
+  which ask the same question of the second extraction; they were not tuned on the star.
+- **`systematics_window` fails** when the background rose and the dip follows the pixels. The note starts with "Sky
+  background, not the star"; the metrics hold `search_dip_background`. When the background rose and the growth
+  cannot be measured, a check that would pass is `not_evaluated`.
+- **Not changed**: the search and its thresholds; the event test of `systematics_window` over the whole sector, its
+  edge and centroid tests and their limits (the centroid of the reviewed star moved by 0.035 pixels, under
+  `systematics_centroid_jump_min_px`; that limit is not changed here); `pipeline_agreement`, whose note now says
+  that agreement does not test the background; a star without a search dip. Comparison stars are not added: the
+  vetting cutout is 13 x 13 pixels and holds too few stars of similar brightness.
+
+Effect expected on the 165 stars, computed from the images before any re-vetting: one verdict changes,
+6780526790741016576 from `pass` to `fail` in `systematics_window`, which makes it Rejected. The two stars whose
+growth cannot be measured (6413941264624999424, 2817668768616225792) fail three checks already.
+
+The search's S/N is now defined in `docs/channels/optical_dips.md`: mean deficit of the box times the square root
+of its number of 30-minute samples, over the robust scatter of the detrended segment. The reviewers' figures of 23
+and 38 to 39 are a correlated-noise and an independent-noise estimate of the same box.
+
+### Effect on the certificates
+`oddstar/vet/lc_checks.py` is part of the certificate fingerprint and the config hash changes with the two new
+values, so all certificates are reissued. The validation harness vets fixtures without a search measurement, so no
+check result of the benchmark and impostor suites changes.
+
 ## [1.17.0] - 2026-11-28
 
 ### Which catalogue entry is the star's own: SIMBAD by identifier, 2MASS flags read before its colours are trusted

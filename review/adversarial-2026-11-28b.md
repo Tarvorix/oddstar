@@ -12,7 +12,7 @@ Review status: 3 rounds, one model family, human checklist 3 of 13. All three re
 Run `v1170-halo-b7a-optical_dips` (config 1.17.0, hash `e18d917bd58d`) flagged one dip in the QLP light curve of TESS sector 1: depth 0.037 in a 6 h box centred at BTJD 1342.641 (12 August 2018), S/N 22.9, and no other dip above 0.030 in sectors 1, 27, 68 and 95. Fusion `v1170-halo-b7a-fusion` put the star at Tier C. Five vetting checks passed and `second_survey` was not evaluated:
 
 - `pipeline_agreement` passed: measured without the running median, the box is 0.0326 ± 0.0091 deep in QLP and 0.0335 ± 0.0064 in the pipeline's own extraction from the TESScut pixels (1.6 px aperture, median of a 4 to 6 px annulus as background).
-- `systematics_window` passed: at the event the background excess is 1.01 times the dip depth but 3.47 standard deviations of the sector's background, below the limit of 5; the centroid moves by 11.3 standard deviations but 0.035 px, below the limit of 0.05 px.
+- `systematics_window` passed: at the event the background under the aperture is 1.01 times the star's flux above the sector median, but that is 3.47 standard deviations of the sector's background, below the limit of 5; the centroid moves by 11.3 standard deviations but 0.035 px, below the limit of 0.05 px.
 
 One-star mode at the same config also gives Tier C.
 
@@ -33,7 +33,7 @@ The coordinator read the QLP file of sector 1 directly from MAST (`hlsp_qlp_tess
 ### Findings that concern the pipeline
 All stay open; none is fixed in this change.
 
-1. **The background test measured the excursion and did not act on it.** `systematics_window` found a background excess equal to the dip depth but only 3.47 standard deviations, because the background of sector 1 varies strongly over the whole sector. Both limits must be met, so the check passed. (Findings `R2-BKGAPSCALE`, `R3-BKGART`, `R2-QLPNOFLAG`.)
+1. **The background test measured the excursion and did not act on it.** `systematics_window` found the background under the aperture higher by 1.01 times the star's flux, but only 3.47 standard deviations, because the background of sector 1 varies strongly over the whole sector. Both limits must be met, so the check passed. (Findings `R2-BKGAPSCALE`, `R3-BKGART`, `R2-QLPNOFLAG`.)
 2. **No test of the depth against aperture size.** The QLP file carries a small and a large aperture beside the nominal one; the pipeline reads only the nominal one. (Findings `R2-BKGAPSCALE`, `R2-QLPNOFLAG`.)
 3. **The two extractions share the background error.** `pipeline_agreement` compares QLP with an aperture extraction that subtracts an annulus median. Both over-subtract when the sky brightens unevenly, so their agreement did not test the background. (Findings `R2-PIPEDISAGREE`, `R3-PRODDISAGREE`.)
 4. **No comparison stars for a TESS dip.** The pipeline compares field stars for NEOWISE changes but not for TESS dips. Stars on the same cutout show the event. (Findings `R2-COMPSTARS`, `R3-COMPSTAR`.)

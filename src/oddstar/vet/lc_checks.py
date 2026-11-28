@@ -38,6 +38,12 @@ The search's box in the second extraction (`search_dip_box`, config 1.16.0): the
 only. When its box lies in the vetted light curves, the box is measured in the TESScut extraction against the rest of
 its segment, without the running median (which erases a dip next to a gap). A box that the second extraction does not
 show fails pipeline_agreement, whatever the detrended bins or an edge-zone candidate elsewhere say.
+
+The sky background at the search's box (`search_dip_background`, config 1.18.0): both extractions subtract a
+background estimated around the star, so they agree on a dip that is a background error. Two measurements of the box
+against the rest of its segment decide: whether the background rose in the box, and whether the missing flux follows
+the star's light or the number of pixels in the aperture (four concentric apertures on the TESScut pixels). A box
+with a background rise whose missing flux follows the pixels fails systematics_window.
 """
 
 from __future__ import annotations
@@ -58,6 +64,8 @@ SEARCH_DIP_MIN_BOX_COVERAGE = 0.5
 # Fewest 30-min samples inside the search's box, and in the rest of its segment, for the box to be measured
 SEARCH_DIP_BOX_MIN_SAMPLES = 3
 SEARCH_DIP_BOX_MIN_REFERENCE = 5
+# Fewest concentric apertures for the growth fit (two unknowns per sample: the star's flux and a flux per pixel)
+SEARCH_DIP_GROWTH_MIN_APERTURES = 3
 
 
 # ----------------------------------------------------------------------------------------- helpers
@@ -547,6 +555,144 @@ def search_dip_box(lc: dict[str, Any], cfg: PipelineConfig) -> dict[str, Any] | 
     return out
 
 
+def _box_depth(f: np.ndarray, in_box: np.ndarray, ref: np.ndarray) -> tuple[float, float]:
+    """Depth of a box against its reference, 1 - median(box) / median(reference), and the error of that difference of medians."""
+    level = max(1e-9, abs(float(np.median(f[ref]))))
+    depth = (float(np.median(f[ref])) - float(np.median(f[in_box]))) / level
+    err = 1.2533 * math.hypot(_robust_sigma(f[in_box]) / math.sqrt(int(in_box.sum())), _robust_sigma(f[ref]) / math.sqrt(int(ref.sum()))) / level
+    return depth, err
+
+
+def _dip_growth(sec: dict[str, Any], in_box: np.ndarray, ref: np.ndarray, depth: float, cfg: PipelineConfig) -> dict[str, Any]:
+    """Whether the flux missing in the box follows the star's light or the number of pixels in the aperture.
+
+    `growth_flux` holds the TESScut photometry of the star in concentric apertures (`growth_radii_px`, `growth_n_px`
+    pixels each), all with the same annulus background. A dimming of the star removes the same share of the star's
+    light from every aperture; an error of the subtracted background removes the same flux from every pixel. Each
+    sample is therefore written as flux_k = s x F_k + p x N_k, with F_k the median flux of aperture k outside the
+    box, and solved for s (the star's relative flux) and p (a flux per pixel) by least squares over the apertures,
+    weighted by each aperture's scatter outside the box. The box is then measured in the two series:
+
+    - `depth_star`: the depth of s, the part of the dip that follows the star's light;
+    - `pixel_deficit`: the drop of p in the box, in image units per pixel; `depth_from_pixels` is the depth that drop
+      alone makes in the 1.6 px aperture.
+
+    `background_like`: depth_star + `systematics_growth_sigma` x its error is below `systematics_growth_min_star_ratio`
+    x the search's depth, and pixel_deficit is at least `systematics_growth_sigma` x its error. `not_measured`: no
+    growth series, fewer than `SEARCH_DIP_GROWTH_MIN_APERTURES` usable apertures, or an aperture without positive flux.
+    """
+    out: dict[str, Any] = {"verdict": "not_measured"}
+    radii = [float(r) for r in (sec.get("growth_radii_px") or [])]
+    n_px = np.asarray(sec.get("growth_n_px") or [], dtype=float)
+    rows = sec.get("growth_flux") or []
+    n = len(in_box)
+    if len(radii) < SEARCH_DIP_GROWTH_MIN_APERTURES or len(n_px) != len(radii) or len(rows) != len(radii) or any(len(r) != n for r in rows):
+        out["note"] = "no concentric-aperture series for this sector"
+        return out
+    g = np.asarray(rows, dtype=float)
+    level = np.median(g[:, ref], axis=1)
+    scatter = np.asarray([_robust_sigma(row[ref]) for row in g])
+    out.update(radii_px=radii, n_px=[int(v) for v in n_px], flux_level=[round(float(v), 2) for v in level])
+    if not (np.all(np.isfinite(g)) and np.all(level > 0) and np.all(scatter > 0) and len(set(n_px.tolist())) == len(n_px)):
+        out["note"] = "an aperture has no positive median flux, no scatter, or the same pixels as another"
+        return out
+    out["depth_by_aperture"] = [round(_box_depth(row, in_box, ref)[0], 5) for row in g]
+    design = np.stack([level / scatter, n_px / scatter], axis=1)
+    normal = design.T @ design
+    if np.linalg.cond(normal) > 1e12:
+        out["note"] = "the apertures do not separate the star's light from a flux per pixel"
+        return out
+    star, pixel = np.linalg.solve(normal, design.T @ (g / scatter[:, None]))
+    k_sigma, ratio = _od(cfg, "systematics_growth_sigma"), _od(cfg, "systematics_growth_min_star_ratio")
+    d_star, e_star = _box_depth(star, in_box, ref)
+    p_drop = float(np.median(pixel[ref]) - np.median(pixel[in_box]))
+    p_err = 1.2533 * math.hypot(_robust_sigma(pixel[in_box]) / math.sqrt(int(in_box.sum())), _robust_sigma(pixel[ref]) / math.sqrt(int(ref.sum())))
+    nominal = int(np.argmin(np.abs(np.asarray(radii) - 1.6)))
+    background_like = bool(d_star + k_sigma * e_star < ratio * depth and p_drop >= k_sigma * p_err and p_drop > 0)
+    out.update(
+        depth_star=round(d_star, 5), err_star=round(e_star, 5), pixel_deficit=round(p_drop, 4), err_pixel=round(p_err, 4),
+        depth_from_pixels=round(p_drop * float(n_px[nominal]) / float(level[nominal]), 5),
+        required_star_depth=round(ratio * depth, 5), sigma=k_sigma, verdict="background_like" if background_like else "not_background_like",
+    )
+    out["note"] = (
+        f"depth by aperture ({', '.join(f'{r:g}' for r in radii)} px; {', '.join(str(int(v)) for v in n_px)} pixels): "
+        f"{', '.join(f'{d:.4f}' for d in out['depth_by_aperture'])}; the part that follows the star's light is {d_star:.4f} +/- {e_star:.4f}, "
+        f"the part that follows the pixels is {out['depth_from_pixels']:.4f} in the 1.6 px aperture ({p_drop:.3f} +/- {p_err:.3f} per pixel)"
+    )
+    return out
+
+
+def search_dip_background(lc: dict[str, Any], cfg: PipelineConfig) -> dict[str, Any] | None:
+    """The sky background at the search's box. None when there is no search dip or its sector is not among the
+    vetting light curves (`search_dip_gap` covers that case).
+
+    The two extractions `pipeline_agreement` compares both subtract a background estimated around the star, so both
+    show a dip that is an error of that background. Two measurements of the box against the rest of its segment
+    (the reference of `search_dip_box`) test it:
+
+    - the excursion: the TESScut annulus background under the aperture, in units of the star's flux (`bkg_frac`),
+      is higher in the box than in the reference by at least `systematics_bkg_sigma` x the scatter of the reference
+      and at least `systematics_bkg_depth_frac` x the search's depth. These are the limits of the event test of
+      `systematics_window`, applied to the neighbourhood of the box in place of the whole sector;
+    - the growth of the dip with the aperture (`_dip_growth`).
+
+    `verdict`: `background` when the background rose and the missing flux follows the pixels (the check fails),
+    `excursion_untested` when the background rose and the growth could not be measured (the check cannot pass),
+    `clear` otherwise, `not_measured` when the box or its reference holds too few samples or the sector has no
+    background series.
+    """
+    sd = lc.get("search_dip")
+    if not isinstance(sd, dict):
+        return None
+    try:
+        sector, t0 = int(sd["sector"]), float(sd["btjd"])
+        dur_d, depth = float(sd["duration_hours"]) / 24.0, float(sd["depth"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    secs, _ = _analysis_sectors(lc, include_legacy=False)
+    sec = next((x for x in secs if int(x.get("sector", -1)) == sector), None)
+    if sec is None:
+        return None
+    t = np.asarray(sec.get("time_btjd", []), dtype=float)
+    if len(t) < 2:
+        return None
+    out: dict[str, Any] = {"search_dip": dict(sd), "sector": sector, "n_box": 0, "n_reference": 0, "verdict": "not_measured", "growth": None}
+    bkg = np.asarray(sec.get("bkg_frac") or [], dtype=float)
+    if len(bkg) != len(t):
+        out["note"] = "the sector has no background series"
+        return out
+    lo, hi = t0 - 0.5 * dur_d, t0 + 0.5 * dur_d
+    window = _od(cfg, "detrend_window_days")
+    seg_id = np.concatenate([[0], np.cumsum(np.diff(t) > _od(cfg, "tess_segment_gap_days"))])
+    in_box = (t >= lo) & (t <= hi)
+    if int(in_box.sum()) >= SEARCH_DIP_BOX_MIN_SAMPLES:
+        seg = int(np.bincount(seg_id[in_box]).argmax())
+        in_box &= seg_id == seg
+        ref = (seg_id == seg) & ~((t >= lo) & (t <= hi)) & (t >= lo - window) & (t <= hi + window)
+        out.update(n_box=int(in_box.sum()), n_reference=int(ref.sum()))
+    if out["n_box"] < SEARCH_DIP_BOX_MIN_SAMPLES or out["n_reference"] < SEARCH_DIP_BOX_MIN_REFERENCE:
+        out["note"] = (f"the search's box holds {out['n_box']} sample(s) and the rest of its segment {out['n_reference']} within "
+                       f"{window:.1f} d (need {SEARCH_DIP_BOX_MIN_SAMPLES} and {SEARCH_DIP_BOX_MIN_REFERENCE})")
+        return out
+    b_sig, b_frac = _od(cfg, "systematics_bkg_sigma"), _od(cfg, "systematics_bkg_depth_frac")
+    excess = float(np.median(bkg[in_box]) - np.median(bkg[ref]))
+    scatter = max(1e-9, _robust_sigma(bkg[ref]))
+    excursion = bool(excess > 0 and excess / scatter >= b_sig and excess >= b_frac * depth)
+    growth = _dip_growth(sec, in_box, ref, depth, cfg)
+    out.update(bkg_excess_frac=round(excess, 6), bkg_excess_sigma=round(excess / scatter, 2), excursion=excursion, growth=growth)
+    if excursion and growth["verdict"] == "background_like":
+        out["verdict"] = "background"
+    elif excursion and growth["verdict"] == "not_measured":
+        out["verdict"] = "excursion_untested"
+    else:
+        out["verdict"] = "clear"
+    where = f"the dip the search flagged (sector {sector}, BTJD {t0:.3f}, depth {depth:.3f}, {dur_d * 24.0:.0f} h box)"
+    bkg_txt = (f"the background under the aperture is {excess:+.3f} of the star's flux against the rest of its segment "
+               f"({excess / scatter:+.1f} sigma of that reference; limits {b_sig:.0f} sigma and {b_frac:.2f} x depth)")
+    out["note"] = f"{where}: {bkg_txt}; {growth['note']}"
+    return out
+
+
 def _gap_block(lc: dict[str, Any], cfg: PipelineConfig, what: str) -> tuple[dict[str, Any] | None, str]:
     """(gap, sentence) for a check that must not pass while the search's dip is outside the vetted light curves."""
     gap = search_dip_gap(lc, cfg)
@@ -600,8 +746,9 @@ def check_pipeline_agreement(star: dict[str, Any], cfg: PipelineConfig, out_dir:
     edge_c = [c for a in usable for c in _sector_edge_candidates(a)]
     if edge_c and not bad:
         note += "; " + _edge_note(edge_c, cfg)
-    note += (". Both extractions use the same TESS FFI pixels, so agreement validates the light-curve extraction, "
-             "not the astrophysical origin of the signal")
+    note += (". Both extractions use the same TESS FFI pixels and both subtract a background estimated around the star, so "
+             "agreement validates the light-curve extraction, not the background (systematics_window tests it) and not "
+             "the astrophysical origin of the signal")
     if gap and not bad:
         note = f"{gap_txt}. " + note
     # The search's own box in the second extraction, measured without the running median. An absent box fails the
@@ -861,6 +1008,13 @@ def check_systematics_window(star: dict[str, Any], cfg: PipelineConfig, out_dir:
         notes.append(part["note"])
         metrics[key] = {k: v for k, v in part.items() if k != "note"}
     status = _combine(statuses)
+    # The sky background at the search's box, against the rest of its segment (config 1.18.0). A background rise whose
+    # missing flux follows the number of pixels in the aperture, not the star's light, is a background error.
+    bg = search_dip_background(lc, cfg)
+    metrics["search_dip_background"] = bg
+    if bg and bg["verdict"] == "background":
+        status = "fail"
+        notes.insert(0, f"Sky background, not the star: {bg['note']}")
     # The star varies in NEOWISE and the NEOWISE part could not be tested: a TESS result says nothing about the
     # infrared frames, so it must not carry the check. An explicit fixture flag counts as an evaluation.
     ir_untested = bool(neow["status"] == "not_evaluated" and "scan_systematic" not in neo
@@ -881,6 +1035,9 @@ def check_systematics_window(star: dict[str, Any], cfg: PipelineConfig, out_dir:
         notes.insert(0, gap_txt)
     elif status == "not_evaluated" and gap:
         notes.insert(0, gap_txt)
+    elif status == "pass" and bg and bg["verdict"] == "excursion_untested":
+        status = "not_evaluated"
+        notes.insert(0, f"The sky background rose at the flagged dip and its growth with the aperture could not be measured, so the check cannot pass: {bg['note']}")
     elif status == "pass" and ir_untested:
         status = "not_evaluated"
         notes.insert(0, "The star varies in NEOWISE and the NEOWISE frames could not be tested for systematics, so the check cannot pass")
