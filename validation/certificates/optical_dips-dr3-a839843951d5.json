@@ -1,156 +1,179 @@
 {
-  "channel": "spectral_lines",
+  "channel": "optical_dips",
   "gaia_release": "dr3",
   "split": "all",
-  "config_hash": "e18d917bd58d",
-  "git_commit": "544fbd7bacb5fdd16f495118f3c8c68cd1a6eab8",
-  "timestamp_utc": "2026-11-28T03:10:09.528681+00:00",
+  "config_hash": "a839843951d5",
+  "git_commit": "4d7a083659679eb12641fba92896f75b8888bd46",
+  "timestamp_utc": "2026-11-28T17:06:25.173921+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
-  "blind_total": 2,
-  "blind_recovered": 2,
+  "blind_total": 3,
+  "blind_recovered": 3,
   "impostor_pass": true,
   "impostor_max_tier": "Explained",
   "impostors_evaluated": 3,
   "injection_completeness_design_point": 1.0,
   "completeness_grid": [
     {
-      "wavelength_a": 6530.0,
-      "injected_snr": 5.0,
-      "completeness": 0.4,
+      "duration_days": 0.5,
+      "depth": 0.04,
+      "completeness": 0.7,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6530.0,
-      "injected_snr": 12.0,
+      "duration_days": 0.5,
+      "depth": 0.15,
       "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6530.0,
-      "injected_snr": 22.0,
+      "duration_days": 0.5,
+      "depth": 0.35,
       "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6615.0,
-      "injected_snr": 5.0,
-      "completeness": 0.2,
+      "duration_days": 1.5,
+      "depth": 0.04,
+      "completeness": 0.85,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6615.0,
-      "injected_snr": 12.0,
+      "duration_days": 1.5,
+      "depth": 0.15,
       "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6615.0,
-      "injected_snr": 22.0,
+      "duration_days": 1.5,
+      "depth": 0.35,
+      "completeness": 1.0,
+      "n_trials": 20
+    },
+    {
+      "duration_days": 3.0,
+      "depth": 0.04,
+      "completeness": 0.0,
+      "n_trials": 20
+    },
+    {
+      "duration_days": 3.0,
+      "depth": 0.15,
+      "completeness": 1.0,
+      "n_trials": 20
+    },
+    {
+      "duration_days": 3.0,
+      "depth": 0.35,
       "completeness": 1.0,
       "n_trials": 20
     }
   ],
   "false_alarm_rate": 0.0,
   "false_alarm_ci_low": 0.0,
-  "false_alarm_ci_high": 0.02497113914571871,
-  "expected_false_positives": 6.666666666666666,
+  "false_alarm_ci_high": 0.03699480747600191,
+  "expected_false_positives": 10.0,
   "calibration_curve": [
     {
-      "stat": 1.7253925609002918,
+      "stat": 3.641977515039697,
       "fap": 0.5
     },
     {
-      "stat": 1.9383246856444898,
+      "stat": 5.03546415057913,
       "fap": 0.25
     },
     {
-      "stat": 2.1807180588899646,
+      "stat": 5.809007131058169,
       "fap": 0.09999999999999998
     },
     {
-      "stat": 2.326452818814245,
+      "stat": 6.509131253867709,
       "fap": 0.050000000000000044
     },
     {
-      "stat": 2.6221888921896976,
+      "stat": 6.966712606700827,
       "fap": 0.010000000000000009
     },
     {
-      "stat": 4.165364097079937,
+      "stat": 8.938027962991868,
       "fap": 0.0001
     },
     {
-      "stat": 5.665364097079937,
+      "stat": 10.438027962991868,
       "fap": 1e-6
     },
     {
-      "stat": 8.665364097079937,
+      "stat": 13.438027962991868,
       "fap": 1e-9
     },
     {
-      "stat": 14.665364097079937,
+      "stat": 19.438027962991868,
       "fap": 1e-12
     }
   ],
   "details": {
     "blind_recovery": [
       {
-        "source_id": "744400000000000002",
+        "source_id": "5548511859528971520",
         "flagged": true,
-        "raw_stat": 46.61355098908592
+        "raw_stat": 611.3007484753716
       },
       {
-        "source_id": "744400000000000001",
+        "source_id": "2081900940499099136",
         "flagged": true,
-        "raw_stat": 50.83023870509853
+        "raw_stat": 415.73959305519804
+      },
+      {
+        "source_id": "6049824505359595776",
+        "flagged": true,
+        "raw_stat": 1555.9488977652466
       }
     ],
     "impostor_rejection": [
       {
-        "source_id": "744400000000000001",
+        "source_id": "722200000000000001",
         "tier": "Explained",
         "failed_checks": [
-          "stellar_emission"
+          "known_variable"
         ],
         "expected_failed": [
-          "stellar_emission"
+          "known_variable"
         ],
         "reason": "Not flagged above channel thresholds",
         "passed": true
       },
       {
-        "source_id": "744400000000000003",
-        "tier": "Explained",
+        "source_id": "722200000000000002",
+        "tier": "Rejected",
         "failed_checks": [
-          "cosmic_ray",
-          "repeat"
+          "pipeline_agreement",
+          "systematics_window"
         ],
         "expected_failed": [
-          "cosmic_ray",
-          "repeat"
+          "pipeline_agreement",
+          "systematics_window"
         ],
-        "reason": "Not flagged above channel thresholds",
+        "reason": "Failed integrity/artifact check 'systematics_window': Event aligns with documented scattered-light or scan-direction systematic window (explicit flag) | TESS: no sectors loaded | NEOWISE: no comparison-star ensemble fetched",
         "passed": true
       },
       {
-        "source_id": "744400000000000004",
+        "source_id": "722200000000000003",
         "tier": "Explained",
         "failed_checks": [
-          "sky_line"
+          "neighbour_signal"
         ],
         "expected_failed": [
-          "sky_line"
+          "neighbour_signal"
         ],
-        "reason": "Not flagged above channel thresholds",
+        "reason": "Explained by 'neighbour_signal': Dip/IR variation tracks neighbouring star within TESS/WISE beam (explicit flag) | TESS: no sectors loaded | NEOWISE: no per-visit PM-track residual vectors",
         "passed": true
       }
     ],
     "code_fingerprint_files": {
       "oddstar/__init__.py": "2af7d8f7316e5196abd067dcdd82791314113df68b496c3611136877b193be1e",
       "oddstar/channels/__init__.py": "af613ea2e399e30d14d7eca150d9a3f4fa5e409e0976b773c95c9f752789212e",
-      "oddstar/channels/spectral_lines/__init__.py": "4380e080ee02a361b9e75f562858e145a7a88221e5380218bc7e4c4a5eebb917",
-      "oddstar/channels/spectral_lines/channel.py": "4ac37a9f5ec24696ab103ef4cd8f09c2e38e0e0a4b809e69c1879e29d268c87e",
+      "oddstar/channels/optical_dips/__init__.py": "bd677b213a47cb6d04035f9a1f2d576918edac436c55866467427d9816e7be23",
+      "oddstar/channels/optical_dips/channel.py": "ac6088294ee90cba6ce7ddb73151e38bb8befe875ee826315c3e1b7ac397af1b",
       "oddstar/config.py": "46af545c91b0db22ac5d71dcec4529e1d1cebfe3b62cb3be2b5268481ef3df0c",
       "oddstar/dossier/plots.py": "d13bd23ecfd0e93f449a3cf3f6a4d5669acb632be6c0ec5c1008b0156d7e7b3c",
       "oddstar/errors.py": "6e2757f307284892a5d69bf8967ee111d49bcd4c4100bf82316d02d7fb09ed30",
@@ -170,12 +193,12 @@
       "oddstar/vet/common.py": "8fe9626356519ddc6d32cef3cca48248c2afa5a9373cd8f43f1c15287c261348",
       "oddstar/vet/engine.py": "3320bd44bd0661cb1eab75fd2c18931c671de4cf1f464ecda89b0682aa06aa2c",
       "oddstar/vet/ir_checks.py": "f062bcf3027e304768c0e5fee60d952a36bba395f0696f32f17b7e29c96deaa5",
-      "oddstar/vet/lc_checks.py": "a99a5f5e74c5671fe52181e653eb8810683f0c735071b872b6605d80a98d91e1",
+      "oddstar/vet/lc_checks.py": "bf16d775a378d81a9bf881d4e010922035b689cfc36078121987e6c82ba52472",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
       "oddstar/vet/underluminous_checks.py": "50f9093f9d224f15068f8b456ca535032df7e3f835bd2e5a6ab5d680f6ed74a0",
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "df7ec253829275dfb6ae85bab9019f6114172caebb912e8991d31c29eaa1bf54"
+  "code_fingerprint": "d97848adbbb2ff2503bdf22f4d5f1c62681b9d3125f7051d692ca463b7b29c87"
 }

@@ -1,70 +1,31 @@
 {
-  "channel": "ir_timedomain",
+  "channel": "generic_outlier",
   "gaia_release": "dr3",
   "split": "all",
-  "config_hash": "e18d917bd58d",
-  "git_commit": "544fbd7bacb5fdd16f495118f3c8c68cd1a6eab8",
-  "timestamp_utc": "2026-11-28T03:09:53.693293+00:00",
+  "config_hash": "a839843951d5",
+  "git_commit": "4d7a083659679eb12641fba92896f75b8888bd46",
+  "timestamp_utc": "2026-11-28T17:05:55.619666+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
   "blind_total": 6,
   "blind_recovered": 6,
   "impostor_pass": true,
   "impostor_max_tier": "Explained",
-  "impostors_evaluated": 3,
+  "impostors_evaluated": 4,
   "injection_completeness_design_point": 1.0,
   "completeness_grid": [
     {
-      "mode": "step",
-      "amp": 0.1,
+      "injected_z": 2.5,
       "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "mode": "step",
-      "amp": 0.35,
+      "injected_z": 4.5,
       "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "mode": "step",
-      "amp": 0.65,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "mode": "ramp",
-      "amp": 0.1,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "mode": "ramp",
-      "amp": 0.35,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "mode": "ramp",
-      "amp": 0.65,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "mode": "burst",
-      "amp": 0.1,
-      "completeness": 0.65,
-      "n_trials": 20
-    },
-    {
-      "mode": "burst",
-      "amp": 0.35,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "mode": "burst",
-      "amp": 0.65,
+      "injected_z": 7.0,
       "completeness": 1.0,
       "n_trials": 20
     }
@@ -75,120 +36,135 @@
   "expected_false_positives": 3.333333333333333,
   "calibration_curve": [
     {
-      "stat": 2.0624498743808117,
+      "stat": 0.0,
       "fap": 0.5
     },
     {
-      "stat": 2.4518340551314335,
+      "stat": 0.0001,
       "fap": 0.25
     },
     {
-      "stat": 2.828073097471871,
+      "stat": 0.0002,
       "fap": 0.09999999999999998
     },
     {
-      "stat": 3.0373091837801267,
+      "stat": 2.3874951909987283,
       "fap": 0.050000000000000044
     },
     {
-      "stat": 3.3974070889695267,
+      "stat": 3.6188280859131505,
       "fap": 0.010000000000000009
     },
     {
-      "stat": 5.726406928916329,
+      "stat": 5.382041664512865,
       "fap": 0.0001
     },
     {
-      "stat": 7.226406928916329,
+      "stat": 6.882041664512865,
       "fap": 1e-6
     },
     {
-      "stat": 10.22640692891633,
+      "stat": 9.882041664512865,
       "fap": 1e-9
     },
     {
-      "stat": 16.22640692891633,
+      "stat": 15.882041664512865,
       "fap": 1e-12
     }
   ],
   "details": {
     "blind_recovery": [
       {
-        "source_id": "1638028353993041792",
+        "source_id": "2081900940499099136",
         "flagged": true,
-        "raw_stat": 31.028107311461497
+        "raw_stat": 124.9562188358518
+      },
+      {
+        "source_id": "755500000000000003",
+        "flagged": true,
+        "raw_stat": 18.454964125260766
       },
       {
         "source_id": "5548511859528971520",
         "flagged": true,
-        "raw_stat": 216.6853099912111
+        "raw_stat": 171.80721636950057
       },
       {
-        "source_id": "3687158017250050176",
+        "source_id": "1638028353993041792",
         "flagged": true,
-        "raw_stat": 61.20588143736592
+        "raw_stat": 17.143757041630096
       },
       {
-        "source_id": "2996362101189875200",
+        "source_id": "6049824505359595776",
         "flagged": true,
-        "raw_stat": 31.3717447625158
+        "raw_stat": 352.7529843704053
       },
       {
-        "source_id": "4066368953121417984",
+        "source_id": "115725517896200320",
         "flagged": true,
-        "raw_stat": 112.2599347469851
-      },
-      {
-        "source_id": "6485732215620751360",
-        "flagged": true,
-        "raw_stat": 96.52548854237382
+        "raw_stat": 17.74780402436225
       }
     ],
     "impostor_rejection": [
       {
-        "source_id": "711100000000000001",
-        "tier": "Explained",
+        "source_id": "4418120359123456128",
+        "tier": "Rejected",
         "failed_checks": [
-          "neighbour_signal"
+          "centroid_offset",
+          "deep_imaging",
+          "radio_counterpart",
+          "vision_rubric"
         ],
         "expected_failed": [
-          "neighbour_signal"
+          "radio_counterpart"
         ],
-        "reason": "Explained by 'neighbour_signal': Dip/IR variation tracks neighbouring star within TESS/WISE beam (explicit flag) | TESS: no sectors loaded | NEOWISE: no per-visit PM-track residual vectors",
+        "reason": "Failed integrity/artifact check 'centroid_offset': WISE W4 centroid offset=4.90 arcsec (0.408 of 12.0\" beam) [synthetic fixture value]",
         "passed": true
       },
       {
-        "source_id": "711100000000000002",
+        "source_id": "722200000000000001",
         "tier": "Explained",
         "failed_checks": [
-          "evolved",
-          "known_variable",
-          "systematics_window"
+          "known_variable"
         ],
         "expected_failed": [
           "known_variable"
         ],
-        "reason": "Not flagged above channel thresholds",
+        "reason": "Explained by 'known_variable': SIMBAD type=EB*, periodic_EB_detected=True",
         "passed": true
       },
       {
-        "source_id": "711100000000000003",
+        "source_id": "744400000000000003",
         "tier": "Rejected",
         "failed_checks": [
-          "systematics_window"
+          "cosmic_ray",
+          "repeat"
         ],
         "expected_failed": [
-          "systematics_window"
+          "cosmic_ray"
         ],
-        "reason": "Failed integrity/artifact check 'systematics_window': Event aligns with documented scattered-light or scan-direction systematic window (explicit flag) | TESS: no sectors loaded | NEOWISE: no comparison-star ensemble fetched",
+        "reason": "Failed integrity/artifact check 'cosmic_ray': Single-exposure spike: |exp1 - exp2| reaches 67.8 x MAD (> 8.0)",
+        "passed": true
+      },
+      {
+        "source_id": "755500000000000006",
+        "tier": "Rejected",
+        "failed_checks": [
+          "plate_defect"
+        ],
+        "expected_failed": [
+          "plate_defect"
+        ],
+        "reason": "Failed integrity/artifact check 'plate_defect': Early-epoch detections on 1 independent plates/bands (min 2)",
         "passed": true
       }
     ],
     "code_fingerprint_files": {
       "oddstar/__init__.py": "2af7d8f7316e5196abd067dcdd82791314113df68b496c3611136877b193be1e",
       "oddstar/channels/__init__.py": "af613ea2e399e30d14d7eca150d9a3f4fa5e409e0976b773c95c9f752789212e",
-      "oddstar/channels/ir_timedomain/__init__.py": "db31a0eb206d0dee5a43b28f2e878c3b4bbfcfd0514ef140b8a99075a99c6317",
-      "oddstar/channels/ir_timedomain/channel.py": "6ec0ccaa5a554317a5f1f7be755b2931fa120b5ab6381984dc7f4fa9f3892594",
+      "oddstar/channels/generic_outlier/__init__.py": "e249ba22b84b5bcc0745003c64d012ed7201bcb9e372b539c23e6ec485655fba",
+      "oddstar/channels/generic_outlier/channel.py": "ad4fdf8f4e3bf43bc1eb68777098c247be8fdac9d22e1d0b882a3bb7589264ba",
+      "oddstar/channels/underluminous/channel.py": "c461f30402ccb2a3a59fbd58ef31111c9bebcfb190a7bb23ffab3acbbe28d1d6",
       "oddstar/config.py": "46af545c91b0db22ac5d71dcec4529e1d1cebfe3b62cb3be2b5268481ef3df0c",
       "oddstar/dossier/plots.py": "d13bd23ecfd0e93f449a3cf3f6a4d5669acb632be6c0ec5c1008b0156d7e7b3c",
       "oddstar/errors.py": "6e2757f307284892a5d69bf8967ee111d49bcd4c4100bf82316d02d7fb09ed30",
@@ -208,12 +184,12 @@
       "oddstar/vet/common.py": "8fe9626356519ddc6d32cef3cca48248c2afa5a9373cd8f43f1c15287c261348",
       "oddstar/vet/engine.py": "3320bd44bd0661cb1eab75fd2c18931c671de4cf1f464ecda89b0682aa06aa2c",
       "oddstar/vet/ir_checks.py": "f062bcf3027e304768c0e5fee60d952a36bba395f0696f32f17b7e29c96deaa5",
-      "oddstar/vet/lc_checks.py": "a99a5f5e74c5671fe52181e653eb8810683f0c735071b872b6605d80a98d91e1",
+      "oddstar/vet/lc_checks.py": "bf16d775a378d81a9bf881d4e010922035b689cfc36078121987e6c82ba52472",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
       "oddstar/vet/underluminous_checks.py": "50f9093f9d224f15068f8b456ca535032df7e3f835bd2e5a6ab5d680f6ed74a0",
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "ca0ace6a732f9a3dc10a92c464ab0d45c31066aeb8210ebdf2ee3b74c42ce8e5"
+  "code_fingerprint": "8a1dcbca88105a80d9071d608f1e3cf9260f56e28918919b833232f4c9e57055"
 }

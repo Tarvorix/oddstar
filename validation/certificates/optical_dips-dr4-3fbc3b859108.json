@@ -1,10 +1,10 @@
 {
   "channel": "optical_dips",
-  "gaia_release": "dr3",
+  "gaia_release": "dr4",
   "split": "all",
-  "config_hash": "e18d917bd58d",
-  "git_commit": "544fbd7bacb5fdd16f495118f3c8c68cd1a6eab8",
-  "timestamp_utc": "2026-11-28T03:10:10.894581+00:00",
+  "config_hash": "3fbc3b859108",
+  "git_commit": "4d7a083659679eb12641fba92896f75b8888bd46",
+  "timestamp_utc": "2026-11-28T17:06:26.550293+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
   "blind_total": 3,
@@ -193,12 +193,12 @@
       "oddstar/vet/common.py": "8fe9626356519ddc6d32cef3cca48248c2afa5a9373cd8f43f1c15287c261348",
       "oddstar/vet/engine.py": "3320bd44bd0661cb1eab75fd2c18931c671de4cf1f464ecda89b0682aa06aa2c",
       "oddstar/vet/ir_checks.py": "f062bcf3027e304768c0e5fee60d952a36bba395f0696f32f17b7e29c96deaa5",
-      "oddstar/vet/lc_checks.py": "a99a5f5e74c5671fe52181e653eb8810683f0c735071b872b6605d80a98d91e1",
+      "oddstar/vet/lc_checks.py": "bf16d775a378d81a9bf881d4e010922035b689cfc36078121987e6c82ba52472",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
       "oddstar/vet/underluminous_checks.py": "50f9093f9d224f15068f8b456ca535032df7e3f835bd2e5a6ab5d680f6ed74a0",
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "0ce9159d6eef8145febb9e0645faca7b9f6aa7cffe82972be46a498e5a13d243"
+  "code_fingerprint": "d97848adbbb2ff2503bdf22f4d5f1c62681b9d3125f7051d692ca463b7b29c87"
 }
