@@ -1,183 +1,147 @@
 {
-  "channel": "optical_dips",
+  "channel": "vanishing",
   "gaia_release": "dr4",
   "split": "all",
-  "config_hash": "5e350cf44aed",
-  "git_commit": "9f737bd66dc4cd0f41d0b8298de55edafe875197",
-  "timestamp_utc": "2026-11-28T00:42:07.480810+00:00",
+  "config_hash": "630c78284dce",
+  "git_commit": "544fbd7bacb5fdd16f495118f3c8c68cd1a6eab8",
+  "timestamp_utc": "2026-11-28T03:10:16.678264+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
-  "blind_total": 3,
-  "blind_recovered": 3,
+  "blind_total": 4,
+  "blind_recovered": 4,
   "impostor_pass": true,
   "impostor_max_tier": "Explained",
   "impostors_evaluated": 3,
   "injection_completeness_design_point": 1.0,
   "completeness_grid": [
     {
-      "duration_days": 0.5,
-      "depth": 0.04,
-      "completeness": 0.7,
-      "n_trials": 20
-    },
-    {
-      "duration_days": 0.5,
-      "depth": 0.15,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "duration_days": 0.5,
-      "depth": 0.35,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "duration_days": 1.5,
-      "depth": 0.04,
-      "completeness": 0.85,
-      "n_trials": 20
-    },
-    {
-      "duration_days": 1.5,
-      "depth": 0.15,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "duration_days": 1.5,
-      "depth": 0.35,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "duration_days": 3.0,
-      "depth": 0.04,
+      "depth_margin_mag": 1.5,
       "completeness": 0.0,
       "n_trials": 20
     },
     {
-      "duration_days": 3.0,
-      "depth": 0.15,
+      "depth_margin_mag": 3.0,
       "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "duration_days": 3.0,
-      "depth": 0.35,
+      "depth_margin_mag": 5.0,
       "completeness": 1.0,
       "n_trials": 20
     }
   ],
   "false_alarm_rate": 0.0,
   "false_alarm_ci_low": 0.0,
-  "false_alarm_ci_high": 0.03699480747600191,
-  "expected_false_positives": 10.0,
+  "false_alarm_ci_high": 0.012643429997735661,
+  "expected_false_positives": 3.333333333333333,
   "calibration_curve": [
     {
-      "stat": 3.641977515039697,
+      "stat": 0.0,
       "fap": 0.5
     },
     {
-      "stat": 5.03546415057913,
+      "stat": 0.0001,
       "fap": 0.25
     },
     {
-      "stat": 5.809007131058169,
+      "stat": 0.0002,
       "fap": 0.09999999999999998
     },
     {
-      "stat": 6.509131253867709,
+      "stat": 0.00030000000000000003,
       "fap": 0.050000000000000044
     },
     {
-      "stat": 6.966712606700827,
+      "stat": 0.0004,
       "fap": 0.010000000000000009
     },
     {
-      "stat": 8.938027962991868,
+      "stat": 1.5,
       "fap": 0.0001
     },
     {
-      "stat": 10.438027962991868,
+      "stat": 3.0,
       "fap": 1e-6
     },
     {
-      "stat": 13.438027962991868,
+      "stat": 6.0,
       "fap": 1e-9
     },
     {
-      "stat": 19.438027962991868,
+      "stat": 12.0,
       "fap": 1e-12
     }
   ],
   "details": {
     "blind_recovery": [
       {
-        "source_id": "5548511859528971520",
+        "source_id": "755500000000000001",
         "flagged": true,
-        "raw_stat": 611.3007484753716
+        "raw_stat": 21.029218595875776
       },
       {
-        "source_id": "2081900940499099136",
+        "source_id": "755500000000000002",
         "flagged": true,
-        "raw_stat": 415.73959305519804
+        "raw_stat": 20.20102324280213
       },
       {
-        "source_id": "6049824505359595776",
+        "source_id": "755500000000000004",
         "flagged": true,
-        "raw_stat": 1555.9488977652466
+        "raw_stat": 5.260280004652651
+      },
+      {
+        "source_id": "755500000000000003",
+        "flagged": true,
+        "raw_stat": 5.960280004652651
       }
     ],
     "impostor_rejection": [
       {
-        "source_id": "722200000000000001",
+        "source_id": "755500000000000001",
         "tier": "Explained",
         "failed_checks": [
-          "known_variable"
+          "proper_motion"
         ],
         "expected_failed": [
-          "known_variable"
+          "proper_motion"
         ],
         "reason": "Not flagged above channel thresholds",
         "passed": true
       },
       {
-        "source_id": "722200000000000002",
-        "tier": "Rejected",
+        "source_id": "755500000000000005",
+        "tier": "Explained",
         "failed_checks": [
-          "pipeline_agreement",
-          "systematics_window"
+          "known_variable"
         ],
         "expected_failed": [
-          "pipeline_agreement",
-          "systematics_window"
+          "known_variable"
         ],
-        "reason": "Failed integrity/artifact check 'systematics_window': Event aligns with documented scattered-light or scan-direction systematic window (explicit flag) | TESS: no sectors loaded | NEOWISE: no comparison-star ensemble fetched",
+        "reason": "Explained by 'known_variable': Explained by large-amplitude variable: variable-star catalogue lists an LPV/Mira; SIMBAD type Mira",
         "passed": true
       },
       {
-        "source_id": "722200000000000003",
+        "source_id": "755500000000000006",
         "tier": "Explained",
         "failed_checks": [
-          "neighbour_signal"
+          "plate_defect"
         ],
         "expected_failed": [
-          "neighbour_signal"
+          "plate_defect"
         ],
-        "reason": "Explained by 'neighbour_signal': Dip/IR variation tracks neighbouring star within TESS/WISE beam (explicit flag) | TESS: no sectors loaded | NEOWISE: no per-visit PM-track residual vectors",
+        "reason": "Not flagged above channel thresholds",
         "passed": true
       }
     ],
     "code_fingerprint_files": {
       "oddstar/__init__.py": "2af7d8f7316e5196abd067dcdd82791314113df68b496c3611136877b193be1e",
       "oddstar/channels/__init__.py": "af613ea2e399e30d14d7eca150d9a3f4fa5e409e0976b773c95c9f752789212e",
-      "oddstar/channels/optical_dips/__init__.py": "bd677b213a47cb6d04035f9a1f2d576918edac436c55866467427d9816e7be23",
-      "oddstar/channels/optical_dips/channel.py": "ac6088294ee90cba6ce7ddb73151e38bb8befe875ee826315c3e1b7ac397af1b",
+      "oddstar/channels/vanishing/__init__.py": "968c8a67e142c8dee6ddfec0938c46a22a51f013eff0d857c3198f87e94a8024",
+      "oddstar/channels/vanishing/channel.py": "2b5b8101c2113c9160e15dce5f5dd6c592b072e6c3c77b0ceff9680073c2676b",
       "oddstar/config.py": "46af545c91b0db22ac5d71dcec4529e1d1cebfe3b62cb3be2b5268481ef3df0c",
       "oddstar/dossier/plots.py": "d13bd23ecfd0e93f449a3cf3f6a4d5669acb632be6c0ec5c1008b0156d7e7b3c",
       "oddstar/errors.py": "6e2757f307284892a5d69bf8967ee111d49bcd4c4100bf82316d02d7fb09ed30",
-      "oddstar/fuse/engine.py": "5f0a7a028b801f8eb314818735eac801eae6f9a07ed4fc8c000c96412e590b7d",
+      "oddstar/fuse/engine.py": "6b72196738a9086f48c34ea0244906d5de65ba9b52f50751277f8c1f4c4c3d67",
       "oddstar/io/archive_http.py": "e33c678e4975fa13a236540103d3af1e1d5a5894fbad9be0a5fbcc956e134889",
       "oddstar/io/cache.py": "df4d0326b6aaa6c90027c32f6b557ba3543460881431be583fefbb35eebf53bb",
       "oddstar/io/cutouts.py": "5942e57fb9e6c2b6182caa2aa3a90aae14457f23591cacb23977e250bc8a721f",
@@ -190,9 +154,9 @@
       "oddstar/schemas/models.py": "64fedcad48d4d68b769097def87f49371ffe8f8ed501f4dfcf02b6682f53514a",
       "oddstar/validate/fingerprint.py": "94a922c6bd78f5ae3dbc606b482957a8a8f9cc8c522f695d88e814a8a7f81a91",
       "oddstar/validate/harness.py": "d63ed92087688d45acb51f58b4b68bd7f81a3ca298b9c8cf540bf1d656a46388",
-      "oddstar/vet/common.py": "0107f4da0f5b310f759688785f0c9347c5785db6ca6129452441ced3cb96622e",
-      "oddstar/vet/engine.py": "7af6c638644e4d6cdcc4c5134f62cfe6e19fd3e30a01b6e50cb384a1d4712dc1",
-      "oddstar/vet/ir_checks.py": "298ccaf4a17aa5e58f088577681773aa90e9ba5bfdbdbf77a9e9c61772bcf1f6",
+      "oddstar/vet/common.py": "8fe9626356519ddc6d32cef3cca48248c2afa5a9373cd8f43f1c15287c261348",
+      "oddstar/vet/engine.py": "3320bd44bd0661cb1eab75fd2c18931c671de4cf1f464ecda89b0682aa06aa2c",
+      "oddstar/vet/ir_checks.py": "f062bcf3027e304768c0e5fee60d952a36bba395f0696f32f17b7e29c96deaa5",
       "oddstar/vet/lc_checks.py": "a99a5f5e74c5671fe52181e653eb8810683f0c735071b872b6605d80a98d91e1",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
@@ -200,5 +164,5 @@
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "eb8a894a4769cec46243e459f52ca921063a72698613c8fb1129e432c65e8d21"
+  "code_fingerprint": "cdfbd93713d5be08dd2f710f9bfbfb9898e798003043cfcc6ebc158338798116"
 }

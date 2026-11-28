@@ -1,146 +1,139 @@
 {
-  "channel": "spectral_lines",
-  "gaia_release": "dr3",
+  "channel": "underluminous",
+  "gaia_release": "dr4",
   "split": "all",
-  "config_hash": "4d39a9bb40dd",
-  "git_commit": "9f737bd66dc4cd0f41d0b8298de55edafe875197",
-  "timestamp_utc": "2026-11-28T00:41:45.898835+00:00",
+  "config_hash": "630c78284dce",
+  "git_commit": "544fbd7bacb5fdd16f495118f3c8c68cd1a6eab8",
+  "timestamp_utc": "2026-11-28T03:10:11.934172+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
-  "blind_total": 2,
-  "blind_recovered": 2,
+  "blind_total": 3,
+  "blind_recovered": 3,
   "impostor_pass": true,
   "impostor_max_tier": "Explained",
   "impostors_evaluated": 3,
-  "injection_completeness_design_point": 1.0,
+  "injection_completeness_design_point": 0.95,
   "completeness_grid": [
     {
-      "wavelength_a": 6530.0,
-      "injected_snr": 5.0,
-      "completeness": 0.4,
+      "dimming_frac": 0.1,
+      "delta_mag": 0.1143937264016878,
+      "completeness": 0.05,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6530.0,
-      "injected_snr": 12.0,
-      "completeness": 1.0,
+      "dimming_frac": 0.25,
+      "delta_mag": 0.3123468415207499,
+      "completeness": 0.25,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6530.0,
-      "injected_snr": 22.0,
-      "completeness": 1.0,
+      "dimming_frac": 0.4,
+      "delta_mag": 0.554621874040891,
+      "completeness": 0.95,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6615.0,
-      "injected_snr": 5.0,
-      "completeness": 0.2,
-      "n_trials": 20
-    },
-    {
-      "wavelength_a": 6615.0,
-      "injected_snr": 12.0,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "wavelength_a": 6615.0,
-      "injected_snr": 22.0,
+      "dimming_frac": 0.7,
+      "delta_mag": 1.3071968632008437,
       "completeness": 1.0,
       "n_trials": 20
     }
   ],
   "false_alarm_rate": 0.0,
   "false_alarm_ci_low": 0.0,
-  "false_alarm_ci_high": 0.02497113914571871,
-  "expected_false_positives": 6.666666666666666,
+  "false_alarm_ci_high": 0.012643429997735661,
+  "expected_false_positives": 3.333333333333333,
   "calibration_curve": [
     {
-      "stat": 1.7253925609002918,
+      "stat": -0.18085829453473046,
       "fap": 0.5
     },
     {
-      "stat": 1.9383246856444898,
+      "stat": 0.38150011518399296,
       "fap": 0.25
     },
     {
-      "stat": 2.1807180588899646,
+      "stat": 0.7803759777700294,
       "fap": 0.09999999999999998
     },
     {
-      "stat": 2.326452818814245,
+      "stat": 0.9326179036848667,
       "fap": 0.050000000000000044
     },
     {
-      "stat": 2.6221888921896976,
+      "stat": 1.2622841680964851,
       "fap": 0.010000000000000009
     },
     {
-      "stat": 4.165364097079937,
+      "stat": 2.8587390185438606,
       "fap": 0.0001
     },
     {
-      "stat": 5.665364097079937,
+      "stat": 4.358739018543861,
       "fap": 1e-6
     },
     {
-      "stat": 8.665364097079937,
+      "stat": 7.358739018543861,
       "fap": 1e-9
     },
     {
-      "stat": 14.665364097079937,
+      "stat": 13.358739018543861,
       "fap": 1e-12
     }
   ],
   "details": {
     "blind_recovery": [
       {
-        "source_id": "744400000000000002",
+        "source_id": "733300000000000003",
         "flagged": true,
-        "raw_stat": 46.61355098908592
+        "raw_stat": 18.907527194806732
       },
       {
-        "source_id": "744400000000000001",
+        "source_id": "733300000000000001",
         "flagged": true,
-        "raw_stat": 50.83023870509853
+        "raw_stat": 19.473111469300445
+      },
+      {
+        "source_id": "733300000000000002",
+        "flagged": true,
+        "raw_stat": 21.335502612829913
       }
     ],
     "impostor_rejection": [
       {
-        "source_id": "744400000000000001",
+        "source_id": "733300000000000001",
         "tier": "Explained",
         "failed_checks": [
-          "stellar_emission"
+          "extinction"
         ],
         "expected_failed": [
-          "stellar_emission"
+          "extinction"
         ],
         "reason": "Not flagged above channel thresholds",
         "passed": true
       },
       {
-        "source_id": "744400000000000003",
+        "source_id": "733300000000000004",
         "tier": "Explained",
         "failed_checks": [
-          "cosmic_ray",
-          "repeat"
+          "metallicity"
         ],
         "expected_failed": [
-          "cosmic_ray",
-          "repeat"
+          "metallicity"
         ],
-        "reason": "Not flagged above channel thresholds",
+        "reason": "Explained by 'metallicity': [Fe/H]=-1.85 dex (subdwarf below -1.0), SIMBAD type=Subdwarf (metal-poor subdwarf locus)",
         "passed": true
       },
       {
-        "source_id": "744400000000000004",
+        "source_id": "733300000000000005",
         "tier": "Explained",
         "failed_checks": [
-          "sky_line"
+          "astrometry",
+          "companion"
         ],
         "expected_failed": [
-          "sky_line"
+          "astrometry",
+          "companion"
         ],
         "reason": "Not flagged above channel thresholds",
         "passed": true
@@ -149,12 +142,12 @@
     "code_fingerprint_files": {
       "oddstar/__init__.py": "2af7d8f7316e5196abd067dcdd82791314113df68b496c3611136877b193be1e",
       "oddstar/channels/__init__.py": "af613ea2e399e30d14d7eca150d9a3f4fa5e409e0976b773c95c9f752789212e",
-      "oddstar/channels/spectral_lines/__init__.py": "4380e080ee02a361b9e75f562858e145a7a88221e5380218bc7e4c4a5eebb917",
-      "oddstar/channels/spectral_lines/channel.py": "4ac37a9f5ec24696ab103ef4cd8f09c2e38e0e0a4b809e69c1879e29d268c87e",
+      "oddstar/channels/underluminous/__init__.py": "dffd6ffa53402d41fcf08eefee0e2cc2a4807f49be35e8cdb4ca458942ca4d3b",
+      "oddstar/channels/underluminous/channel.py": "c461f30402ccb2a3a59fbd58ef31111c9bebcfb190a7bb23ffab3acbbe28d1d6",
       "oddstar/config.py": "46af545c91b0db22ac5d71dcec4529e1d1cebfe3b62cb3be2b5268481ef3df0c",
       "oddstar/dossier/plots.py": "d13bd23ecfd0e93f449a3cf3f6a4d5669acb632be6c0ec5c1008b0156d7e7b3c",
       "oddstar/errors.py": "6e2757f307284892a5d69bf8967ee111d49bcd4c4100bf82316d02d7fb09ed30",
-      "oddstar/fuse/engine.py": "5f0a7a028b801f8eb314818735eac801eae6f9a07ed4fc8c000c96412e590b7d",
+      "oddstar/fuse/engine.py": "6b72196738a9086f48c34ea0244906d5de65ba9b52f50751277f8c1f4c4c3d67",
       "oddstar/io/archive_http.py": "e33c678e4975fa13a236540103d3af1e1d5a5894fbad9be0a5fbcc956e134889",
       "oddstar/io/cache.py": "df4d0326b6aaa6c90027c32f6b557ba3543460881431be583fefbb35eebf53bb",
       "oddstar/io/cutouts.py": "5942e57fb9e6c2b6182caa2aa3a90aae14457f23591cacb23977e250bc8a721f",
@@ -167,9 +160,9 @@
       "oddstar/schemas/models.py": "64fedcad48d4d68b769097def87f49371ffe8f8ed501f4dfcf02b6682f53514a",
       "oddstar/validate/fingerprint.py": "94a922c6bd78f5ae3dbc606b482957a8a8f9cc8c522f695d88e814a8a7f81a91",
       "oddstar/validate/harness.py": "d63ed92087688d45acb51f58b4b68bd7f81a3ca298b9c8cf540bf1d656a46388",
-      "oddstar/vet/common.py": "0107f4da0f5b310f759688785f0c9347c5785db6ca6129452441ced3cb96622e",
-      "oddstar/vet/engine.py": "7af6c638644e4d6cdcc4c5134f62cfe6e19fd3e30a01b6e50cb384a1d4712dc1",
-      "oddstar/vet/ir_checks.py": "298ccaf4a17aa5e58f088577681773aa90e9ba5bfdbdbf77a9e9c61772bcf1f6",
+      "oddstar/vet/common.py": "8fe9626356519ddc6d32cef3cca48248c2afa5a9373cd8f43f1c15287c261348",
+      "oddstar/vet/engine.py": "3320bd44bd0661cb1eab75fd2c18931c671de4cf1f464ecda89b0682aa06aa2c",
+      "oddstar/vet/ir_checks.py": "f062bcf3027e304768c0e5fee60d952a36bba395f0696f32f17b7e29c96deaa5",
       "oddstar/vet/lc_checks.py": "a99a5f5e74c5671fe52181e653eb8810683f0c735071b872b6605d80a98d91e1",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
@@ -177,5 +170,5 @@
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "604f199e31b4fb7ebd2ad2874c4deaa74f921d0e3536ebafc23c80e2568ba11a"
+  "code_fingerprint": "697a0dd67c06eead1b0120bbb7679cc030983aeb2e93ceab5221572538150580"
 }

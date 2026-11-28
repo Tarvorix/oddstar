@@ -1,40 +1,31 @@
 {
-  "channel": "underluminous",
+  "channel": "generic_outlier",
   "gaia_release": "dr3",
   "split": "all",
-  "config_hash": "4d39a9bb40dd",
-  "git_commit": "9f737bd66dc4cd0f41d0b8298de55edafe875197",
-  "timestamp_utc": "2026-11-28T00:41:28.121172+00:00",
+  "config_hash": "e18d917bd58d",
+  "git_commit": "544fbd7bacb5fdd16f495118f3c8c68cd1a6eab8",
+  "timestamp_utc": "2026-11-28T03:09:56.844259+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
-  "blind_total": 3,
-  "blind_recovered": 3,
+  "blind_total": 6,
+  "blind_recovered": 6,
   "impostor_pass": true,
   "impostor_max_tier": "Explained",
-  "impostors_evaluated": 3,
-  "injection_completeness_design_point": 0.95,
+  "impostors_evaluated": 4,
+  "injection_completeness_design_point": 1.0,
   "completeness_grid": [
     {
-      "dimming_frac": 0.1,
-      "delta_mag": 0.1143937264016878,
-      "completeness": 0.05,
+      "injected_z": 2.5,
+      "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "dimming_frac": 0.25,
-      "delta_mag": 0.3123468415207499,
-      "completeness": 0.25,
+      "injected_z": 4.5,
+      "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "dimming_frac": 0.4,
-      "delta_mag": 0.554621874040891,
-      "completeness": 0.95,
-      "n_trials": 20
-    },
-    {
-      "dimming_frac": 0.7,
-      "delta_mag": 1.3071968632008437,
+      "injected_z": 7.0,
       "completeness": 1.0,
       "n_trials": 20
     }
@@ -45,109 +36,139 @@
   "expected_false_positives": 3.333333333333333,
   "calibration_curve": [
     {
-      "stat": -0.16672390206627483,
+      "stat": 0.0,
       "fap": 0.5
     },
     {
-      "stat": 0.36220627469839717,
+      "stat": 0.0001,
       "fap": 0.25
     },
     {
-      "stat": 0.7077724836080476,
+      "stat": 0.0002,
       "fap": 0.09999999999999998
     },
     {
-      "stat": 0.9078492436380368,
+      "stat": 2.3874951909987283,
       "fap": 0.050000000000000044
     },
     {
-      "stat": 1.2484916638039223,
+      "stat": 3.6188280859131505,
       "fap": 0.010000000000000009
     },
     {
-      "stat": 2.8467990856842125,
+      "stat": 5.382041664512865,
       "fap": 0.0001
     },
     {
-      "stat": 4.3467990856842125,
+      "stat": 6.882041664512865,
       "fap": 1e-6
     },
     {
-      "stat": 7.3467990856842125,
+      "stat": 9.882041664512865,
       "fap": 1e-9
     },
     {
-      "stat": 13.346799085684212,
+      "stat": 15.882041664512865,
       "fap": 1e-12
     }
   ],
   "details": {
     "blind_recovery": [
       {
-        "source_id": "733300000000000003",
+        "source_id": "2081900940499099136",
         "flagged": true,
-        "raw_stat": 18.85879790055519
+        "raw_stat": 124.9562188358518
       },
       {
-        "source_id": "733300000000000001",
+        "source_id": "755500000000000003",
         "flagged": true,
-        "raw_stat": 19.389859616047957
+        "raw_stat": 18.454964125260766
       },
       {
-        "source_id": "733300000000000002",
+        "source_id": "5548511859528971520",
         "flagged": true,
-        "raw_stat": 20.83155200963528
+        "raw_stat": 171.80721636950057
+      },
+      {
+        "source_id": "1638028353993041792",
+        "flagged": true,
+        "raw_stat": 17.143757041630096
+      },
+      {
+        "source_id": "6049824505359595776",
+        "flagged": true,
+        "raw_stat": 352.7529843704053
+      },
+      {
+        "source_id": "115725517896200320",
+        "flagged": true,
+        "raw_stat": 17.74780402436225
       }
     ],
     "impostor_rejection": [
       {
-        "source_id": "733300000000000001",
-        "tier": "Explained",
+        "source_id": "4418120359123456128",
+        "tier": "Rejected",
         "failed_checks": [
-          "extinction"
+          "centroid_offset",
+          "deep_imaging",
+          "radio_counterpart",
+          "vision_rubric"
         ],
         "expected_failed": [
-          "extinction"
+          "radio_counterpart"
         ],
-        "reason": "Not flagged above channel thresholds",
+        "reason": "Failed integrity/artifact check 'centroid_offset': WISE W4 centroid offset=4.90 arcsec (0.408 of 12.0\" beam) [synthetic fixture value]",
         "passed": true
       },
       {
-        "source_id": "733300000000000004",
+        "source_id": "722200000000000001",
         "tier": "Explained",
         "failed_checks": [
-          "metallicity"
+          "known_variable"
         ],
         "expected_failed": [
-          "metallicity"
+          "known_variable"
         ],
-        "reason": "Explained by 'metallicity': [Fe/H]=-1.85 dex (subdwarf below -1.0), SIMBAD type=Subdwarf (metal-poor subdwarf locus)",
+        "reason": "Explained by 'known_variable': SIMBAD type=EB*, periodic_EB_detected=True",
         "passed": true
       },
       {
-        "source_id": "733300000000000005",
-        "tier": "Explained",
+        "source_id": "744400000000000003",
+        "tier": "Rejected",
         "failed_checks": [
-          "astrometry",
-          "companion"
+          "cosmic_ray",
+          "repeat"
         ],
         "expected_failed": [
-          "astrometry",
-          "companion"
+          "cosmic_ray"
         ],
-        "reason": "Not flagged above channel thresholds",
+        "reason": "Failed integrity/artifact check 'cosmic_ray': Single-exposure spike: |exp1 - exp2| reaches 67.8 x MAD (> 8.0)",
+        "passed": true
+      },
+      {
+        "source_id": "755500000000000006",
+        "tier": "Rejected",
+        "failed_checks": [
+          "plate_defect"
+        ],
+        "expected_failed": [
+          "plate_defect"
+        ],
+        "reason": "Failed integrity/artifact check 'plate_defect': Early-epoch detections on 1 independent plates/bands (min 2)",
         "passed": true
       }
     ],
     "code_fingerprint_files": {
       "oddstar/__init__.py": "2af7d8f7316e5196abd067dcdd82791314113df68b496c3611136877b193be1e",
       "oddstar/channels/__init__.py": "af613ea2e399e30d14d7eca150d9a3f4fa5e409e0976b773c95c9f752789212e",
-      "oddstar/channels/underluminous/__init__.py": "dffd6ffa53402d41fcf08eefee0e2cc2a4807f49be35e8cdb4ca458942ca4d3b",
+      "oddstar/channels/generic_outlier/__init__.py": "e249ba22b84b5bcc0745003c64d012ed7201bcb9e372b539c23e6ec485655fba",
+      "oddstar/channels/generic_outlier/channel.py": "ad4fdf8f4e3bf43bc1eb68777098c247be8fdac9d22e1d0b882a3bb7589264ba",
       "oddstar/channels/underluminous/channel.py": "c461f30402ccb2a3a59fbd58ef31111c9bebcfb190a7bb23ffab3acbbe28d1d6",
       "oddstar/config.py": "46af545c91b0db22ac5d71dcec4529e1d1cebfe3b62cb3be2b5268481ef3df0c",
       "oddstar/dossier/plots.py": "d13bd23ecfd0e93f449a3cf3f6a4d5669acb632be6c0ec5c1008b0156d7e7b3c",
       "oddstar/errors.py": "6e2757f307284892a5d69bf8967ee111d49bcd4c4100bf82316d02d7fb09ed30",
-      "oddstar/fuse/engine.py": "5f0a7a028b801f8eb314818735eac801eae6f9a07ed4fc8c000c96412e590b7d",
+      "oddstar/fuse/engine.py": "6b72196738a9086f48c34ea0244906d5de65ba9b52f50751277f8c1f4c4c3d67",
       "oddstar/io/archive_http.py": "e33c678e4975fa13a236540103d3af1e1d5a5894fbad9be0a5fbcc956e134889",
       "oddstar/io/cache.py": "df4d0326b6aaa6c90027c32f6b557ba3543460881431be583fefbb35eebf53bb",
       "oddstar/io/cutouts.py": "5942e57fb9e6c2b6182caa2aa3a90aae14457f23591cacb23977e250bc8a721f",
@@ -160,9 +181,9 @@
       "oddstar/schemas/models.py": "64fedcad48d4d68b769097def87f49371ffe8f8ed501f4dfcf02b6682f53514a",
       "oddstar/validate/fingerprint.py": "94a922c6bd78f5ae3dbc606b482957a8a8f9cc8c522f695d88e814a8a7f81a91",
       "oddstar/validate/harness.py": "d63ed92087688d45acb51f58b4b68bd7f81a3ca298b9c8cf540bf1d656a46388",
-      "oddstar/vet/common.py": "0107f4da0f5b310f759688785f0c9347c5785db6ca6129452441ced3cb96622e",
-      "oddstar/vet/engine.py": "7af6c638644e4d6cdcc4c5134f62cfe6e19fd3e30a01b6e50cb384a1d4712dc1",
-      "oddstar/vet/ir_checks.py": "298ccaf4a17aa5e58f088577681773aa90e9ba5bfdbdbf77a9e9c61772bcf1f6",
+      "oddstar/vet/common.py": "8fe9626356519ddc6d32cef3cca48248c2afa5a9373cd8f43f1c15287c261348",
+      "oddstar/vet/engine.py": "3320bd44bd0661cb1eab75fd2c18931c671de4cf1f464ecda89b0682aa06aa2c",
+      "oddstar/vet/ir_checks.py": "f062bcf3027e304768c0e5fee60d952a36bba395f0696f32f17b7e29c96deaa5",
       "oddstar/vet/lc_checks.py": "a99a5f5e74c5671fe52181e653eb8810683f0c735071b872b6605d80a98d91e1",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
@@ -170,5 +191,5 @@
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "3b7370f44c82f793f6651fbe37783a651e0aaa502e965fa91410038e712db0c4"
+  "code_fingerprint": "84c5cc415416b1cbf394b5ce2d405da91f0f34483cdc502ea8d0918371872f36"
 }
