@@ -1,0 +1,274 @@
+{
+  "config_hash": "19e3c9ace4ff",
+  "config_hash_full": "19e3c9ace4ffeeead943262bab5187f962689ddee79c93b3afb402217739a70a",
+  "files": [
+    {
+      "bytes": 2044,
+      "channel": "generic_outlier",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_generic_outlier.json",
+      "sha256": "2a7a027106b08c64b5aee5ff3d3a77d63124fecaf5b72872a26695241c3682ac"
+    },
+    {
+      "bytes": 551,
+      "channel": null,
+      "check": "binary",
+      "kind": "vetting",
+      "path": "vet_binary.json",
+      "sha256": "f18ae616c0943d433b0dfcbea5ee1752ffe3b92eea8cf67b25ba49bd0d497dd4"
+    },
+    {
+      "bytes": 1272,
+      "channel": null,
+      "check": "centroid_offset",
+      "kind": "vetting",
+      "path": "vet_centroid_offset.json",
+      "sha256": "0545911c5114a23fb837c84dc013983e5b6c4bc7cb62de15f5f916fec1ba2be6"
+    },
+    {
+      "bytes": 1328,
+      "channel": null,
+      "check": "chance_alignment",
+      "kind": "vetting",
+      "path": "vet_chance_alignment.json",
+      "sha256": "24721f21d0d9af67a209af587fef10cef97f9b3b640fdef58daacd68e10820ef"
+    },
+    {
+      "bytes": 820,
+      "channel": null,
+      "check": "cirrus",
+      "kind": "vetting",
+      "path": "vet_cirrus.json",
+      "sha256": "6d754104138e7adf9a1d91eac32c30d02a08c5b8ab90ada14e1440451d0d09ca"
+    },
+    {
+      "bytes": 3213,
+      "channel": null,
+      "check": "deep_imaging",
+      "kind": "vetting",
+      "path": "vet_deep_imaging.json",
+      "sha256": "aca7ed825829746eb76e9530529c760a658bf11335bc300cdd1c90d4f940fce9"
+    },
+    {
+      "bytes": 621,
+      "channel": null,
+      "check": "evolved",
+      "kind": "vetting",
+      "path": "vet_evolved.json",
+      "sha256": "0d8532b16a0ffb29632d8baafae0ff35dbea571670db9bf8aae1b72f0d8d0595"
+    },
+    {
+      "bytes": 850,
+      "channel": null,
+      "check": "extragalactic_colours",
+      "kind": "vetting",
+      "path": "vet_extragalactic_colours.json",
+      "sha256": "85ad26d264f0fb8bb23623cdbb04a646a6e24c123214ef71f8419bb1253ded50"
+    },
+    {
+      "bytes": 813,
+      "channel": null,
+      "check": "known_variable",
+      "kind": "vetting",
+      "path": "vet_known_variable.json",
+      "sha256": "68e305ae9dea465677a5a9f42898820e09c5ce4dd6c245e7b2774a36e07d883f"
+    },
+    {
+      "bytes": 657,
+      "channel": null,
+      "check": "metallicity",
+      "kind": "vetting",
+      "path": "vet_metallicity.json",
+      "sha256": "9a3042d256aab97926f001bb7edfb778801ca285155f6d8c01615844324e7f98"
+    },
+    {
+      "bytes": 583,
+      "channel": null,
+      "check": "moving_object",
+      "kind": "vetting",
+      "path": "vet_moving_object.json",
+      "sha256": "c61e45d78279b6a8d5166013343683fd5161301411c0e7ffc014bbb5a34865a7"
+    },
+    {
+      "bytes": 634,
+      "channel": null,
+      "check": "neighbours",
+      "kind": "vetting",
+      "path": "vet_neighbours.json",
+      "sha256": "d70ac48c0d418b18627eb02bdea426309d9f720361469d3c5bcaeff1ec5a1c6e"
+    },
+    {
+      "bytes": 579,
+      "channel": null,
+      "check": "radio_counterpart",
+      "kind": "vetting",
+      "path": "vet_radio_counterpart.json",
+      "sha256": "e2172718d04ff980e501a848c69654d0cc6e5c521364d34595a29bfca53f4994"
+    },
+    {
+      "bytes": 481,
+      "channel": null,
+      "check": "second_instrument",
+      "kind": "vetting",
+      "path": "vet_second_instrument.json",
+      "sha256": "d754b3c6aebedc665e295f853feeb4bf123bbcf1b37ee072c8b79d318bb64ed8"
+    },
+    {
+      "bytes": 356,
+      "channel": null,
+      "check": "single_frames",
+      "kind": "vetting",
+      "path": "vet_single_frames.json",
+      "sha256": "3fa1a7a68a8e2509b957b2831131785fdd86db2ef706009df3120a70bdb2689f"
+    },
+    {
+      "bytes": 468,
+      "channel": null,
+      "check": "spherex_colours",
+      "kind": "vetting",
+      "path": "vet_spherex_colours.json",
+      "sha256": "df6d868b1d41f9019ae0c8c5e5b3a0b2933c6f8555b8de516a2afdad6222d6f4"
+    },
+    {
+      "bytes": 2229,
+      "channel": null,
+      "check": "vision_rubric",
+      "kind": "vetting",
+      "path": "vet_vision_rubric.json",
+      "sha256": "d4e45f7f629aa1f0446886ae8f8645ba55adca95c42b649a6cc136b4d6502106"
+    },
+    {
+      "bytes": 594,
+      "channel": null,
+      "check": "wise_quality",
+      "kind": "vetting",
+      "path": "vet_wise_quality.json",
+      "sha256": "9b7d96283693325d4caba5e679b81c1e06b805dca50690b141963587d7552075"
+    },
+    {
+      "bytes": 703,
+      "channel": null,
+      "check": "xmatch_integrity",
+      "kind": "vetting",
+      "path": "vet_xmatch_integrity.json",
+      "sha256": "f4a78fd90d2e1cd15097bef1f6a822a94de304e299706e7fe56abf50211bbc89"
+    },
+    {
+      "bytes": 1783,
+      "channel": null,
+      "check": "youth",
+      "kind": "vetting",
+      "path": "vet_youth.json",
+      "sha256": "1bf0799ca2e3efcaed8bd188b896038a7aab12fb35ab49088fc1c34690d30990"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier"
+  ],
+  "git_commit": "e13dbf447c3fff00daea8089427d70298b77fbfc",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1150-halo-b6a-fusion",
+  "scope": "full",
+  "source_id": "5195968563310843008",
+  "tier": "Explained",
+  "timestamp_utc": "2026-11-28T00:40:05.108364+00:00",
+  "vetting": [
+    {
+      "check": "binary",
+      "evidence": "vet_binary.json",
+      "status": "pass"
+    },
+    {
+      "check": "centroid_offset",
+      "evidence": "vet_centroid_offset.json",
+      "status": "pass"
+    },
+    {
+      "check": "chance_alignment",
+      "evidence": "vet_chance_alignment.json",
+      "status": "pass"
+    },
+    {
+      "check": "cirrus",
+      "evidence": "vet_cirrus.json",
+      "status": "pass"
+    },
+    {
+      "check": "deep_imaging",
+      "evidence": "vet_deep_imaging.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "evolved",
+      "evidence": "vet_evolved.json",
+      "status": "pass"
+    },
+    {
+      "check": "extragalactic_colours",
+      "evidence": "vet_extragalactic_colours.json",
+      "status": "pass"
+    },
+    {
+      "check": "known_variable",
+      "evidence": "vet_known_variable.json",
+      "status": "pass"
+    },
+    {
+      "check": "metallicity",
+      "evidence": "vet_metallicity.json",
+      "status": "fail"
+    },
+    {
+      "check": "moving_object",
+      "evidence": "vet_moving_object.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "neighbours",
+      "evidence": "vet_neighbours.json",
+      "status": "pass"
+    },
+    {
+      "check": "radio_counterpart",
+      "evidence": "vet_radio_counterpart.json",
+      "status": "pass"
+    },
+    {
+      "check": "second_instrument",
+      "evidence": "vet_second_instrument.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "single_frames",
+      "evidence": "vet_single_frames.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "spherex_colours",
+      "evidence": "vet_spherex_colours.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "vision_rubric",
+      "evidence": "vet_vision_rubric.json",
+      "status": "pass"
+    },
+    {
+      "check": "wise_quality",
+      "evidence": "vet_wise_quality.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "xmatch_integrity",
+      "evidence": "vet_xmatch_integrity.json",
+      "status": "pass"
+    },
+    {
+      "check": "youth",
+      "evidence": "vet_youth.json",
+      "status": "fail"
+    }
+  ]
+}

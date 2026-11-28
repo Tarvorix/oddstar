@@ -1,0 +1,101 @@
+{
+  "check": "deep_imaging",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contaminant": null,
+    "extended_neighbours": [],
+    "faint_point_sources_1p8_8arcsec": [
+      {
+        "ls_type": "PSF",
+        "r_mag": 19.12,
+        "sep_arcsec": 2.84,
+        "survey": "LS DR10",
+        "unwise_w3_mjy": -0.3316,
+        "unwise_w4_mjy": 7.0587
+      },
+      {
+        "ls_type": "PSF",
+        "r_mag": 26.58,
+        "sep_arcsec": 6.87,
+        "survey": "LS DR10",
+        "unwise_w3_mjy": 14.4773,
+        "unwise_w4_mjy": 4.0748
+      }
+    ],
+    "query_status": {
+      "deep_optical_ls_dr10": "ok",
+      "deep_optical_ps1": "no_coverage",
+      "subarcsec_imaging_mast": "ok"
+    },
+    "screened_surveys": [
+      "Legacy Survey DR10 Tractor catalogue (with unWISE forced W3/W4)"
+    ],
+    "subarcsec_assessment": null,
+    "subarcsec_observations": [
+      {
+        "collection": "HST",
+        "exptime_s": 1.5237,
+        "filters": "F814W",
+        "instrument": "ACS/WFC",
+        "obs_id": "hst_skycell-p0016x13y17_acs_wfc_f814w_all",
+        "t_min_mjd": 55287.2054406
+      },
+      {
+        "collection": "HST",
+        "exptime_s": 1.5237,
+        "filters": "F814W",
+        "instrument": "ACS/WFC",
+        "obs_id": "jb7k03020",
+        "t_min_mjd": 55287.205440590275
+      },
+      {
+        "collection": "HST",
+        "exptime_s": 2.0316,
+        "filters": "F606W",
+        "instrument": "ACS/WFC",
+        "obs_id": "hst_11704_03_acs_wfc_f606w_jb7k03",
+        "t_min_mjd": 55287.14648209
+      },
+      {
+        "collection": "HST",
+        "exptime_s": 3.555300000000001,
+        "filters": "detection",
+        "instrument": "ACS/WFC",
+        "obs_id": "hst_11704_03_acs_wfc_total_jb7k03",
+        "t_min_mjd": 55287.14648209
+      },
+      {
+        "collection": "HST",
+        "exptime_s": 1.5237,
+        "filters": "F814W",
+        "instrument": "ACS/WFC",
+        "obs_id": "hst_11704_03_acs_wfc_f814w_jb7k03",
+        "t_min_mjd": 55287.2054406
+      },
+      {
+        "collection": "HST",
+        "exptime_s": 2.0316,
+        "filters": "F606W",
+        "instrument": "ACS/WFC",
+        "obs_id": "hst_skycell-p0016x13y17_acs_wfc_f606w_all",
+        "t_min_mjd": 55287.14648209
+      },
+      {
+        "collection": "HST",
+        "exptime_s": 2.0316,
+        "filters": "F606W",
+        "instrument": "ACS/WFC",
+        "obs_id": "jb7k03010",
+        "t_min_mjd": 55287.146482094904
+      }
+    ]
+  },
+  "note": "7 HST/JWST image observation(s) cover the position and must be inspected (HST/ACS/WFC F814W hst_skycell-p0016x13y17_acs_wfc_f814w_all; HST/ACS/WFC F814W jb7k03020; HST/ACS/WFC F606W hst_11704_03_acs_wfc_f606w_jb7k03; HST/ACS/WFC detection hst_11704_03_acs_wfc_total_jb7k03; HST/ACS/WFC F814W hst_11704_03_acs_wfc_f814w_jb7k03; HST/ACS/WFC F606W hst_skycell-p0016x13y17_acs_wfc_f606w_all); seeing-limited screen (Legacy Survey DR10 Tractor catalogue (with unWISE forced W3/W4)) found no contaminant but cannot clear the beam [queries: deep_optical_ps1=no_coverage; deep_optical_ls_dr10=ok; subarcsec_imaging_mast=ok]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

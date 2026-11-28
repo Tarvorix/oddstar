@@ -1,0 +1,32 @@
+{
+  "config_hash": "19e3c9ace4ff",
+  "config_hash_full": "19e3c9ace4ffeeead943262bab5187f962689ddee79c93b3afb402217739a70a",
+  "files": [
+    {
+      "bytes": 3166,
+      "channel": null,
+      "check": "plate_defect",
+      "kind": "vetting",
+      "path": "vet_plate_defect.json",
+      "sha256": "a862f7256156aca3679439377f05885ba54024292b676265b462d96a6ea53e11"
+    }
+  ],
+  "flagged_channels": [
+    "vanishing"
+  ],
+  "git_commit": "e13dbf447c3fff00daea8089427d70298b77fbfc",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1150-halo-b6a-fusion",
+  "scope": "rejection_only",
+  "source_id": "USNO-B1.0 1385-0238988",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-28T00:40:06.611881+00:00",
+  "vetting": [
+    {
+      "check": "plate_defect",
+      "evidence": "vet_plate_defect.json",
+      "status": "fail"
+    }
+  ]
+}

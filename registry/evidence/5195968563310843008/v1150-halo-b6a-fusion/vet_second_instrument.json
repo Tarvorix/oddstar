@@ -1,0 +1,18 @@
+{
+  "check": "second_instrument",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "query_status": {
+      "second_instrument": "ok"
+    },
+    "second_instrument": null
+  },
+  "note": "No archival Spitzer, AKARI, IRAS or Herschel photometry near 22 micron at this position (SPHEREx ends at 5 micron: see spherex_colours) [queries: second_instrument=ok]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

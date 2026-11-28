@@ -1,0 +1,25 @@
+{
+  "check": "wise_quality",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "cc_flags": "0000",
+    "ext_flg": 0,
+    "low_w4_frame_detection_fraction": false,
+    "ph_qual": "AAAU",
+    "w4m": 13,
+    "w4nm": 0,
+    "w4rchi2": 0.9426
+  },
+  "note": "cc_flags=0000, ext_flg=0, ph_qual=AAAU, w4rchi2=0.94, w4m=13, w4nm=0/13",
+  "source_evidence": {
+    "bytes": 317,
+    "path": "runs/v1150-halo-b6a-generic_outlier/vet_evidence/6547228908864004864/vet_wise_quality.json",
+    "sha256": "a8f7bdb38e2ffedaef8ac27350c1694c6d23e10b65cd31891b963d9566d0c55d"
+  },
+  "status": "fail"
+}

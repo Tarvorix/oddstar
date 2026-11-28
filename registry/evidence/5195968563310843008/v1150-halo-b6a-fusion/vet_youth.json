@@ -1,0 +1,61 @@
+{
+  "check": "youth",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "association": {
+      "simbad_object_type": "PM*",
+      "verdict": "young",
+      "young_groups": [
+        {
+          "main_id": "[LRK2022] 65",
+          "membership": 100,
+          "otype": "MGr"
+        }
+      ]
+    },
+    "kinematics": {
+      "parallax_mas": 14.77598232607694,
+      "parallax_snr": 1030.3,
+      "pmdec_mas_yr": 1236.9359949775837,
+      "pmra_mas_yr": 202.01576922189298,
+      "verdict": "not_young",
+      "vtan_kms": 402.1,
+      "vtan_min_kms": 85.0
+    },
+    "uv": {
+      "reason": "no GALEX source within 600 arcsec; field not observed by GALEX",
+      "status": "no_coverage",
+      "verdict": "non_constraining"
+    },
+    "xray": {
+      "lx_threshold_erg_s": 1e+29,
+      "surveys": {
+        "erass1": {
+          "detected": false,
+          "flux_limit_erg_cm2_s": 5e-14,
+          "lx_upper_limit_erg_s": 2.740111484133585e+28,
+          "verdict": "not_young"
+        },
+        "rosat_2rxs": {
+          "detected": false,
+          "flux_limit_erg_cm2_s": 1e-13,
+          "lx_upper_limit_erg_s": 5.48022296826717e+28,
+          "verdict": "not_young"
+        }
+      },
+      "verdict": "not_young"
+    }
+  },
+  "note": "Youth indicator present: UV: non_constraining; X-ray: not_young (rosat_2rxs Lx<5.5e+28, erass1 Lx<2.7e+28 vs 1e+29 erg/s); association: young; kinematics: not_young (tangential velocity 402.1 km/s, old-population limit 85)",
+  "source_evidence": {
+    "bytes": 1457,
+    "path": "runs/v1150-halo-b6a-generic_outlier/vet_evidence/5195968563310843008/vet_youth.json",
+    "sha256": "b84757a6e1f62b5d78fa613b3e7e5c30e72c34352e768d6adc46ce7eade96bec"
+  },
+  "status": "fail"
+}

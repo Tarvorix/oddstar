@@ -1,0 +1,101 @@
+{
+  "check": "plate_defect",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "early_plates_count": 2,
+    "input_values": {
+      "early_plates_count": 2,
+      "errors": {},
+      "measurement_version": "dss_plate_v2",
+      "plate_images": [
+        {
+          "detected": true,
+          "field_fwhm_median_arcsec": 3.77,
+          "peak_fwhm_arcsec": 4.75,
+          "peak_offset_arcsec": 1.06,
+          "peak_snr": 10.24,
+          "plate_epoch": 1952.394,
+          "plate_id": "0DH1",
+          "snr_at_position": 10.16,
+          "status": "ok",
+          "survey": "poss1_red",
+          "survey_returned": "POSSI-E"
+        },
+        {
+          "detected": false,
+          "field_fwhm_median_arcsec": 3.61,
+          "peak_fwhm_arcsec": null,
+          "peak_offset_arcsec": null,
+          "peak_snr": null,
+          "plate_epoch": 1952.394,
+          "plate_id": "A3Q7",
+          "snr_at_position": 0.4,
+          "status": "ok",
+          "survey": "poss1_blue",
+          "survey_returned": "POSSI-O"
+        },
+        {
+          "detected": false,
+          "field_fwhm_median_arcsec": 3.17,
+          "peak_fwhm_arcsec": null,
+          "peak_offset_arcsec": null,
+          "peak_snr": null,
+          "plate_epoch": 1992.413,
+          "plate_id": "A1OW",
+          "snr_at_position": -1.38,
+          "status": "ok",
+          "survey": "poss2ukstu_red",
+          "survey_returned": "SERC-ER"
+        },
+        {
+          "detected": false,
+          "field_fwhm_median_arcsec": 3.77,
+          "peak_fwhm_arcsec": null,
+          "peak_offset_arcsec": null,
+          "peak_snr": null,
+          "plate_epoch": 1988.144,
+          "plate_id": "06RX",
+          "snr_at_position": 0.72,
+          "status": "ok",
+          "survey": "poss2ukstu_blue",
+          "survey_returned": "SERC-EJ"
+        },
+        {
+          "detected": false,
+          "field_fwhm_median_arcsec": 3.06,
+          "peak_fwhm_arcsec": null,
+          "peak_offset_arcsec": null,
+          "peak_snr": null,
+          "plate_epoch": 2000.238,
+          "plate_id": "A4DO",
+          "snr_at_position": -0.78,
+          "status": "ok",
+          "survey": "poss2ukstu_ir",
+          "survey_returned": "SERC-I"
+        }
+      ]
+    },
+    "live_star": true,
+    "min_required": 2,
+    "missing_inputs": [
+      "plate_images"
+    ],
+    "n_first_epoch_images": 2,
+    "n_first_epoch_seen": 1,
+    "n_later_images": 3,
+    "n_later_seen": 0,
+    "plate_image_first_epoch_before": 1960.0,
+    "plate_image_judge_max_r_mag": 19.5,
+    "plate_image_max_offset_arcsec": 2.0,
+    "plate_image_min_snr": 5.0,
+    "usno_mag_r": 17.5
+  },
+  "note": "The first-epoch plate images disagree: a point of light at the position on 1 of 2 (limits: S/N 5 within 2\"): POSSI-E 1952.4: S/N 10.24 at 1.06\"; POSSI-O 1952.4: no peak; later plates: seen on 0 of 3",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

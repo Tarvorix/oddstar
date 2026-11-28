@@ -1,0 +1,28 @@
+{
+  "check": "cirrus",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "bg_rms_max_mjy": 5.0,
+    "bg_rms_mjy_beam": {
+      "W3": 0.042982239665759085,
+      "W4": 0.24784570396916322
+    },
+    "ebv_max": 0.25,
+    "ebv_sf11_los": 0.1238,
+    "ebv_sfd_los": 0.144,
+    "i100_mjy_sr": 5.249,
+    "stellar_ebv_not_used": null
+  },
+  "note": "line-of-sight SFD E(B-V)=0.1440 (S&F 0.1238, I100=5.249 MJy/sr); Atlas background rms W3=0.04, W4=0.25 mJy/beam within limits (E(B-V) <= 0.25, rms <= 5.0 mJy)",
+  "source_evidence": {
+    "bytes": 494,
+    "path": "runs/v1150-halo-b6a-generic_outlier/vet_evidence/5195968563310843008/vet_cirrus.json",
+    "sha256": "31a6398be6ee1c02647e138c1f26e02c9ac1043f7d093f71c650592cd48c62cc"
+  },
+  "status": "pass"
+}

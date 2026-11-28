@@ -1,0 +1,2569 @@
+{
+  "fusion": {
+    "candidates": [
+      {
+        "combined_fap": 3.2184550000000004e-10,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 9.49235255873893,
+        "source_id": "USNO-B1.0 1101-0181976",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.445560000000002e-07,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.352073523874609,
+        "source_id": "USNO-B1.0 0814-0264230",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 8.075260000000002e-07,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.092843485746397,
+        "source_id": "USNO-B1.0 0927-0295789",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 9.62038000000001e-07,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.016807773217515,
+        "source_id": "USNO-B1.0 1210-0190557",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 9.720280000000001e-07,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.012321224713284,
+        "source_id": "USNO-B1.0 1043-0184770",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 9.926740000000004e-07,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.003193352961225,
+        "source_id": "USNO-B1.0 0818-0757795",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 1.1625999999999853e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.934569681379636,
+        "source_id": "USNO-B1.0 0819-0787685",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 1.756600000000008e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.755327121583888,
+        "source_id": "USNO-B1.0 0938-0040300",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 1.954599999999992e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.7089421055657255,
+        "source_id": "USNO-B1.0 0819-0787681",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 2.119600000000006e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.6737460891577065,
+        "source_id": "USNO-B1.0 1209-0191146",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 2.350600000000007e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.628821268183712,
+        "source_id": "USNO-B1.0 1417-0242681",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 2.971000000000015e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.5270973481963335,
+        "source_id": "USNO-B1.0 1519-0215354",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.0172000000000012e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.5203959009560934,
+        "source_id": "USNO-B1.0 0895-0616815",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.030399999999994e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.518500042676822,
+        "source_id": "USNO-B1.0 1404-0272542",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.037000000000002e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.517555208081735,
+        "source_id": "USNO-B1.0 0995-0231537",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.2350000000000095e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.49012571499528,
+        "source_id": "USNO-B1.0 0986-0207971",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.3009999999999963e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.481354475669689,
+        "source_id": "USNO-B1.0 0682-0353269",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.314199999999989e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.479621287022441,
+        "source_id": "USNO-B1.0 0755-0723194",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.32080000000002e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.4787572796295345,
+        "source_id": "USNO-B1.0 1213-0180507",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.3736000000000146e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.471906411993191,
+        "source_id": "USNO-B1.0 0838-0663446",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.5121999999999966e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.454420761438125,
+        "source_id": "USNO-B1.0 1228-0327740",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.9345999999999965e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.4050994123831195,
+        "source_id": "USNO-B1.0 1290-0297731",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.954399999999997e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.40291940254728,
+        "source_id": "USNO-B1.0 1160-0150885",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.980800000000006e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.400029641325293,
+        "source_id": "USNO-B1.0 1095-0227824",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 3.980800000000006e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.400029641325293,
+        "source_id": "USNO-B1.0 1095-0227825",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.059999999999986e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.391473966422807,
+        "source_id": "USNO-B1.0 1112-0215314",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.1920000000000066e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.377578726024329,
+        "source_id": "USNO-B1.0 1342-0275951",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.264600000000002e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.370121697424822,
+        "source_id": "USNO-B1.0 0999-0187719",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.376799999999998e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.358843298230587,
+        "source_id": "USNO-B1.0 1384-0283653",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.390000000000014e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.357535479757877,
+        "source_id": "USNO-B1.0 1048-0235820",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.3965999999999985e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.356883044431441,
+        "source_id": "USNO-B1.0 0999-0187728",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.4758000000000014e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.349129328050074,
+        "source_id": "USNO-B1.0 1103-0258617",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.607799999999999e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.336506379580807,
+        "source_id": "USNO-B1.0 1106-0220488",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.6275999999999995e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.334644187598517,
+        "source_id": "USNO-B1.0 0971-0024930",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.726600000000003e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.325451149366898,
+        "source_id": "USNO-B1.0 1456-0228355",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.7793999999999976e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.3206266207612485,
+        "source_id": "USNO-B1.0 1008-0210345",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.898200000000002e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.309963486029787,
+        "source_id": "USNO-B1.0 0828-0257224",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 4.944399999999988e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.305886402246563,
+        "source_id": "USNO-B1.0 1425-0259554",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.003800000000014e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.300700057218468,
+        "source_id": "USNO-B1.0 0982-0229723",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.1160000000000106e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.291069464193383,
+        "source_id": "USNO-B1.0 1048-0235838",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.1688000000000045e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.286610271967887,
+        "source_id": "USNO-B1.0 1384-0283662",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.3668000000000124e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.270284588896829,
+        "source_id": "USNO-B1.0 1076-0250456",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.4790000000000084e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.261298699565289,
+        "source_id": "USNO-B1.0 0984-0264560",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.5516000000000036e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.255581832908192,
+        "source_id": "USNO-B1.0 0863-0224812",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.5845999999999966e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.253007928011923,
+        "source_id": "USNO-B1.0 0825-0346545",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.782599999999981e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.237876848125408,
+        "source_id": "USNO-B1.0 1518-0206336",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.789199999999989e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.237381446564481,
+        "source_id": "USNO-B1.0 1219-0231277",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.802400000000005e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.236392335546309,
+        "source_id": "USNO-B1.0 1281-0293217",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.828799999999991e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.23442084610216,
+        "source_id": "USNO-B1.0 1095-0227823",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 5.901400000000009e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.22904494765463,
+        "source_id": "USNO-B1.0 0881-0298471",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.0003999999999895e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.221819797615953,
+        "source_id": "USNO-B1.0 1404-0272544",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.026799999999998e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.219913220401605,
+        "source_id": "USNO-B1.0 1318-0301385",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.059800000000015e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.217541709221456,
+        "source_id": "USNO-B1.0 0982-0229747",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.284200000000007e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.201750001621531,
+        "source_id": "USNO-B1.0 0660-0844689",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.34360000000001e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.197664209560186,
+        "source_id": "USNO-B1.0 1295-0041182",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.436000000000005e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.191383964573007,
+        "source_id": "USNO-B1.0 0913-0547987",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.53500000000001e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.184754408083436,
+        "source_id": "USNO-B1.0 0632-0321881",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.548200000000002e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.183878064512094,
+        "source_id": "USNO-B1.0 1228-0327752",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.548200000000002e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.183878064512094,
+        "source_id": "USNO-B1.0 1228-0327795",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.587800000000004e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "proper_motion",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.181259594112916,
+        "source_id": "USNO-B1.0 0982-0229716",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.594399999999988e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.1808247131643546,
+        "source_id": "USNO-B1.0 1404-0272552",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.680199999999999e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.175210534890304,
+        "source_id": "USNO-B1.0 0771-0288915",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.680199999999999e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.175210534890304,
+        "source_id": "USNO-B1.0 1228-0327784",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 6.693399999999993e-05,
+        "explained_reason": null,
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.1743532206259735,
+        "source_id": "USNO-B1.0 1073-0302075",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 0.005787950544155952,
+        "explained_reason": null,
+        "flagged_channels": [
+          "generic_outlier"
+        ],
+        "open_holes": [],
+        "patterns": [],
+        "rank_score": 2.2374751884189177,
+        "source_id": "3773552979161544320",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 0.00616341581255007,
+        "explained_reason": null,
+        "flagged_channels": [
+          "ir_timedomain"
+        ],
+        "open_holes": [
+          "pipeline_agreement",
+          "sso_crossing"
+        ],
+        "patterns": [
+          "ir_variability_flat_optical: changing warm dust or variable background source"
+        ],
+        "rank_score": 2.210178531765623,
+        "source_id": "3721767905638667904",
+        "tier": "C"
+      },
+      {
+        "combined_fap": 2.617389999999999e-10,
+        "explained_reason": "Explained by 'proper_motion': No Gaia counterpart; paths of 29 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 5.29\" (Gaia DR3 2410927978340051584, at 1980.42) (match radius 3.0\"). Gaia DR3 2410927978340051584, G 12.07 was 1.81\" from the place where 1 first-epoch plate image(s) (1955) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 9.582131561185644,
+        "source_id": "USNO-B1.0 0755-0767623",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 3.7679050000000005e-10,
+        "explained_reason": "Explained by 'proper_motion': No Gaia counterpart; paths of 21 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 9.39\" (Gaia DR3 720628029742955520, at 1949.0) (match radius 3.0\"). Gaia DR3 720628029742955520, G 12.43 was 1.39\" from the place where 2 first-epoch plate image(s) (1950) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 9.423900055586138,
+        "source_id": "USNO-B1.0 1101-0181977",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 9.348985000000003e-10,
+        "explained_reason": "Explained by 'proper_motion': No Gaia counterpart; paths of 138 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 7.72\" (Gaia DR3 6876346480325412992, at 2002.0) (match radius 3.0\"). Gaia DR3 6876346480325412992, G 16.45 was 0.11\" from the place where 1 first-epoch plate image(s) (1954) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 9.029235537023432,
+        "source_id": "USNO-B1.0 0760-0692460",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 4.2078548121903405e-07,
+        "explained_reason": "Explained by 'metallicity': [Fe/H]=-2.0367 dex (subdwarf below -1.0), SIMBAD type=PM* (metal-poor subdwarf locus)",
+        "flagged_channels": [
+          "generic_outlier"
+        ],
+        "open_holes": [
+          "deep_imaging",
+          "moving_object",
+          "second_instrument",
+          "single_frames",
+          "spherex_colours",
+          "wise_quality"
+        ],
+        "patterns": [],
+        "rank_score": 6.375939253491288,
+        "source_id": "5195968563310843008",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 8.668000000000004e-07,
+        "explained_reason": "Explained by 'proper_motion': No Gaia counterpart; paths of 57 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 5.88\" (Gaia DR3 2908548794834648576, at 2002.0) (match radius 3.0\"). Gaia DR3 2908548794834648576, G 20.76 was 0.74\" from the place where 2 first-epoch plate image(s) (1958) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.06208109735222,
+        "source_id": "USNO-B1.0 0629-0087261",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 4.233999999999964e-06,
+        "explained_reason": "Explained by 'proper_motion': No Gaia counterpart; paths of 26 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 5.66\" (Gaia DR3 1635348208572332160, at 2002.0) (match radius 3.0\"). Gaia DR3 1635348208572332160, G 19.22 was 0.25\" from the place where 2 first-epoch plate image(s) (1955) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 5.373249146316611,
+        "source_id": "USNO-B1.0 1560-0163490",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 1.8292000000000027e-05,
+        "explained_reason": "Explained by 'proper_motion': No Gaia counterpart; paths of 217 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 4.85\" (Gaia DR3 6767094465207946880, at 2002.0) (match radius 3.0\"). Gaia DR3 6767094465207946880, G 18.11 was 0.08\" from the place where 2 first-epoch plate image(s) (1950) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.737738807291355,
+        "source_id": "USNO-B1.0 0643-0854544",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 2.1592000000000077e-05,
+        "explained_reason": "Explained by 'proper_motion': No Gaia counterpart; paths of 65 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 4.96\" (Gaia DR3 2984642975233745408, at 1949.0) (match radius 3.0\"). Gaia DR3 2984642975233745408, G 19.24 was 0.31\" from the place where 2 first-epoch plate image(s) (1955) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.665707128451539,
+        "source_id": "USNO-B1.0 0758-0068508",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 4.429599999999992e-05,
+        "explained_reason": "Explained by 'proper_motion': No Gaia counterpart; paths of 45 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 3.02\" (Gaia DR3 3537146773620126976, at 2002.0) (match radius 3.0\"). Pan-STARRS 79661659196449725, r 19.45 is 0.57\" from the place where 2 first-epoch plate image(s) (1954) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.353635489496124,
+        "source_id": "USNO-B1.0 0663-0250141",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 5.7100000000000094e-05,
+        "explained_reason": "Explained by 'proper_motion': No Gaia counterpart; paths of 25 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 22.36\" (Gaia DR3 1185846861337406208, at 1949.0) (match radius 3.0\"). Pan-STARRS 125852214294158438 is 2.36\" from the place where 1 first-epoch plate image(s) (1950) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "plate_defect",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.243363891754151,
+        "source_id": "USNO-B1.0 1048-0235839",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 0.007542475264770646,
+        "explained_reason": "Explained by 'metallicity': [Fe/H]=-1.257 dex (subdwarf below -1.0), SIMBAD type=PM* (metal-poor subdwarf locus)",
+        "flagged_channels": [
+          "generic_outlier"
+        ],
+        "open_holes": [],
+        "patterns": [],
+        "rank_score": 2.1224861054010655,
+        "source_id": "367810867402933248",
+        "tier": "Explained"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 2 event bin(s) above 0.030 coincide with systematics, e.g. sector 60 BTJD 2962.179 (depth 0.039): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.046 mag (reduced chi2 7.22) vs target 0.054 mag, r=0.454; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "1120217016571505664",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 4 event bin(s) above 0.030 coincide with systematics, e.g. sector 51 BTJD 2715.059 (depth 0.033): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.077 mag (reduced chi2 3.14) vs target 0.080 mag, r=0.746; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "1185849713195258368",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'pipeline_agreement': Deepest coincident feature: sector 25 at BTJD 2006.942 (QLP depth 0.023, TESScut depth 0.005, 12 cadences, 2.26 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 3 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.588, -0.736, 0.808); disagreement in sector(s) [25]: s25: deepest QLP bin BTJD 1993.950 (QLP 0.047) not matched by TESScut (-0.001), deepest TESScut bin BTJD 2008.455 (TESScut 0.045) not matched by QLP (-0.174), binned r=-0.74 < 0.50 with a feature above 0.02. Both extractions use the same TESS FFI pixels, so agreement validates the light-curve extraction, not the astrophysical origin of the signal",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing",
+          "systematics_window"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "1196543705025022464",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'pipeline_agreement': Deepest coincident feature: sector 24 at BTJD 1971.059 (QLP depth 0.006, TESScut depth 0.006, 11 cadences, 1.71 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 3 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.477, 0.071, -0.247); disagreement in sector(s) [23, 24]: s23: deepest TESScut bin BTJD 1943.566 (TESScut 0.026) not matched by QLP (0.000), binned r=0.07 < 0.50 with a feature above 0.02; s24: deepest QLP bin BTJD 1972.067 (QLP 0.037) not matched by TESScut (0.001), binned r=-0.25 < 0.50 with a feature above 0.02. Both extractions use the same TESS FFI pixels, so agreement validates the light-curve extraction, not the astrophysical origin of the signal",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing",
+          "systematics_window"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "1490299127103246208",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 5 event bin(s) above 0.030 coincide with systematics, e.g. sector 23 BTJD 1929.315 (depth 0.105): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.065 mag (reduced chi2 10.21) vs target 0.089 mag, r=0.859; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "1612296711073851648",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 8 event bin(s) above 0.030 coincide with systematics, e.g. sector 14 BTJD 1694.764 (depth 0.030): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.252 mag (reduced chi2 1.06) vs target 0.043 mag, r=-0.077; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "2122106442891927040",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 14 event bin(s) above 0.030 coincide with systematics, e.g. sector 97 BTJD 3936.583 (depth 0.064): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.078 mag (reduced chi2 8.67) vs target 0.175 mag, r=0.75; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "2358659291500609920",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 1 event bin(s) above 0.030 coincide with systematics, e.g. sector 97 BTJD 3946.779 (depth 0.084): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.078 mag (reduced chi2 15.29) vs target 0.087 mag, r=0.875; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "2457940312406367744",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 6 event bin(s) above 0.030 coincide with systematics, e.g. sector 70 BTJD 3222.602 (depth 0.081): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.051 mag (reduced chi2 7.6) vs target 0.094 mag, r=0.732; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "32849219845566976",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 2 event bin(s) above 0.030 coincide with systematics, e.g. sector 27 BTJD 2060.169 (depth 0.065): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.037 mag (reduced chi2 15.41) vs target 0.051 mag, r=0.828; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "4620644534229474944",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 10 event bin(s) above 0.030 coincide with systematics, e.g. sector 11 BTJD 1599.431 (depth 0.062): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.055 mag (reduced chi2 25.62) vs target 0.061 mag, r=0.838; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "5548964056986860288",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 9 event bin(s) above 0.030 coincide with systematics, e.g. sector 88 BTJD 3704.219 (depth 0.045): background excursion, centroid jump | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.038 mag (reduced chi2 18.55) vs target 0.047 mag, r=0.654; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "second_survey"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "587181922682629632",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 2 event bin(s) above 0.030 coincide with systematics, e.g. sector 94 BTJD 3868.067 (depth 0.059): background excursion, within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.055 mag (reduced chi2 6.95) vs target 0.087 mag, r=0.72; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "6374939456882827264",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 8 event bin(s) above 0.030 coincide with systematics, e.g. sector 27 BTJD 2047.671 (depth 0.085): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.036 mag (reduced chi2 26.17) vs target 0.032 mag, r=0.862; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "6410922692888655616",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 12 event bin(s) above 0.030 coincide with systematics, e.g. sector 27 BTJD 2046.177 (depth 0.066): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.035 mag (reduced chi2 3.53) vs target 0.066 mag, r=0.62; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "6413941264624999424",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 2 event bin(s) above 0.030 coincide with systematics, e.g. sector 1 BTJD 1343.090 (depth 0.075): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.057 mag (reduced chi2 8.77) vs target 0.071 mag, r=0.398; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "6783871402034502656",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1e-12,
+        "explained_reason": "Failed integrity/artifact check 'pipeline_agreement': Deepest coincident feature: sector 27 at BTJD 2059.928 (QLP depth 0.013, TESScut depth 0.009, 28 cadences, 0.58 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 4 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: -0.148, 0.508, -0.143, 0.192); disagreement in sector(s) [1]: s1: deepest TESScut bin BTJD 1336.573 (TESScut 0.071) not matched by QLP (-0.057), binned r=-0.15 < 0.50 with a feature above 0.02. Both extractions use the same TESS FFI pixels, so agreement validates the light-curve extraction, not the astrophysical origin of the signal",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing",
+          "systematics_window"
+        ],
+        "patterns": [],
+        "rank_score": 12.0,
+        "source_id": "6798705806757884800",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 6.840571898688014e-12,
+        "explained_reason": "Failed integrity/artifact check 'single_frames': 7/13 single frames consistent (53.85%), max/median=1.64",
+        "flagged_channels": [
+          "generic_outlier",
+          "optical_dips"
+        ],
+        "open_holes": [
+          "companion",
+          "deep_imaging",
+          "neighbour_signal",
+          "parameter_agreement",
+          "pipeline_agreement",
+          "second_instrument",
+          "second_survey",
+          "spherex_colours",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 11.16490758803695,
+        "source_id": "1009665142487836032",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.7864294283012655e-10,
+        "explained_reason": "Failed integrity/artifact check 'wise_quality': cc_flags=0000, ext_flg=0, ph_qual=AAAU, w4rchi2=0.94, w4m=13, w4nm=0/13",
+        "flagged_channels": [
+          "generic_outlier",
+          "optical_dips"
+        ],
+        "open_holes": [
+          "companion",
+          "deep_imaging",
+          "moving_object",
+          "parameter_agreement",
+          "pipeline_agreement",
+          "second_instrument",
+          "second_survey",
+          "spherex_colours",
+          "sso_crossing",
+          "youth"
+        ],
+        "patterns": [],
+        "rank_score": 9.55495195181376,
+        "source_id": "6547228908864004864",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 5.249754999999998e-10,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1953.1: S/N 42.4 at 4.33\"; POSSI-O 1953.1: S/N 65.7 at 4.14\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 9.27986096414278,
+        "source_id": "USNO-B1.0 1624-0072469",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 6.559569881742609e-10,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 3 event bin(s) above 0.030 coincide with systematics, e.g. sector 29 BTJD 2110.370 (depth 0.033): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.074 mag (reduced chi2 11.33) vs target 0.068 mag, r=0.476; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "pipeline_agreement",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 9.183124636860605,
+        "source_id": "2330941664220332032",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 8.951097633020996e-10,
+        "explained_reason": "Failed integrity/artifact check 'pipeline_agreement': Deepest coincident feature: sector 92 at BTJD 3828.092 (QLP depth 0.029, TESScut depth 0.001, 108 cadences, 0.45 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 2 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.406, 0.127); disagreement in sector(s) [42, 92]: s42: deepest QLP bin BTJD 2468.821 (QLP 0.051) not matched by TESScut (0.001), binned r=0.41 < 0.50 with a feature above 0.02; s92: deepest QLP bin BTJD 3822.827 (QLP 0.121) not matched by TESScut (-0.001), binned r=0.13 < 0.50 with a feature above 0.02. Both extractions use the same TESS FFI pixels, so agreement validates the light-curve extraction, not the astrophysical origin of the signal",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "neighbour_signal",
+          "second_survey",
+          "sso_crossing",
+          "systematics_window"
+        ],
+        "patterns": [],
+        "rank_score": 9.048123705830967,
+        "source_id": "2637475236777910528",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1.9513900000000067e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.5: S/N 6.34 at 6.87\"; POSSI-O 1950.5: S/N 5.82 at 6.12\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.709655924905125,
+        "source_id": "USNO-B1.0 0708-0314472",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.9404000000000085e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.4: no peak; POSSI-O 1950.4: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.531593585922435,
+        "source_id": "USNO-B1.0 1086-0264625",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 3.213459999999999e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.3: S/N 70.89 at 7.24\"; POSSI-O 1950.3: S/N 97.19 at 6.94\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.493027101662215,
+        "source_id": "USNO-B1.0 1275-0294916",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 4.818519999999997e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.6: no peak; POSSI-O 1954.6: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.317086334071063,
+        "source_id": "USNO-B1.0 0740-0813574",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 5.204800000000008e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1955.2: no peak; POSSI-O 1955.2: S/N 4.36 at 6.83\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.283595954062221,
+        "source_id": "USNO-B1.0 0680-0312244",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 5.918077034297864e-07,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 2 event bin(s) above 0.030 coincide with systematics, e.g. sector 50 BTJD 2677.927 (depth 0.050): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.085 mag (reduced chi2 8.93) vs target 0.207 mag, r=0.094; target W2 variation is not shared by field stars in the same frames",
+        "flagged_channels": [
+          "ir_timedomain"
+        ],
+        "open_holes": [
+          "pipeline_agreement",
+          "sso_crossing"
+        ],
+        "patterns": [
+          "ir_variability_flat_optical: changing warm dust or variable background source"
+        ],
+        "rank_score": 6.227819386023521,
+        "source_id": "1238863009925960448",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 6.440230000000003e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1956.0: no peak; POSSI-O 1956.0: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.191098622399943,
+        "source_id": "USNO-B1.0 0744-0221051",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 6.746589999999999e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.5: no peak; POSSI-O 1950.5: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.170915681744509,
+        "source_id": "USNO-B1.0 0708-0314477",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 7.189480000000008e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.9: no peak; POSSI-O 1954.9: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.143302520089636,
+        "source_id": "USNO-B1.0 0971-0024929",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 7.615719999999996e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.5: S/N 120.35 at 7.86\"; POSSI-O 1954.5: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.118289031625989,
+        "source_id": "USNO-B1.0 1471-0299264",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 8.098569999999994e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 3 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1955.3: S/N 10.12 at 4.12\"; POSSI-O 1955.3: S/N 3.84 at 1.72\"; POSSII-N 1952.6: no peak; later plates: seen on 0 of 2. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.091591659631952,
+        "source_id": "USNO-B1.0 1100-0196655",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 8.328340000000003e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.5: no peak; POSSI-O 1954.5: S/N 6.05 at 4.69\"; later plates: seen on 3 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.079441553297023,
+        "source_id": "USNO-B1.0 1409-0277928",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 8.378290000000005e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.5: no peak; POSSI-O 1950.5: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.076844611363193,
+        "source_id": "USNO-B1.0 0708-0314478",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 8.598070000000002e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1951.7: no peak; POSSI-O 1951.7: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.065599023456046,
+        "source_id": "USNO-B1.0 0695-0016167",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 9.134200000000007e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.7: no peak; POSSI-O 1954.7: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.0393294834291,
+        "source_id": "USNO-B1.0 0640-0890766",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 9.264069999999999e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1952.1: S/N 30.62 at 6.59\"; POSSI-O 1952.1: S/N 10.84 at 6.09\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.033198172042926,
+        "source_id": "USNO-B1.0 0918-0260598",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 9.500500000000004e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.2: no peak; POSSI-O 1950.2: S/N 3.26 at 1.3\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.022253537708336,
+        "source_id": "USNO-B1.0 1044-0177627",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 9.543789999999998e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.5: no peak; POSSI-O 1950.5: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.020279125377592,
+        "source_id": "USNO-B1.0 0708-0314516",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 9.547120000000003e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1953.2: no peak; POSSI-O 1953.2: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.020127618651154,
+        "source_id": "USNO-B1.0 1476-0243199",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 9.730270000000002e-07,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 3 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1955.3: S/N 85.04 at 6.68\"; POSSI-O 1955.3: no peak; POSSII-N 1952.6: no peak; later plates: seen on 2 of 2. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 6.011875108561739,
+        "source_id": "USNO-B1.0 0882-0244407",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1.2639999999998508e-06,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1956.3: no peak; POSSI-O 1956.3: S/N 3.98 at 7.26\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 5.898252926053685,
+        "source_id": "USNO-B1.0 0741-0292178",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 4.959999999999913e-06,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.3: S/N 104.56 at 7.27\"; POSSI-O 1950.3: S/N 60.93 at 5.38\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 5.30451832350981,
+        "source_id": "USNO-B1.0 1062-0237970",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 5.395019187655403e-06,
+        "explained_reason": "Failed integrity/artifact check 'wise_quality': cc_flags=0000, ext_flg=0, ph_qual=AABB, w4rchi2=1.01, w4m=13, w4nm=1/13",
+        "flagged_channels": [
+          "ir_excess"
+        ],
+        "open_holes": [
+          "binary",
+          "deep_imaging",
+          "moving_object",
+          "second_instrument",
+          "spherex_colours"
+        ],
+        "patterns": [],
+        "rank_score": 5.268007006388292,
+        "source_id": "694975259532370048",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 6.939999999999989e-06,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1958.0: S/N 5.49 at 4.12\"; POSSI-O 1958.0: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 5.158640529545146,
+        "source_id": "USNO-B1.0 0629-0087245",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 9.05199999999999e-06,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1952.4: no peak; POSSI-O 1952.4: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 5.043255454717309,
+        "source_id": "USNO-B1.0 0814-0264226",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1.3605999999999929e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1955.6: no peak; POSSI-O 1955.6: no peak; later plates: seen on 1 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.866269533375454,
+        "source_id": "USNO-B1.0 1290-0297751",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1.571799999999993e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.9: no peak; POSSI-O 1954.9: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.803602715562659,
+        "source_id": "USNO-B1.0 1011-0006279",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1.578400000000001e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1953.2: no peak; POSSI-O 1953.2: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.801782927755865,
+        "source_id": "USNO-B1.0 1380-0259909",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1.6839999999999896e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.4: no peak; POSSI-O 1950.4: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.773657912836372,
+        "source_id": "USNO-B1.0 1385-0238988",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 1.8490000000000035e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.5: no peak; POSSI-O 1950.5: S/N 3.64 at 2.73\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.733063088840826,
+        "source_id": "USNO-B1.0 0676-1051188",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.027199999999987e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1955.4: no peak; POSSI-O 1955.4: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.693103402460637,
+        "source_id": "USNO-B1.0 0890-0230531",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.0733999999999964e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.7: S/N 83.1 at 4.75\"; POSSI-O 1954.7: S/N 100.16 at 4.69\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.683316905800554,
+        "source_id": "USNO-B1.0 0648-0022739",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.185599999999993e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1953.8: no peak; POSSI-O 1953.8: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.660429317998563,
+        "source_id": "USNO-B1.0 0778-0809761",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.6938000000000043e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.5: S/N 98.51 at 6.08\"; POSSI-O 1950.5: S/N 58.82 at 5.25\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.569634651419529,
+        "source_id": "USNO-B1.0 0708-0314466",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.6938000000000043e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1952.6: no peak; POSSI-O 1952.6: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.569634651419529,
+        "source_id": "USNO-B1.0 1335-0232673",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.7004000000000126e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.3: no peak; POSSI-O 1950.3: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.5685719006832155,
+        "source_id": "USNO-B1.0 1281-0293228",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.8389999999999943e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1953.2: S/N 69.01 at 5.95\"; POSSI-O 1953.2: S/N 59.84 at 7.42\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.5468346074741435,
+        "source_id": "USNO-B1.0 1309-0198616",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.937999999999998e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.5: no peak; POSSI-O 1950.5: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.531948208545763,
+        "source_id": "USNO-B1.0 0997-0274924",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 2.990799999999992e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.5: no peak; POSSI-O 1954.5: no peak; later plates: seen on 1 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.524212628025359,
+        "source_id": "USNO-B1.0 1409-0277925",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 3.5121999999999966e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1950.2: S/N 22.91 at 3.68\"; POSSI-O 1950.2: S/N 13.73 at 3.52\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.454420761438125,
+        "source_id": "USNO-B1.0 1101-0181967",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 3.598000000000007e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1955.8: no peak; POSSI-O 1955.8: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.443938840990467,
+        "source_id": "USNO-B1.0 1114-0038857",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 3.6573999999999864e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.6: no peak; POSSI-O 1954.6: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.436827539445143,
+        "source_id": "USNO-B1.0 0858-0586713",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 3.769600000000006e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.9: S/N 7.69 at 4.79\"; POSSI-O 1954.9: S/N 10.45 at 5.24\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.4237047312290105,
+        "source_id": "USNO-B1.0 0895-0026763",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 3.93460000000002e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1956.0: no peak; POSSI-O 1956.0: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.405099412383117,
+        "source_id": "USNO-B1.0 0744-0221053",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 4.343800000000005e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1954.4: no peak; POSSI-O 1954.4: S/N 165.36 at 5.53\"; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.362130179021409,
+        "source_id": "USNO-B1.0 0928-0339697",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 4.449399999999993e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1951.7: no peak; POSSI-O 1951.7: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.351698549526415,
+        "source_id": "USNO-B1.0 0898-0018082",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 5.51860000000001e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1956.0: no peak; POSSI-O 1956.0: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.258171083392305,
+        "source_id": "USNO-B1.0 0744-0221045",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 5.7826000000000046e-05,
+        "explained_reason": "Failed integrity/artifact check 'plate_defect': Catalogued on 2 first-epoch plates, but none of the 2 first-epoch plate images shows a point of light at the position (limits: S/N 5 within 2\"): POSSI-E 1956.0: no peak; POSSI-O 1956.0: no peak; later plates: seen on 0 of 3. A catalogue entry the plates do not hold",
+        "flagged_channels": [
+          "vanishing"
+        ],
+        "open_holes": [
+          "blend_split",
+          "known_variable",
+          "sso_plate"
+        ],
+        "patterns": [],
+        "rank_score": 4.237876848125406,
+        "source_id": "USNO-B1.0 0744-0221076",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 9.67631571463103e-05,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 41 event bin(s) above 0.030 coincide with systematics, e.g. sector 1 BTJD 1349.812 (depth 0.048): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.045 mag (reduced chi2 21.76) vs target 0.069 mag, r=0.73; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 4.014289970107052,
+        "source_id": "5497786635437237760",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 0.005471517168340026,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 42 event bin(s) above 0.030 coincide with systematics, e.g. sector 13 BTJD 1667.211 (depth 0.192): within 0.50 d of a segment edge | NEOWISE: 3 comparison stars on the target visit grid, ensemble W2 amplitude 0.027 mag (reduced chi2 618.24) vs target 0.083 mag, r=0.322; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "pipeline_agreement",
+          "second_survey",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 2.2618922337253293,
+        "source_id": "6345324587928571648",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 0.005846792500774448,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: no sectors loaded (status=no_coverage; s3: no QLP light curve; s70: no QLP light curve) | NEOWISE: 8 comparison stars on the target visit grid, ensemble W2 amplitude 0.086 mag (reduced chi2 29.07) vs target 0.121 mag, r=0.876; scan/zero-point systematic: target variation correlates with the field ensemble (r >= 0.70) and ensemble varies by >= 0.50 x the target amplitude",
+        "flagged_channels": [
+          "ir_timedomain"
+        ],
+        "open_holes": [
+          "pipeline_agreement",
+          "sso_crossing"
+        ],
+        "patterns": [
+          "ir_variability_flat_optical: changing warm dust or variable background source"
+        ],
+        "rank_score": 2.2330823187448465,
+        "source_id": "2425019456801507200",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 0.006501765164914706,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: no sectors loaded (status=no_coverage; s51: no QLP light curve) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.071 mag (reduced chi2 15.23) vs target 0.139 mag, r=0.76; scan/zero-point systematic: target variation correlates with the field ensemble (r >= 0.70) and ensemble varies by >= 0.50 x the target amplitude",
+        "flagged_channels": [
+          "ir_timedomain"
+        ],
+        "open_holes": [
+          "pipeline_agreement",
+          "sso_crossing"
+        ],
+        "patterns": [
+          "ir_variability_flat_optical: changing warm dust or variable background source"
+        ],
+        "rank_score": 2.186968720694015,
+        "source_id": "1167441831257835392",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 0.006780316134692629,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 0 event bin(s) above 0.030 in 1 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.066 mag (reduced chi2 6.92) vs target 0.120 mag, r=0.822; scan/zero-point systematic: target variation correlates with the field ensemble (r >= 0.70) and ensemble varies by >= 0.50 x the target amplitude",
+        "flagged_channels": [
+          "ir_timedomain"
+        ],
+        "open_holes": [],
+        "patterns": [
+          "ir_variability_flat_optical: changing warm dust or variable background source"
+        ],
+        "rank_score": 2.168750056523531,
+        "source_id": "6240846179859506944",
+        "tier": "Rejected"
+      },
+      {
+        "combined_fap": 0.008762329120735154,
+        "explained_reason": "Failed integrity/artifact check 'systematics_window': TESS: 5 event bin(s) above 0.030 coincide with systematics, e.g. sector 46 BTJD 2553.476 (depth 0.188): within 0.50 d of a segment edge | NEOWISE: 8 comparison stars on the target visit grid, ensemble W2 amplitude 0.068 mag (reduced chi2 41.88) vs target 0.107 mag, r=0.271; target W2 shows no significant variation to attribute",
+        "flagged_channels": [
+          "optical_dips"
+        ],
+        "open_holes": [
+          "pipeline_agreement",
+          "sso_crossing"
+        ],
+        "patterns": [],
+        "rank_score": 2.057380438371409,
+        "source_id": "3675137235252376960",
+        "tier": "Rejected"
+      }
+    ],
+    "config_hash": "19e3c9ace4ff",
+    "consistent_with_noise": false,
+    "expected_false_positives": 0.0,
+    "fusion_payload_sha256": "26f6dd09c032a22fc94fd5e558a4c3f24e8620c9d001bd0ceb439ba12273cf73",
+    "git_commit": "e13dbf447c3fff00daea8089427d70298b77fbfc",
+    "input_run_ids": [
+      "v1150-halo-b6a-underluminous",
+      "v1150-halo-b6a-ir_excess",
+      "v1150-halo-b6a-ir_timedomain",
+      "v1150-halo-b6a-vanishing",
+      "v1150-halo-b6a-generic_outlier",
+      "v1150-halo-b6a-radio_narrowband",
+      "v1150-halo-b6a-spectral_lines",
+      "v1150-halo-b6a-optical_dips"
+    ],
+    "n_stars_total": 3030,
+    "n_trials_total": 24240,
+    "tier_counts": {
+      "C": 66,
+      "Explained": 11,
+      "Rejected": 76
+    },
+    "timestamp_utc": "2026-11-28T00:40:03.251445+00:00"
+  },
+  "record_version": 1,
+  "run_id": "v1150-halo-b6a-fusion"
+}

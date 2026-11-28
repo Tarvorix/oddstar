@@ -1,0 +1,24 @@
+{
+  "check": "metallicity",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "feh": -1.257,
+    "feh_subdwarf_max": -1.0,
+    "is_subdwarf": true,
+    "simbad_entry": true,
+    "simbad_query_status": "ok",
+    "simbad_type": "PM*"
+  },
+  "note": "[Fe/H]=-1.257 dex (subdwarf below -1.0), SIMBAD type=PM* (metal-poor subdwarf locus)",
+  "source_evidence": {
+    "bytes": 324,
+    "path": "runs/v1150-halo-b6a-generic_outlier/vet_evidence/367810867402933248/vet_metallicity.json",
+    "sha256": "0bb1290e41cb229bd4db9cb49e186768503945a9fabdbf26fc644fe3f668520e"
+  },
+  "status": "fail"
+}

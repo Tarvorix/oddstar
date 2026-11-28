@@ -1,0 +1,17 @@
+{
+  "check": "single_frames",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "query_status": {
+      "wise_l1b": "no_coverage"
+    }
+  },
+  "note": "No 2010 single-exposure WISE frames available [queries: wise_l1b=no_coverage]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

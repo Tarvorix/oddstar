@@ -1,0 +1,44 @@
+{
+  "check": "chance_alignment",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "annulus_arcsec": [
+      15.0,
+      300.0
+    ],
+    "bands": {
+      "W3": {
+        "area_arcsec2": 282036.4804760237,
+        "chance_alignment_prob": 0.0023033860107776194,
+        "chance_alignment_prob_95up": 0.002997353892735033,
+        "density_per_arcsec2": 0.00014182562458759819,
+        "evaluated": true,
+        "excess_mjy": 0.5496266880530616,
+        "flux_cut_mjy": 0.2748133440265308,
+        "n_sources": 40,
+        "radius_arcsec": 2.275,
+        "radius_basis": "max(k*sigma_centroid, frac*beam) from image centroid"
+      },
+      "W4": {
+        "evaluated": false,
+        "reason": "no positive excess estimate"
+      }
+    },
+    "chance_alignment_prob": 0.0023033860107776194,
+    "min_snr": 3.0,
+    "n_rows_in_cone": 490,
+    "p_max": 0.01
+  },
+  "note": "Measured AllWISE density: W3: 40 src >= 0.27 mJy in 282036 arcsec2 (n=1.42e-04/arcsec2), r=2.27\" -> P=0.0023 (limit P <= 0.01)",
+  "source_evidence": {
+    "bytes": 992,
+    "path": "runs/v1150-halo-b6a-generic_outlier/vet_evidence/5195968563310843008/vet_chance_alignment.json",
+    "sha256": "402bde83307ae013d04a7032470872e584fbf9f68820e0f075e0cfc70c309699"
+  },
+  "status": "pass"
+}

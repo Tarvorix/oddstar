@@ -1,0 +1,80 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [
+        {
+          "band": "G",
+          "catalogue": "Gaia DR3",
+          "id": "1635348208572332160",
+          "mag": 19.217197,
+          "pm_mas_yr": 11.1,
+          "sep_arcsec": 0.25
+        },
+        {
+          "band": "r",
+          "catalogue": "Pan-STARRS",
+          "id": "187262529629250278",
+          "mag": 19.205699920654297,
+          "n_detections": 50,
+          "sep_arcsec": 0.88
+        }
+      ],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "n_gaia_in_cone": 1,
+      "n_ps1_in_cone": 1,
+      "note": "Gaia DR3 1635348208572332160, G 19.22 was 0.25\" from the place where 2 first-epoch plate image(s) (1955) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+      "place": {
+        "east_arcsec": 0.15,
+        "epoch": 1955.3,
+        "n_images": 2,
+        "north_arcsec": -0.64,
+        "of_position": [
+          252.9633474,
+          66.0496617
+        ]
+      },
+      "verdict": true
+    },
+    "input_values": {
+      "dec_deg": 66.05567,
+      "nearest_gaia_track": {
+        "epoch": 2002.0,
+        "g_mag": 19.217197,
+        "n_gaia_stars": 26,
+        "plate_epoch": 1966.3,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 5.66,
+        "source_id": "1635348208572332160"
+      },
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 252.963898,
+      "usno_dec_deg": 66.05567,
+      "usno_epoch": 2000.0,
+      "usno_ra_deg": 252.963898
+    },
+    "match_radius_arcsec": 3.0,
+    "n_gaia_stars": 26,
+    "nearest_track_sep_arcsec": 5.66
+  },
+  "note": "No Gaia counterpart; paths of 26 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 5.66\" (Gaia DR3 1635348208572332160, at 2002.0) (match radius 3.0\"). Gaia DR3 1635348208572332160, G 19.22 was 0.25\" from the place where 2 first-epoch plate image(s) (1955) show the source: the object the plates recorded is still there, and it is the catalogue position that is off",
+  "source_evidence": {
+    "bytes": 2210,
+    "path": "runs/v1150-halo-b6a-vanishing/vet_evidence/USNO-B1.0 1560-0163490/vet_proper_motion.json",
+    "sha256": "1a2b2a390694fae10c5a65a9899144400f01d06d11f4dd764346eeb25a24ef57"
+  },
+  "status": "fail"
+}

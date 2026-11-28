@@ -1,0 +1,13 @@
+{
+  "check": "pipeline_agreement",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {},
+  "note": "Independent second light-curve extraction missing (status=no_coverage; s23: no QLP light curve; s50: no QLP light curve)",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

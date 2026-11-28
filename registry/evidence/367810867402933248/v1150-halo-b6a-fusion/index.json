@@ -1,0 +1,79 @@
+{
+  "config_hash": "19e3c9ace4ff",
+  "config_hash_full": "19e3c9ace4ffeeead943262bab5187f962689ddee79c93b3afb402217739a70a",
+  "files": [
+    {
+      "bytes": 2039,
+      "channel": "generic_outlier",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_generic_outlier.json",
+      "sha256": "3a366737e287415ceacc497458e5c7838c73080f2ccee49104fd7c6a9ded9545"
+    },
+    {
+      "bytes": 620,
+      "channel": null,
+      "check": "evolved",
+      "kind": "vetting",
+      "path": "vet_evolved.json",
+      "sha256": "99de87d95a346b56569f13a83c97ffd524ab83467bc84cfac7e7fae3eb6b472f"
+    },
+    {
+      "bytes": 2050,
+      "channel": null,
+      "check": "known_variable",
+      "kind": "vetting",
+      "path": "vet_known_variable.json",
+      "sha256": "048525a95c8dd4a908294736fdd5f3e58f6d11ccc00b3a2880d8b3921fe21fe6"
+    },
+    {
+      "bytes": 654,
+      "channel": null,
+      "check": "metallicity",
+      "kind": "vetting",
+      "path": "vet_metallicity.json",
+      "sha256": "e8a6be0ca16f55cf633cdd6852935315794e5361a9ee07d55fa1cf9854a5d3e3"
+    },
+    {
+      "bytes": 702,
+      "channel": null,
+      "check": "xmatch_integrity",
+      "kind": "vetting",
+      "path": "vet_xmatch_integrity.json",
+      "sha256": "f9a25d75b3ed2ab547207d32972bb07b6fe8d7a42ff9f1406ecf3213fd287aaf"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier"
+  ],
+  "git_commit": "e13dbf447c3fff00daea8089427d70298b77fbfc",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1150-halo-b6a-fusion",
+  "scope": "full",
+  "source_id": "367810867402933248",
+  "tier": "Explained",
+  "timestamp_utc": "2026-11-28T00:40:05.285969+00:00",
+  "vetting": [
+    {
+      "check": "evolved",
+      "evidence": "vet_evolved.json",
+      "status": "pass"
+    },
+    {
+      "check": "known_variable",
+      "evidence": "vet_known_variable.json",
+      "status": "pass"
+    },
+    {
+      "check": "metallicity",
+      "evidence": "vet_metallicity.json",
+      "status": "fail"
+    },
+    {
+      "check": "xmatch_integrity",
+      "evidence": "vet_xmatch_integrity.json",
+      "status": "pass"
+    }
+  ]
+}

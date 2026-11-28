@@ -1,0 +1,24 @@
+{
+  "check": "wise_quality",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "cc_flags": "0000",
+    "ext_flg": 0,
+    "low_w4_frame_detection_fraction": false,
+    "ph_qual": "AAAB",
+    "query_status": {
+      "allwise_coadd": "no_coverage"
+    },
+    "w4m": null,
+    "w4nm": null,
+    "w4rchi2": null
+  },
+  "note": "cc_flags=0000, ext_flg=0, ph_qual=AAAB, w4rchi2=n/a, w4m=n/a; W4 profile-fit chi2/frame count not available [queries: allwise_coadd=no_coverage]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

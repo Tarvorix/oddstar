@@ -1,0 +1,22 @@
+{
+  "check": "binary",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "nss_flag": 0,
+    "ruwe": 0.9351603,
+    "rv_faint_unconstrained": false,
+    "rv_scatter_kms": 2.167328
+  },
+  "note": "RUWE=0.94, NSS=0, RV scatter=2.17 km/s",
+  "source_evidence": {
+    "bytes": 225,
+    "path": "runs/v1150-halo-b6a-generic_outlier/vet_evidence/5195968563310843008/vet_binary.json",
+    "sha256": "f8212ba9ee9baa59b67609bc4bfb465a56b4cc036406ed8b1c9af1f176cee9a1"
+  },
+  "status": "pass"
+}

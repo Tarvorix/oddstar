@@ -1,0 +1,13 @@
+{
+  "check": "sso_crossing",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {},
+  "note": "No TESS light curve loaded, so no event time to test (status=no_coverage; s23: no QLP light curve; s50: no QLP light curve)",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

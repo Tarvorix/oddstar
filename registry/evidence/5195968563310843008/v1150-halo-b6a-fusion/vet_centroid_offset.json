@@ -1,0 +1,39 @@
+{
+  "check": "centroid_offset",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "bands": {
+      "W3": {
+        "beam_fraction": 0.0753872237949639,
+        "k_sigma_arcsec": 0.09960349039577701,
+        "limit_arcsec": 2.275,
+        "offset_arcsec": 0.4900169546672654,
+        "offset_sigma_arcsec": 0.033201163465259004,
+        "verdict": "pass"
+      },
+      "W4": {
+        "beam_fraction": 0.1398078737806351,
+        "k_sigma_arcsec": 2.7690767051855487,
+        "limit_arcsec": 4.199999999999999,
+        "offset_arcsec": 1.6776944853676214,
+        "offset_sigma_arcsec": 0.9230255683951829,
+        "verdict": "pass"
+      }
+    },
+    "catalogue_offset_arcsec": 0.2626646355607138,
+    "limit_fraction": 0.35,
+    "source": "W3/W4 Atlas image centroids"
+  },
+  "note": "W4 image centroid consistent with the propagated Gaia position: W3 offset=0.49\"+/-0.03\" (limit 2.27\", pass); W4 offset=1.68\"+/-0.92\" (limit 4.20\", pass)",
+  "source_evidence": {
+    "bytes": 937,
+    "path": "runs/v1150-halo-b6a-generic_outlier/vet_evidence/5195968563310843008/vet_centroid_offset.json",
+    "sha256": "aeb154d7f178b6130291b83890879fb6a302956726e6a38d160d952ff27afc79"
+  },
+  "status": "pass"
+}

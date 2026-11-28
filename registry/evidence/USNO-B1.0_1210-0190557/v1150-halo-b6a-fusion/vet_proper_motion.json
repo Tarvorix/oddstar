@@ -1,0 +1,125 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "note": "No first-epoch plate image shows the source, so there is no measured place to compare at",
+      "place": null,
+      "verdict": false
+    },
+    "input_values": {
+      "dec_deg": 31.006673,
+      "nearest_gaia_track": {
+        "epoch": 2002.0,
+        "g_mag": 20.833803,
+        "n_gaia_stars": 13,
+        "plate_epoch": 1971.4,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 12.38,
+        "source_id": "4024258569645625984"
+      },
+      "plate_neighbours": [
+        {
+          "dmag": 1.41,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "could_be_the_source_moved",
+          "n_detections": 60,
+          "objID": "145201738340009925",
+          "r_mag": 20.345800399780273,
+          "sep_arcsec": 5.53,
+          "track": {
+            "kind": "open",
+            "later": [],
+            "max_residual_arcsec": 1.0,
+            "min_images": 2,
+            "n_first_epoch": 0,
+            "why": "no first-epoch image shows the source"
+          }
+        },
+        {
+          "dmag": 2.57,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 46,
+          "objID": "145201738339587125",
+          "r_mag": 21.5093994140625,
+          "sep_arcsec": 6.63,
+          "track": null
+        }
+      ],
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 173.835489,
+      "usno_dec_deg": 31.006673,
+      "usno_epoch": 1971.4,
+      "usno_ra_deg": 173.835489
+    },
+    "live_star": true,
+    "match_radius_arcsec": 3.0,
+    "missing_inputs": [
+      "plate_neighbours"
+    ],
+    "moved_star_test": {
+      "missing": [
+        "plate_neighbours"
+      ],
+      "n_objects_in_radius": 2,
+      "neighbours": [
+        {
+          "dmag": 1.41,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "could_be_the_source_moved",
+          "n_detections": 60,
+          "objID": "145201738340009925",
+          "r_mag": 20.345800399780273,
+          "sep_arcsec": 5.53,
+          "track": {
+            "kind": "open",
+            "later": [],
+            "max_residual_arcsec": 1.0,
+            "min_images": 2,
+            "n_first_epoch": 0,
+            "why": "no first-epoch image shows the source"
+          }
+        },
+        {
+          "dmag": 2.57,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 46,
+          "objID": "145201738339587125",
+          "r_mag": 21.5093994140625,
+          "sep_arcsec": 6.63,
+          "track": null
+        }
+      ],
+      "note": "Pan-STARRS object 145201738340009925 lies 5.53\" from the plate position, is +1.41 mag from the plate magnitude, and no first-epoch plate shows it where it is now (0 of 1 images): it may be the plate source, moved; later plates: no first-epoch image shows the source",
+      "plate_moved_max_dmag": 1.5,
+      "source_first_epoch_images": 1,
+      "source_first_epoch_seen": 0,
+      "verdict": null
+    },
+    "n_gaia_stars": 13,
+    "nearest_track_sep_arcsec": 12.38
+  },
+  "note": "No Gaia counterpart; paths of 13 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 12.38\" (Gaia DR3 4024258569645625984, at 2002.0) (match radius 3.0\"). Not settled for a star too faint for Gaia: Pan-STARRS object 145201738340009925 lies 5.53\" from the plate position, is +1.41 mag from the plate magnitude, and no first-epoch plate shows it where it is now (0 of 1 images): it may be the plate source, moved; later plates: no first-epoch image shows the source",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

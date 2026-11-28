@@ -1,0 +1,143 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 3.14,
+        "ensemble_w2_amp_mag": 0.077,
+        "n_comparison_stars": 10,
+        "n_visits": 22,
+        "target_ensemble_pearson_r": 0.746,
+        "target_variation": {
+          "active": false,
+          "chi2_w1": 0.31,
+          "chi2_w2": 0.79,
+          "jump_snr": 1.47,
+          "n_visits": 22,
+          "slope_snr": 2.5,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.0799
+      },
+      "status": "pass"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_gap": null,
+    "signals": [
+      "optical_dips"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 2703.0662,
+            "depth_qlp_detrended": 0.0057,
+            "depth_qlp_vs_interior": 0.0489,
+            "depth_tesscut_detrended": -0.0005,
+            "depth_tesscut_vs_interior": 0.0231,
+            "edge_distance_days": 1.418,
+            "sector": 51
+          },
+          {
+            "btjd": 2703.3011,
+            "depth_qlp_detrended": 0.0092,
+            "depth_qlp_vs_interior": 0.0607,
+            "depth_tesscut_detrended": 0.0029,
+            "depth_tesscut_vs_interior": 0.0313,
+            "edge_distance_days": 1.183,
+            "sector": 51
+          },
+          {
+            "btjd": 2703.5451,
+            "depth_qlp_detrended": 0.0026,
+            "depth_qlp_vs_interior": 0.0566,
+            "depth_tesscut_detrended": 0.001,
+            "depth_tesscut_vs_interior": 0.0306,
+            "edge_distance_days": 0.939,
+            "sector": 51
+          }
+        ],
+        "length": 13,
+        "n_scalars": 91,
+        "sha256": "5d9f62c351bc4e41c83c50c45bbecec710e91286ae5540fc682eac4f596e6a6f",
+        "shape": [
+          13
+        ]
+      },
+      "edge_blocked": false,
+      "events": {
+        "_reduced": "array",
+        "head": [
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": 1.550979,
+            "bkg_excess_sigma": 1.23,
+            "bkg_flag": false,
+            "btjd": 2699.2929,
+            "centroid_jump_px": 0.0191,
+            "centroid_jump_sigma": 3.17,
+            "deepest_coincident": true,
+            "depth": 0.005,
+            "edge_distance_days": 0.375,
+            "edge_flag": true,
+            "jump_flag": false,
+            "sector": 51
+          },
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": 0.586321,
+            "bkg_excess_sigma": 0.47,
+            "bkg_flag": false,
+            "btjd": 2715.0585,
+            "centroid_jump_px": 0.0118,
+            "centroid_jump_sigma": 1.34,
+            "deepest_coincident": false,
+            "depth": 0.0332,
+            "edge_distance_days": 0.106,
+            "edge_flag": true,
+            "jump_flag": false,
+            "sector": 51
+          },
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": 0.413826,
+            "bkg_excess_sigma": 0.33,
+            "bkg_flag": false,
+            "btjd": 2715.284,
+            "centroid_jump_px": 0.0128,
+            "centroid_jump_sigma": 1.59,
+            "deepest_coincident": false,
+            "depth": 0.0302,
+            "edge_distance_days": 0.331,
+            "edge_flag": true,
+            "jump_flag": false,
+            "sector": 51
+          }
+        ],
+        "length": 8,
+        "n_scalars": 104,
+        "sha256": "f72b04335a17731cd92f37162c89ed870562c3c605d1c571ebb677c8dc00ccd4",
+        "shape": [
+          8
+        ]
+      },
+      "n_sectors": 1,
+      "status": "fail"
+    }
+  },
+  "note": "TESS: 4 event bin(s) above 0.030 coincide with systematics, e.g. sector 51 BTJD 2715.059 (depth 0.033): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.077 mag (reduced chi2 3.14) vs target 0.080 mag, r=0.746; target W2 shows no significant variation to attribute",
+  "source_evidence": {
+    "bytes": 8637,
+    "path": "runs/v1150-halo-b6a-optical_dips/vet_evidence/1185849713195258368/vet_systematics_window.json",
+    "sha256": "8226ef66b941d76c833901ea5e8cea38b66c0271bf22cac1d529b75081bd36e1"
+  },
+  "status": "fail"
+}
