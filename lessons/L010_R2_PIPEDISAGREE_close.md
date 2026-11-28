@@ -6,7 +6,7 @@
 - **Linked Test**: `tests/test_search_dip_background.py::test_systematics_window_fails_the_background_dip_that_both_extractions_show`
 - **Additional Tests**: `tests/test_search_dip_background.py::test_vetting_rejects_the_star_instead_of_leaving_it_open`
 - **Added to Impostors**: `False`
-- **Commit (introduced the lesson files)**: `not recorded yet (filled by `oddstar lessons record-sha` after the commit that adds this lesson)`
+- **Commit (introduced the lesson files)**: `3c86f76de94d7affe73e3d46aab1c8b2e1e361c4`
 
 ## What Happened
 For the same cadences other FFI products give depths from an 18% brightening to a 15% dip. The two extractions the pipeline compares (QLP and its own annulus-median aperture photometry) agree with each other because they share the background error.

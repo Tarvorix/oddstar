@@ -6,7 +6,7 @@
 - **Linked Test**: `tests/test_search_dip_background.py::test_background_error_grows_with_the_aperture_and_a_dimming_does_not`
 - **Additional Tests**: `tests/test_search_dip_background.py::test_systematics_window_fails_the_background_dip_that_both_extractions_show`
 - **Added to Impostors**: `False`
-- **Commit (introduced the lesson files)**: `not recorded yet (filled by `oddstar lessons record-sha` after the commit that adds this lesson)`
+- **Commit (introduced the lesson files)**: `3c86f76de94d7affe73e3d46aab1c8b2e1e361c4`
 
 ## What Happened
 Round 3 found a background bump of +57 e/s per pixel at BTJD 1342.43 to 1342.85 and, with a plane fitted to the local background, a depth of 0.26 +/- 0.09% in place of 3.4%; the same procedure recovers an injected 3.7% dip at 3.1%.

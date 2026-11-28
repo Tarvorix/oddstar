@@ -6,7 +6,7 @@
 - **Linked Test**: `tests/test_search_dip_background.py::test_background_error_grows_with_the_aperture_and_a_dimming_does_not`
 - **Additional Tests**: `tests/test_search_dip_background.py::test_systematics_window_fails_the_background_dip_that_both_extractions_show`
 - **Added to Impostors**: `False`
-- **Commit (introduced the lesson files)**: `not recorded yet (filled by `oddstar lessons record-sha` after the commit that adds this lesson)`
+- **Commit (introduced the lesson files)**: `3c86f76de94d7affe73e3d46aab1c8b2e1e361c4`
 
 ## What Happened
 Round 3 found the products of the same sector to disagree on depth (0 to 3.4%) and shape; only QLP shows 3.4%, and its minimum is one cadence.
