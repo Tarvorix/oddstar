@@ -1,10 +1,10 @@
 {
   "channel": "ir_excess",
-  "gaia_release": "dr4",
+  "gaia_release": "dr3",
   "split": "all",
-  "config_hash": "49ec87a2abc8",
-  "git_commit": "c6dac8572a82d39156affbff58cfd0945dbf7b9d",
-  "timestamp_utc": "2026-11-27T16:43:39.415729+00:00",
+  "config_hash": "4d39a9bb40dd",
+  "git_commit": "9f737bd66dc4cd0f41d0b8298de55edafe875197",
+  "timestamp_utc": "2026-11-28T00:41:30.501097+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
   "blind_total": 13,
@@ -93,39 +93,39 @@
   "expected_false_positives": 3.333333333333333,
   "calibration_curve": [
     {
-      "stat": 0.3778586931072692,
+      "stat": 0.38075422248131086,
       "fap": 0.5
     },
     {
-      "stat": 0.9255569747401934,
+      "stat": 0.9464140192984692,
       "fap": 0.25
     },
     {
-      "stat": 1.4028896176272196,
+      "stat": 1.4311844895930481,
       "fap": 0.09999999999999998
     },
     {
-      "stat": 1.8705648445010576,
+      "stat": 1.862636465276538,
       "fap": 0.050000000000000044
     },
     {
-      "stat": 2.3961961832470244,
+      "stat": 2.346839838987648,
       "fap": 0.010000000000000009
     },
     {
-      "stat": 4.277589236957006,
+      "stat": 4.258870287829756,
       "fap": 0.0001
     },
     {
-      "stat": 5.777589236957006,
+      "stat": 5.758870287829756,
       "fap": 1e-6
     },
     {
-      "stat": 8.777589236957006,
+      "stat": 8.758870287829756,
       "fap": 1e-9
     },
     {
-      "stat": 14.777589236957006,
+      "stat": 14.758870287829756,
       "fap": 1e-12
     }
   ],
@@ -144,7 +144,7 @@
       {
         "source_id": "2996362101189875200",
         "flagged": true,
-        "raw_stat": 19.874251578227124
+        "raw_stat": 19.875173585367268
       },
       {
         "source_id": "1638028353993041792",
@@ -154,7 +154,7 @@
       {
         "source_id": "5290837497970360960",
         "flagged": true,
-        "raw_stat": 19.668286145096083
+        "raw_stat": 19.661324339200586
       },
       {
         "source_id": "6048418276566039424",
@@ -164,37 +164,37 @@
       {
         "source_id": "66549657436283904",
         "flagged": true,
-        "raw_stat": 18.829248968117735
+        "raw_stat": 18.834489154341792
       },
       {
         "source_id": "6485732215620751360",
         "flagged": true,
-        "raw_stat": 19.248346247068458
+        "raw_stat": 19.23653321518445
       },
       {
         "source_id": "6438274350302427904",
         "flagged": true,
-        "raw_stat": 20.560070621752736
+        "raw_stat": 20.56429029495777
       },
       {
         "source_id": "6133409280036818688",
         "flagged": true,
-        "raw_stat": 20.322159712238797
+        "raw_stat": 20.322935570822576
       },
       {
         "source_id": "5551530885782831616",
         "flagged": true,
-        "raw_stat": 20.421779325168345
+        "raw_stat": 20.426177410955074
       },
       {
         "source_id": "4066368953121417984",
         "flagged": true,
-        "raw_stat": 19.698751049444745
+        "raw_stat": 19.69960581174146
       },
       {
         "source_id": "115725517896200320",
         "flagged": true,
-        "raw_stat": 20.60777384382339
+        "raw_stat": 20.607859181238908
       }
     ],
     "impostor_rejection": [
@@ -318,12 +318,12 @@
       "oddstar/vet/common.py": "0107f4da0f5b310f759688785f0c9347c5785db6ca6129452441ced3cb96622e",
       "oddstar/vet/engine.py": "7af6c638644e4d6cdcc4c5134f62cfe6e19fd3e30a01b6e50cb384a1d4712dc1",
       "oddstar/vet/ir_checks.py": "298ccaf4a17aa5e58f088577681773aa90e9ba5bfdbdbf77a9e9c61772bcf1f6",
-      "oddstar/vet/lc_checks.py": "fae9345d3fb188dec4e49a57d8376d3563b88bb10fb5b2c53b8503338e0c21e7",
+      "oddstar/vet/lc_checks.py": "a99a5f5e74c5671fe52181e653eb8810683f0c735071b872b6605d80a98d91e1",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
       "oddstar/vet/underluminous_checks.py": "50f9093f9d224f15068f8b456ca535032df7e3f835bd2e5a6ab5d680f6ed74a0",
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "28abb8ab4cffbab750f1c6e16b27e9b04c15dcdf818e2eb9b6a5e2f0ce660b04"
+  "code_fingerprint": "423b0c1ef913c5dee8e3d17853b0c0a818fd904efb1c7dfae5b9dcf7e00e9f74"
 }
