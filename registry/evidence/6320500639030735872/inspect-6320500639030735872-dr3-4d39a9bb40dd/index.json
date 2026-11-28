@@ -1,0 +1,33 @@
+{
+  "config_hash": "4d39a9bb40dd",
+  "config_hash_full": "4d39a9bb40dda4f2a07925eb91b2060b000eb4055a26c8c7e2666c7ffe80421c",
+  "files": [
+    {
+      "bytes": 8521,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement.json",
+      "sha256": "a5f2303e74b40f095b901ab4306c3e59a17a432bbbc8bad13f5c34ebf9742731"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier",
+    "optical_dips"
+  ],
+  "git_commit": "d0767bc08c8f92a19e7efec045c1fb290651b284",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "inspect-6320500639030735872-dr3-4d39a9bb40dd",
+  "scope": "rejection_only",
+  "source_id": "6320500639030735872",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-28T01:15:23.707178+00:00",
+  "vetting": [
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement.json",
+      "status": "fail"
+    }
+  ]
+}
