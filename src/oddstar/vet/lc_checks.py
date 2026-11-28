@@ -33,6 +33,11 @@ the search reads one extraction of every sector, the vetting light curves need b
 so a sector can be missing from them. When fewer than `SEARCH_DIP_MIN_BOX_COVERAGE` of the search box lies in the
 vetted bins, the four TESS-based checks cannot pass (they would be passing on sectors that do not hold the event)
 and second_survey tests the search box itself against the ground surveys.
+
+The search's box in the second extraction (`search_dip_box`, config 1.16.0): the search reads the QLP extraction
+only. When its box lies in the vetted light curves, the box is measured in the TESScut extraction against the rest of
+its segment, without the running median (which erases a dip next to a gap). A box that the second extraction does not
+show fails pipeline_agreement, whatever the detrended bins or an edge-zone candidate elsewhere say.
 """
 
 from __future__ import annotations
@@ -50,6 +55,9 @@ from oddstar.vet.common import make_vet_result, simbad_lookup, simbad_note
 BTJD_TO_MJD = 2457000.0 - 2400000.5
 # Share of the search's dip box that must lie inside vetted bins before a TESS-based check may pass for that dip
 SEARCH_DIP_MIN_BOX_COVERAGE = 0.5
+# Fewest 30-min samples inside the search's box, and in the rest of its segment, for the box to be measured
+SEARCH_DIP_BOX_MIN_SAMPLES = 3
+SEARCH_DIP_BOX_MIN_REFERENCE = 5
 
 
 # ----------------------------------------------------------------------------------------- helpers
@@ -475,6 +483,70 @@ def search_dip_gap(lc: dict[str, Any], cfg: PipelineConfig) -> dict[str, Any] | 
     return {"search_dip": dict(sd), "vetted_sectors": sorted(vetted), "box_coverage": round(covered, 3), "fetch_log": log, "note": note}
 
 
+def search_dip_box(lc: dict[str, Any], cfg: PipelineConfig) -> dict[str, Any] | None:
+    """The search's box measured in both extractions of its sector, without the running median. None when there is
+    no search dip or its sector is not among the vetting light curves (`search_dip_gap` covers that case).
+
+    The depth of a series is 1 - median(samples in the box) / median(reference), where the reference is the rest of
+    the segment that holds the box, within one `detrend_window_days` of it. Its error is that of a difference of two
+    medians (1.2533 x robust sigma / sqrt(n) on each side). The search claims the box in the QLP extraction; the
+    second extraction either shows it or does not:
+
+    - `absent`: TESScut depth + `pipeline_box_sigma` x error < `pipeline_depth_min_ratio` x the search's depth;
+    - `not_absent`: otherwise (the box is there, or the second extraction is too noisy to say it is not);
+    - `not_measured`: fewer than `SEARCH_DIP_BOX_MIN_SAMPLES` samples in the box or fewer than
+      `SEARCH_DIP_BOX_MIN_REFERENCE` in the reference.
+    """
+    sd = lc.get("search_dip")
+    if not isinstance(sd, dict):
+        return None
+    try:
+        sector, t0 = int(sd["sector"]), float(sd["btjd"])
+        dur_d, depth = float(sd["duration_hours"]) / 24.0, float(sd["depth"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    secs, _ = _analysis_sectors(lc, include_legacy=False)
+    sec = next((x for x in secs if int(x.get("sector", -1)) == sector), None)
+    if sec is None:
+        return None
+    t = np.asarray(sec.get("time_btjd", []), dtype=float)
+    series = {"qlp": np.asarray(sec.get("flux_qlp_raw", []), dtype=float), "tesscut": np.asarray(sec.get("flux_tesscut", []), dtype=float)}
+    if len(t) < 2 or any(len(f) != len(t) for f in series.values()):
+        return None
+    lo, hi = t0 - 0.5 * dur_d, t0 + 0.5 * dur_d
+    window = _od(cfg, "detrend_window_days")
+    ratio, k_sigma = _od(cfg, "pipeline_depth_min_ratio"), _od(cfg, "pipeline_box_sigma")
+    seg_id = np.concatenate([[0], np.cumsum(np.diff(t) > _od(cfg, "tess_segment_gap_days"))])
+    in_box = (t >= lo) & (t <= hi)
+    out: dict[str, Any] = {"search_dip": dict(sd), "sector": sector, "n_box": int(in_box.sum()), "n_reference": 0,
+                           "required_depth": round(ratio * depth, 5), "sigma": k_sigma, "verdict": "not_measured"}
+    if out["n_box"] < SEARCH_DIP_BOX_MIN_SAMPLES:
+        out["note"] = f"the search's box holds {out['n_box']} sample(s) of the vetting light curve (need {SEARCH_DIP_BOX_MIN_SAMPLES})"
+        return out
+    seg = int(np.bincount(seg_id[in_box]).argmax())
+    in_box &= seg_id == seg
+    ref = (seg_id == seg) & ~((t >= lo) & (t <= hi)) & (t >= lo - window) & (t <= hi + window)
+    out.update(n_box=int(in_box.sum()), n_reference=int(ref.sum()), segment_btjd=[round(float(t[seg_id == seg][0]), 3), round(float(t[seg_id == seg][-1]), 3)])
+    if out["n_box"] < SEARCH_DIP_BOX_MIN_SAMPLES or out["n_reference"] < SEARCH_DIP_BOX_MIN_REFERENCE:
+        out["note"] = (f"the search's box holds {out['n_box']} sample(s) and the rest of its segment {out['n_reference']} within "
+                       f"{window:.1f} d (need {SEARCH_DIP_BOX_MIN_SAMPLES} and {SEARCH_DIP_BOX_MIN_REFERENCE})")
+        return out
+    for name, f in series.items():
+        level = max(1e-9, float(np.median(f[ref])))
+        out[f"depth_{name}"] = round(1.0 - float(np.median(f[in_box])) / level, 5)
+        out[f"err_{name}"] = round(1.2533 * math.hypot(_robust_sigma(f[in_box]) / math.sqrt(out["n_box"]),
+                                                       _robust_sigma(f[ref]) / math.sqrt(out["n_reference"])) / level, 5)
+    absent = out["depth_tesscut"] + k_sigma * out["err_tesscut"] < ratio * depth
+    out["verdict"] = "absent" if absent else "not_absent"
+    out["note"] = (
+        f"the dip the search flagged (sector {sector}, BTJD {t0:.3f}, depth {depth:.3f}, {dur_d * 24.0:.0f} h box) measured without "
+        f"the running median, against the rest of its segment ({out['n_box']} samples in the box, {out['n_reference']} outside): "
+        f"TESScut depth {out['depth_tesscut']:.4f} +/- {out['err_tesscut']:.4f}, QLP depth {out['depth_qlp']:.4f} +/- {out['err_qlp']:.4f}"
+        + (f"; the second extraction does not show it (below {ratio:.2f} x the search depth at {k_sigma:.0f} sigma)" if absent else "")
+    )
+    return out
+
+
 def _gap_block(lc: dict[str, Any], cfg: PipelineConfig, what: str) -> tuple[dict[str, Any] | None, str]:
     """(gap, sentence) for a check that must not pass while the search's dip is outside the vetted light curves."""
     gap = search_dip_gap(lc, cfg)
@@ -532,10 +604,17 @@ def check_pipeline_agreement(star: dict[str, Any], cfg: PipelineConfig, out_dir:
              "not the astrophysical origin of the signal")
     if gap and not bad:
         note = f"{gap_txt}. " + note
+    # The search's own box in the second extraction, measured without the running median. An absent box fails the
+    # check whatever the detrended bins say: next to a gap the running median erases the dip from both series, and
+    # an edge-zone candidate in another sector says nothing about this one.
+    box = search_dip_box(lc, cfg)
+    box_absent = bool(box and box["verdict"] == "absent")
+    if box_absent:
+        note = f"Not in the second extraction: {box['note']}. " + note
     return make_vet_result(
         out_dir,
         check="pipeline_agreement",
-        status="fail" if bad else ("not_evaluated" if (edge_c or gap) else "pass"),
+        status="fail" if (bad or box_absent) else ("not_evaluated" if (edge_c or gap) else "pass"),
         note=note,
         metrics={
             "source": source,
@@ -551,6 +630,7 @@ def check_pipeline_agreement(star: dict[str, Any], cfg: PipelineConfig, out_dir:
             "detrend_edge_zone_days": _edge_zone_days(cfg),
             "detrend_edge_zone_candidates": edge_c,
             "search_dip_gap": gap,
+            "search_dip_box": box,
         },
     )
 

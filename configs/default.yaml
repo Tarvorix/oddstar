@@ -1,4 +1,4 @@
-version: "1.15.0"
+version: "1.16.0"
 
 storage:
   max_cache_gb: 10.0
@@ -119,6 +119,9 @@ channels:
     pipeline_depth_min_ratio: 0.5
     pipeline_min_bin_fill_frac: 0.5
     pipeline_min_binned_corr: 0.5
+    # Vetting-only (since 1.16.0): the search's box measured in the second extraction without the running median
+    # fails pipeline_agreement when its depth plus this many sigma is below pipeline_depth_min_ratio x the search depth
+    pipeline_box_sigma: 3.0
     tess_segment_gap_days: 0.5
     # Vetting-only (since 1.1.0): systematics_window TESS event tests
     systematics_edge_margin_days: 0.5

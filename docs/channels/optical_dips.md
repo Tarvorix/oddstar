@@ -142,3 +142,20 @@ the QLP series alone, which made the plot fail once a real light curve was prese
 The edge-zone guard of the detrend-based checks applies to a claimed dip. For a star flagged by `ir_timedomain` only
 see "The checks know which channel flagged the star" in `ir_timedomain.md`.
 
+## The flagged box must be in the second extraction (config 1.16.0)
+The search reads the QLP extraction only. `pipeline_agreement` compares the QLP and TESScut series after the matched
+running median, which erases a dip next to a segment edge or gap from both, so a box that only the QLP series holds
+could go unreported there (and the check then stayed `not_evaluated` on an edge-zone candidate anywhere).
+
+`search_dip_box` measures the box the search flagged directly: in each series, 1 - median(samples in the box) /
+median(rest of the segment that holds the box, within one `detrend_window_days`), with the error of a difference of
+two medians, no running median. It needs 3 samples in the box and 5 outside it. `pipeline_agreement` fails when the
+TESScut depth plus `pipeline_box_sigma` (3.0) times its error is below `pipeline_depth_min_ratio` (0.5) times the
+search's depth; the note starts with "Not in the second extraction" and the metrics hold `search_dip_box` (both
+depths, their errors, the sample counts and the verdict `absent`, `not_absent` or `not_measured`). Nothing else
+changes: a box that is present, too noisy to exclude or not measurable leaves the check to its other rules.
+
+The case that led to the rule: Gaia DR3 6320500639030735872 in halo batch 5, box depth 0.047 and S/N 12.39 in the
+first day after a ten-day gap of sector 51, where the QLP series scatters by 2.2 per cent and the TESScut series is
+flat (0.0047 +/- 0.0007). On the 22 flagged stars of that run the rule changes this one verdict and no other.
+

@@ -2,6 +2,56 @@
 
 All threshold, sample-cut, and prompt changes must be logged here under Ground Rule R4 before running validation or search.
 
+## [1.16.0] - 2026-11-27
+
+### Dip checks: the box the search flagged must be in the second extraction
+Halo batch 5 (run `v1150-halo-b5a-optical_dips`, config 1.15.0) flagged 22 stars; vetting rejected 21 and left one at
+Tier C: Gaia DR3 6320500639030735872, box depth 0.047, S/N 12.39, 24 h wide, TESS sector 51 at BTJD 2715.15. Looked
+at by hand, the box is the first day after a ten-day gap (data to BTJD 2704.5, then from 2714.5 to 2717.5). The QLP
+series scatters by 2.2 per cent after the gap against 0.57 per cent before it, with single points between 0.93 and
+1.07. The sky background in the aperture is about twice the star's flux through the sector and 531 cadences of the
+sector are usable. The TESScut extraction of the same images is flat in the box: 0.9968 against 1.0015 in the rest
+of the segment, scatter 0.25 per cent. No ZTF or ASAS-SN night falls inside the box; the ZTF nights 2.4 days before
+and 2.6 days after are at the median. Gaia sources within 42 arcsec add up to 1.9 per cent of the star's flux.
+
+`pipeline_agreement` did not report the disagreement. It compares the two series after a five-day running median,
+and a dip in the first day of a 2.6-day segment is erased from both by that median (deepest coincident feature of
+the sector: 0.004). The search's box lay in the vetted bins, so the rule of 1.13.0 did not apply, and an edge-zone
+candidate in the star's other sector (91) held the check at `not_evaluated`. The search reads the QLP extraction
+only, so nothing compared the two extractions at the box the search had flagged.
+
+Measured before the rule was fixed, on the 22 flagged stars of that run: the box of each, in both extractions of
+the vetting light curves, as 1 - median(box) / median(rest of the segment within one detrend window), without the
+running median. All 22 boxes lie in the vetted light curves (11 to 97 samples in the box).
+
+| TESScut depth against the search depth | Stars | `pipeline_agreement` at 1.15.0 |
+| --- | --- | --- |
+| below half of it at 3 sigma | 15 | 14 fail, 1 `not_evaluated` (6320500639030735872: 0.0047 +/- 0.0007 against 0.047) |
+| not below | 7 | 6 fail on the detrended bins, 1 `not_evaluated` (1058066262817534336: 0.095 +/- 0.029 against 0.243) |
+
+The rule, written before any star is vetted with it. One new value, `pipeline_box_sigma: 3.0`; the ratio is the
+existing `pipeline_depth_min_ratio` (0.5).
+
+- **`search_dip_box`**: when `lightcurves.search_dip` is present and its sector is among the vetting light curves,
+  the box is measured in the QLP and the TESScut series against the rest of the segment that holds it, within one
+  `detrend_window_days`, with the error of a difference of two medians. It needs 3 samples in the box and 5 outside.
+- **`pipeline_agreement` fails** when the TESScut depth plus `pipeline_box_sigma` times its error is below
+  `pipeline_depth_min_ratio` times the search's depth. The note starts with "Not in the second extraction" and gives
+  both depths; the metrics hold `search_dip_box`. The failure does not depend on the detrended bins or on an
+  edge-zone candidate.
+- **Not changed**: a box that is there, or that the second extraction is too noisy to exclude, changes nothing
+  (the detrended comparison, the edge-zone guard and the 1.13.0 coverage rule decide as before); a box that cannot
+  be measured changes nothing; a star without a search dip is vetted as before; the search itself still reads one
+  extraction and still accepts a box in the first day after a gap.
+
+Effect expected on the 22 stars, computed from the cached light curves before any re-vetting: 21 fail
+`pipeline_agreement` instead of 20. The one change is 6320500639030735872, `not_evaluated` to `fail`, which makes it
+Rejected. The other 21 keep their status.
+
+### Effect on the certificates
+`oddstar/vet/lc_checks.py` is part of the certificate fingerprint, so all certificates are reissued. The validation
+harness vets fixtures without a search measurement, so no check result of the benchmark and impostor suites changes.
+
 ## [1.15.0] - 2026-11-27
 
 ### Infrared time domain: Moon-flagged exposures are dropped and a visit needs eight exposures
