@@ -127,6 +127,57 @@ def check_xmatch_integrity(star: dict[str, Any], cfg: PipelineConfig, out_dir: P
     )
 
 
+TMASS_BANDS = ("J", "H", "Ks")
+# Bands of the 2MASS row that the outlier colours J-Ks and Ks-W3 are built from
+TMASS_COLOUR_BANDS = ("J", "Ks")
+
+
+def check_tmass_quality(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path) -> VettingResult:
+    """Fail when the 2MASS row behind J-Ks and Ks-W3 is marked contaminated or confused in J or Ks.
+
+    `cc_flg` is the 2MASS contamination and confusion flag, one character per band in J, H, Ks order; "0" means
+    the band is clean and any other character (c confusion, p persistence, d diffraction spike, s stripe, b
+    bandmerge confusion) means the catalogue itself warns about that magnitude. A neighbouring 2MASS source is
+    reported with its Ks flux ratio and never decides the status. A fixture or hand-built star without the live
+    record is judged by its explicit `2mass_clean` flag.
+    """
+    va = star.get("vetting_archive") or {}
+    tm = va.get("tmass_psc")
+    if not tm:
+        if "live_enriched" not in star and star.get("2mass_clean") is not None:
+            clean = bool(star["2mass_clean"])
+            return make_vet_result(out_dir, check="tmass_quality", status="pass" if clean else "fail",
+                                   note=f"2MASS flags from the explicit 2mass_clean value ({clean}); no catalogue row loaded",
+                                   metrics={"source": "explicit_2mass_clean", "clean_2mass": clean})
+        status = (va.get("query_status") or {}).get("tmass_psc")
+        why = "no 2MASS point source at the star's J2000 position" if status == "no_coverage" else "2MASS point-source row not available"
+        return _not_evaluated(out_dir, "tmass_quality", why, star, ["tmass_psc"])
+    cc = tm.get("cc_flg")
+    ph = tm.get("ph_qual")
+    metrics: dict[str, Any] = {k: tm.get(k) for k in ("designation", "sep_arcsec", "ph_qual", "rd_flg", "bl_flg", "cc_flg", "k_m", "k_msigcom")}
+    neighbours = [n for n in (tm.get("neighbours") or []) if n.get("k_flux_ratio") is not None]
+    brightest = max(neighbours, key=lambda n: float(n["k_flux_ratio"]), default=None)
+    metrics["n_tmass_neighbours"] = len(tm.get("neighbours") or [])
+    metrics["cone_radius_arcsec"] = tm.get("cone_radius_arcsec")
+    metrics["brightest_neighbour"] = brightest
+    note = f"2MASS {tm.get('designation')}: cc_flg={cc}, ph_qual={ph}, bl_flg={tm.get('bl_flg')}"
+    if tm.get("k_msigcom") is not None:
+        note += f", Ks error {float(tm['k_msigcom']):.3f}"
+    if brightest is not None:
+        note += (f"; brightest 2MASS neighbour within {float(tm.get('cone_radius_arcsec') or 0.0):.0f}\": {brightest['designation']} at "
+                 f"{float(brightest['sep_arcsec']):.1f}\" with {float(brightest['k_flux_ratio']):.2f} x the Ks flux (reported, not a veto)")
+    else:
+        note += "; no other 2MASS source with Ks in the cone"
+    if cc is None or len(str(cc)) < len(TMASS_BANDS):
+        return _not_evaluated(out_dir, "tmass_quality", f"{note}; cc_flg not available", star, ["tmass_psc"], metrics)
+    flagged = [b for i, b in enumerate(TMASS_BANDS) if b in TMASS_COLOUR_BANDS and str(cc)[i] != "0"]
+    metrics["contaminated_bands"] = flagged
+    if flagged:
+        return make_vet_result(out_dir, check="tmass_quality", status="fail",
+                               note=f"{note}; contamination or confusion flag set in {', '.join(flagged)}", metrics=metrics)
+    return make_vet_result(out_dir, check="tmass_quality", status="pass", note=note, metrics=metrics)
+
+
 def check_wise_quality(star: dict[str, Any], cfg: PipelineConfig, out_dir: Path) -> VettingResult:
     aw = star.get("allwise") or {}
     if aw.get("cc_flags") is None or aw.get("ph_qual") is None:

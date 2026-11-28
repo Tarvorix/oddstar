@@ -90,7 +90,7 @@ channel scores do not change.
   `vetting.tess_pixel_arcsec`. Fail when a body with flux >= `vetting.sso_min_flux_ratio_of_depth` x the depth (relative to G; a body
   without V counts) is inside the radius; `not_evaluated` when a query failed or is missing. With TESS sectors loaded and no event
   above threshold the check passes ("no SSO-caused TESS event"); with no TESS data it is `not_evaluated`.
-- **`known_variable`**: SIMBAD class veto as before, plus per sector a linear-per-segment detrend (rotation preserved), Lomb-Scargle
+- **`known_variable`**: SIMBAD class veto as before (since 1.17.0 the class of the star's own SIMBAD entry only, see [generic_outlier](generic_outlier.md)), plus per sector a linear-per-segment detrend (rotation preserved), Lomb-Scargle
   between `rotation_min_period_days` and `rotation_max_period_days` (Baluev FAP; detections below `rotation_fap_max`, consistency
   within `rotation_period_match_frac`) and BLS for eclipses. A periodic EB needs BLS SNR > `periodic_bls_veto_snr`, depth >=
   `periodic_eb_min_depth_frac`, and >= 2 observed eclipses covering at least half of the predicted epochs with data. Spot

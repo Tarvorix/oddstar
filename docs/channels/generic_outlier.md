@@ -34,6 +34,29 @@ Defined in `configs/default.yaml` under `channels.generic_outlier`:
 - The noise models are analytic (Gaussian extremes, chi^2). Real light curves with red noise or bad cadences have heavier tails, so modality-driven leads are routed to the corresponding domain vetting suite (`|contribution| >= 2`) and never stand on the outlier score alone. No background star in the current fixtures or live samples carries these modalities, so an empirical (population) calibration of the modality columns is not available yet.
 - `spec_line_snr` is the strongest single-exposure emission feature (not the minimum of the two exposures): single-exposure cosmic rays become leads that `cosmic_ray` vetting rejects, which is what the frozen impostor `SL-CosmicRay-1` requires.
 
+## Vetting of a flagged outlier
+A flagged star always gets `xmatch_integrity`, `known_variable`, `metallicity` and `evolved`, and then the checks of each feature that drives it (`|contribution| >= outlier_driver_min_abs_contribution`):
+
+| Driver | Checks |
+| --- | --- |
+| `chi_w4`, `ks_w3`, `w3_w4` | the infrared suite of [ir_excess](ir_excess.md) |
+| `j_ks`, `ks_w3` | `tmass_quality` (since 1.17.0) |
+| `dip_snr`, `ir_var_chi2` | the light-curve suite of [optical_dips](optical_dips.md), when a light curve or NEOWISE series exists |
+| `delta_m_sigma` | the suite of [underluminous](underluminous.md) |
+| `spec_line_snr`, `vanished_margin` | the spectral or plate suite, when the data exist |
+
+### `tmass_quality` (since 1.17.0)
+J-Ks and Ks-W3 are built from the star's 2MASS row. Vetting fetches the 2MASS point sources within 10" of the star's place at J2000 (IRSA `fp_psc`; query status `tmass_psc`), takes the nearest one within `tmass_match_radius_arcsec` (2.0) as the star's row, and reads its contamination and confusion flag `cc_flg` (one character per band, J, H, Ks; `0` is clean).
+
+- **fail**: a character other than `0` in J or Ks. An integrity failure, so the star is Rejected.
+- **pass**: both are `0`.
+- **not_evaluated**: the row or the flag could not be read, or no 2MASS source lies within the match radius.
+
+A flag in H alone, `ph_qual`, `bl_flg` and the other 2MASS sources of the cone (with their Ks flux relative to the star's) are reported in the note and decide nothing. A fixture or hand-built star is judged by its explicit `2mass_clean` value. Measured on 59 flagged outliers and 299 random sample stars: 4 rows have a flag in J or Ks (`configs/CHANGELOG.md`, 1.17.0).
+
+### Which SIMBAD entry is the star's (since 1.17.0)
+`known_variable` and `metallicity` read the star's SIMBAD type. An entry is the star's own when it carries the star's Gaia DR3 identifier, else when it is the nearest entry within `simbad_match_radius_arcsec` (2.0) of the star's place at J2000. Any other entry within 5" is stored under `vetting_archive.simbad_neighbours`, named in the note ("nearby SIMBAD object ... is another star"), and gives the star no type. Before 1.17.0 the nearest entry within 5" was taken, and Gaia DR3 4120051454339127808 carried the type LP* of a variable 4.6" away.
+
 ## Lessons Applied
 - Channel produces leads only; every driving feature triggers full domain vetting.
 - `L003`: Missing observational modalities (`lightcurves`, `spectra`, `vanishing_data`, `neowise`, `radio`) map deterministically to `0.0` rather than random Gaussian noise; `vet_target` always runs `metallicity` and `evolved` checks on flagged `generic_outlier` stars and only invokes modality-specific vetting when real observations exist.

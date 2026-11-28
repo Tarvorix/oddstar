@@ -286,7 +286,7 @@ def test_simbad_lookup_three_states() -> None:
     live_failed = {"live_enriched": True, "simbad_type": "Star", "vetting_archive": {"query_status": {"simbad": FAILED}}}
     assert simbad_lookup(live_failed) == {"evaluated": False, "simbad_type": None, "entry": None, "query_status": FAILED}
     live_none = {"live_enriched": True, "simbad_type": None, "vetting_archive": {"query_status": {"simbad": "ok"}, "simbad_entry": False}}
-    assert simbad_lookup(live_none) == {"evaluated": True, "simbad_type": None, "entry": False, "query_status": "ok"}
+    assert simbad_lookup(live_none) == {"evaluated": True, "simbad_type": None, "entry": False, "query_status": "ok", "neighbours": []}
     live_star = {"live_enriched": True, "simbad_type": "Star", "vetting_archive": {"query_status": {"simbad": "ok"}, "simbad_entry": True}}
     assert simbad_lookup(live_star)["simbad_type"] == "Star" and simbad_lookup(live_star)["entry"] is True
     assert simbad_lookup({"live_enriched": True, "simbad_type": "Star"})["query_status"] == "not run"

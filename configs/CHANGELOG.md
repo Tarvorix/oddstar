@@ -2,6 +2,93 @@
 
 All threshold, sample-cut, and prompt changes must be logged here under Ground Rule R4 before running validation or search.
 
+## [1.17.0] - 2026-11-28
+
+### Which catalogue entry is the star's own: SIMBAD by identifier, 2MASS flags read before its colours are trusted
+The bulge run of 2026-11-17 (`live-bulge-out`, config hash `ce6e224fd31d`) flagged Gaia DR3 4120051454339127808 in
+`generic_outlier` for J-Ks = 2.23 and Ks-W3 = -1.58 and fusion put it at Tier B. Three review rounds
+(`review/adversarial-2026-11-28.md`) found the colours to be a blend: the long-period variable 2MASS
+J17384282-1916599 lies 4.6 arcsec away with twice the star's Ks flux, and the star's own 2MASS row carries `cc_flg`
+ccc (confused in J, H and Ks) and a Ks error of 0.199 mag. Fitted together on the 2MASS images the star has
+J-Ks = 1.00. One-star mode at 1.16.0 rejects the star on nine checks, none of which reads the 2MASS row. Two gaps
+remained:
+
+- **Nothing read the 2MASS contamination flag.** The sample cut `clean_2mass` reads `ph_qual` only (AAC passes). An
+  outlier driven by J-Ks alone is routed to no check that looks at 2MASS.
+- **The star was given its neighbour's SIMBAD type.** The lookup took the nearest SIMBAD entry within 5.04 arcsec of
+  the Gaia J2016 position. The only entry there is the neighbour's (LP*, 4.6 arcsec away), so `known_variable`
+  failed the star as a known long-period variable.
+
+Measured before the rules were fixed, on 358 stars: the 59 distinct stars flagged by `generic_outlier` in its 15
+live runs from `live-halo-out` to `v1150-halo-b6a-generic_outlier`, and 299 stars drawn at random (seed 17) from the
+1,000 of halo batch 6. For each, the 2MASS rows within 10.8 arcsec (IRSA `fp_psc`) and the SIMBAD entries within
+10 arcsec of the star's place at J2000, plus the SIMBAD entries that carry its Gaia DR3 identifier.
+
+| 2MASS, 358 of 358 stars have a row | Flagged outliers (59) | Random sample stars (299) |
+| --- | --- | --- |
+| own row: distance from the J2000 position, median / largest | 0.10 / 1.17 arcsec | 0.12 / 0.78 arcsec |
+| nearest other 2MASS source | 4.66 arcsec | 4.16 arcsec |
+| `cc_flg` 000 | 57 | 297 |
+| `cc_flg` set in J or Ks | 2 (c00, ccc) | 2 (00s, ccc) |
+| `ph_qual` other than AAA | 1 (AAC) | 0 |
+| a 2MASS neighbour within 10 arcsec / one with at least half the Ks flux | 6 / 1 | 23 / 3 |
+
+The largest own-row distance, 1.17 arcsec, is Gaia DR3 1111149103659931264 (proper motion 1.22 arcsec per year,
+observed by 2MASS about a year from 2000.0).
+
+| SIMBAD | Flagged outliers (59) | Random sample stars (299) |
+| --- | --- | --- |
+| an entry carries the star's Gaia DR3 identifier | 45 | 81 |
+| distance of those entries from the J2000 position, largest | 0.000 arcsec | 0.000 arcsec |
+| entries without the identifier, by distance | 4.61 arcsec | 0.05, 0.14, 1.07, 8.68, 8.92 arcsec |
+
+SIMBAD places an identified star where its Gaia DR3 position and proper motion put it at J2000, so those distances
+are zero. The entries at 0.05, 0.14 and 1.07 arcsec are the star itself without a Gaia identifier in SIMBAD; the
+one at 1.07 arcsec is GD 440 (proper motion 0.15 arcsec per year, SIMBAD coordinates not from Gaia). The entry at
+4.61 arcsec is the neighbour of the reviewed star. Nothing lies between 1.07 and 4.61 arcsec.
+
+The rules, written before any star is vetted with them. Two new values under `vetting`.
+
+- **`simbad_match_radius_arcsec: 2.0`**: the SIMBAD cone is centred on the star's place at J2000 (it was centred on
+  the J2016 position) and the identifier query is always run (it ran only when the cone was empty). An entry is the
+  star's own when it carries the star's Gaia DR3 identifier, else when it is the nearest entry within this distance
+  (`assign_simbad_entry`). Every other entry of the cone is stored under `vetting_archive.simbad_neighbours`, named
+  in the notes of the checks that read SIMBAD, and gives the star no type. 2.0 arcsec lies above the largest
+  measured distance of a star to its own entry (1.07) and below the nearest measured neighbour (4.61).
+- **`tmass_match_radius_arcsec: 2.0`**: vetting fetches the 2MASS rows within 10 arcsec of the J2000 position (IRSA
+  Gator `fp_psc`, then IRSA TAP; query status `tmass_psc`). The star's row is the nearest one within this distance;
+  the others are stored as neighbours with their Ks flux relative to the star's. 2.0 arcsec lies above the largest
+  measured own-row distance (1.17) and below the nearest measured other source (4.16).
+- **New check `tmass_quality`**, run for a `generic_outlier` star when J-Ks or Ks-W3 is a driver
+  (`outlier_driver_min_abs_contribution`, unchanged). It fails when the star's 2MASS row has a `cc_flg` character
+  other than 0 in J or Ks, the two bands those colours use. It passes when both are 0. It is `not_evaluated` when
+  the row or the flag could not be read, or no 2MASS source lies within the match radius. A flag in H alone, the
+  photometric quality, the blend flag and the neighbours are reported in the note and decide nothing. The check is
+  an integrity check: a failure gives Tier Rejected. A fixture or hand-built star without the live record is judged
+  by its explicit `2mass_clean` value.
+- **Not changed**: the search, its features, its thresholds and the sample cut `clean_2mass`; the SIMBAD types that
+  fail `known_variable`, `metallicity` and the vanishing checks; the checks an infrared-driven outlier is routed to.
+  A star with a proper motion above about 1 arcsec per year whose 2MASS epoch is far from 2000.0 can fall outside
+  the match radius; `tmass_quality` is then `not_evaluated`.
+
+Effect expected, computed from the measurement before any re-vetting:
+
+- `tmass_quality` applies to 19 of the 59 flagged outliers (J-Ks or Ks-W3 among the drivers). 17 pass. Two fail:
+  4120051454339127808 (ccc; already Rejected at 1.16.0) and 3899891606837752576 (c00; registered as Explained by
+  `deep_imaging`, a background source at 3.59 arcsec). Of the 13 outliers flagged in halo batches 5 and 6, four
+  get the check and all 13 rows have `cc_flg` 000.
+- Of the 299 random stars, 2 (0.7 per cent) would fail the check if they were flagged on a 2MASS colour.
+- SIMBAD: among the 358 stars one label changes, 4120051454339127808 from LP* to no entry, so its `known_variable`
+  no longer fails on SIMBAD. For the 31 distinct flagged stars of halo batches 5 to 7 whose vetting used a SIMBAD
+  type (51 star-run rows across all channels, read on 2026-11-28 while batch 7 was at its fourth channel), the
+  entry carries the star's Gaia DR3 identifier in every case and the type is unchanged.
+
+### Effect on the certificates
+`oddstar/vet/common.py`, `vet/engine.py`, `vet/ir_checks.py` and `fuse/engine.py` are part of the certificate
+fingerprint, so all certificates are reissued. In the validation harness a fixture outlier driven by J-Ks or Ks-W3
+gains `tmass_quality` from its explicit `2mass_clean` value; blind recovery and the impostor suite are unchanged
+(16 of 16 certificates pass).
+
 ## [1.16.0] - 2026-11-27
 
 ### Dip checks: the box the search flagged must be in the second extraction

@@ -1,4 +1,4 @@
-version: "1.16.0"
+version: "1.17.0"
 
 storage:
   max_cache_gb: 10.0
@@ -296,6 +296,11 @@ vetting:
   # --- 1.1.0 (2026-11-17): decision cuts moved from source, values unchanged (see configs/CHANGELOG.md) ---
   outlier_driver_min_abs_contribution: 2.0
   xmatch_max_sep_arcsec: 2.5
+  # --- 1.17.0 (2026-11-28): which catalogue entry is the star's own (see configs/CHANGELOG.md) ---
+  # A SIMBAD entry without the star's Gaia DR3 identifier is the star's only within this distance of its J2000 position
+  simbad_match_radius_arcsec: 2.0
+  # The star's 2MASS point-source row is the nearest one within this distance of its J2000 position
+  tmass_match_radius_arcsec: 2.0
   wise_w4_min_frames: 5
   wise_w4_min_detected_frame_frac: 0.15
   wise_w4_max_rchi2: 3.5

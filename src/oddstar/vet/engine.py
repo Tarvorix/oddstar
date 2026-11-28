@@ -7,7 +7,7 @@ from typing import Any
 
 from oddstar.config import PipelineConfig
 from oddstar.schemas import ChannelScore, VettingResult
-from oddstar.vet.ir_checks import check_evolved, check_xmatch_integrity, run_ir_vetting
+from oddstar.vet.ir_checks import check_evolved, check_tmass_quality, check_xmatch_integrity, run_ir_vetting
 from oddstar.vet.lc_checks import check_known_variable, run_lc_vetting
 from oddstar.vet.radio_checks import run_radio_vetting
 from oddstar.vet.spectral_checks import run_spectral_vetting
@@ -80,6 +80,9 @@ def vet_target(
                     drivers.add(feat)
         if any(k in drivers for k in ("chi_w4", "w4_ratio", "chi_w3", "ks_w3", "w3_w4")):
             _merge(run_ir_vetting(star_or_cadence, cfg, out_dir))
+        if any(k in drivers for k in ("j_ks", "ks_w3")):
+            # Both colours use the 2MASS row, so its own contamination flags are read first (since 1.17.0)
+            _merge([check_tmass_quality(star_or_cadence, cfg, out_dir)])
         has_lc_or_ir = bool(
             star_or_cadence.get("lightcurves", {}).get("tess_flux_qlp")
             or star_or_cadence.get("lightcurves", {}).get("tess_sectors")

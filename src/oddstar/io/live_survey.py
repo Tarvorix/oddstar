@@ -1488,6 +1488,100 @@ def _search_sso(
             "unconstrained_bodies": sorted(unconstrained.values(), key=lambda u: u["nominal_sep_arcsec"])}, manifests
 
 
+def assign_simbad_entry(cone_rows: list[dict[str, Any]], id_rows: list[dict[str, Any]], match_radius_arcsec: float) -> dict[str, Any]:
+    """Decide which SIMBAD entry, if any, is the star's own.
+
+    `cone_rows` are the entries around the star's J2000 position, each with `sep_arcsec`; `id_rows` are the entries
+    that carry the star's Gaia DR3 identifier. The star's own entry is the identifier match when there is one, else
+    the nearest cone entry within `match_radius_arcsec`. Every other cone entry is a neighbour: a star a few arcsec
+    away with its own SIMBAD type must not lend that type to the target.
+
+    Returns {"own": row or None, "matched_by": "identifier" | "position" | None, "neighbours": [{main_id, otype, sep_arcsec}]}.
+    """
+    def _sep(row: dict[str, Any]) -> float:
+        val = _safe_float(row.get("sep_arcsec"))
+        return float("inf") if val is None else val
+
+    cone = sorted(cone_rows, key=_sep)
+    own: dict[str, Any] | None = None
+    matched_by: str | None = None
+    if id_rows:
+        own, matched_by = id_rows[0], "identifier"
+    elif cone and _sep(cone[0]) <= match_radius_arcsec:
+        own, matched_by = cone[0], "position"
+    own_name = None if own is None else str(own.get("main_id") or "").strip()
+    neighbours = [
+        {"main_id": str(r.get("main_id") or "").strip(), "otype": (str(r["otype_txt"]) if r.get("otype_txt") else None),
+         "sep_arcsec": round(_sep(r), 3)}
+        for r in cone
+        if own_name is None or str(r.get("main_id") or "").strip() != own_name
+    ]
+    return {"own": own, "matched_by": matched_by, "neighbours": neighbours}
+
+
+TMASS_CONE_RADIUS_ARCSEC = 10.0
+TMASS_SELCOLS = "designation,ra,dec,j_m,h_m,k_m,j_msigcom,h_msigcom,k_msigcom,ph_qual,rd_flg,bl_flg,cc_flg"
+
+
+def _fetch_tmass_cone(ra: float, dec: float, cache: RawCache) -> tuple[list[dict[str, Any]], list[ManifestRecord]]:
+    """2MASS point-source rows within TMASS_CONE_RADIUS_ARCSEC of a position (IRSA Gator, then IRSA TAP)."""
+    try:
+        rows, man, _ = _gator_cone_cached(catalog="fp_psc", ra=ra, dec=dec, radius_arcsec=TMASS_CONE_RADIUS_ARCSEC, archive="2mass",
+                                          release="fp_psc", cache=cache, timeout_s=20, selcols=TMASS_SELCOLS)
+    except Exception:
+        q_tm = (
+            f"SELECT {TMASS_SELCOLS} FROM fp_psc "
+            f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {TMASS_CONE_RADIUS_ARCSEC / 3600.0:.6f}))"
+        )
+        rows, man, _ = _tap_query_cached(url=IRSA_TAP_URL, query=q_tm, archive="2mass", release="fp_psc", cache=cache, timeout_s=25)
+    return rows, [man]
+
+
+def tmass_psc_record(rows: list[dict[str, Any]], ra: float, dec: float, match_radius_arcsec: float) -> dict[str, Any] | None:
+    """The star's 2MASS point-source row with its flags, and the other 2MASS sources of the cone.
+
+    `ra`, `dec` are the star's place at J2000. The star's row is the nearest one within `match_radius_arcsec`; None
+    when there is none. Flags are the catalogue's three-character strings in J, H, Ks order: `ph_qual` photometric
+    quality, `rd_flg` read flag, `bl_flg` blend flag, `cc_flg` contamination and confusion flag ("0" = clean).
+    Each neighbour carries its Ks flux relative to the star's (None when either Ks is missing).
+    """
+    placed = []
+    for r in rows:
+        r_ra, r_dec = _safe_float(r.get("ra")), _safe_float(r.get("dec"))
+        if r_ra is None or r_dec is None:
+            continue
+        placed.append((angular_separation_arcsec(ra, dec, r_ra, r_dec), r))
+    placed.sort(key=lambda p: p[0])
+    if not placed or placed[0][0] > match_radius_arcsec:
+        return None
+    sep, own = placed[0]
+    own_k = _safe_float(own.get("k_m"))
+
+    def _flag(row: dict[str, Any], key: str) -> str | None:
+        val = row.get(key)
+        if val is None or str(val).strip() == "":
+            return None
+        # a reader that parsed "000" as the number 0 gives back one character; the catalogue strings have three
+        return str(val).strip().zfill(3)
+
+    neighbours = []
+    for n_sep, r in placed[1:]:
+        n_k = _safe_float(r.get("k_m"))
+        ratio = None if own_k is None or n_k is None else round(10.0 ** (-0.4 * (n_k - own_k)), 3)
+        neighbours.append({"designation": str(r.get("designation") or "").strip(), "sep_arcsec": round(n_sep, 2), "k_m": n_k,
+                           "k_flux_ratio": ratio, "cc_flg": _flag(r, "cc_flg")})
+    return {
+        "designation": str(own.get("designation") or "").strip(),
+        "sep_arcsec": round(sep, 3),
+        "j_m": _safe_float(own.get("j_m")), "h_m": _safe_float(own.get("h_m")), "k_m": own_k,
+        "j_msigcom": _safe_float(own.get("j_msigcom")), "h_msigcom": _safe_float(own.get("h_msigcom")),
+        "k_msigcom": _safe_float(own.get("k_msigcom")),
+        "ph_qual": _flag(own, "ph_qual"), "rd_flg": _flag(own, "rd_flg"), "bl_flg": _flag(own, "bl_flg"), "cc_flg": _flag(own, "cc_flg"),
+        "cone_radius_arcsec": TMASS_CONE_RADIUS_ARCSEC,
+        "neighbours": neighbours,
+    }
+
+
 def enrich_star_live_for_vetting(
     star: dict[str, Any],
     cfg: PipelineConfig,
@@ -1579,29 +1673,38 @@ def enrich_star_live_for_vetting(
     except Exception as exc:
         qs["gaia_meta"] = _failed(exc)
 
-    # 2. SIMBAD classification (CfA Harvard primary, Strasbourg CDS backup, IDIA mirror after both)
+    # SIMBAD and 2MASS give positions near epoch 2000, so both are searched around the star's place at J2000.
+    ra2000, dec2000 = propagate_position(ra, dec, pmra, pmdec, 2016.0, 2000.0)
+
+    # 2. SIMBAD classification (CfA Harvard primary, Strasbourg CDS backup, IDIA mirror after both). Since 1.17.0 an
+    # entry is the star's own only when it carries the star's Gaia DR3 identifier or lies within
+    # simbad_match_radius_arcsec of the star's J2000 position (`assign_simbad_entry`); any other entry in the cone
+    # is recorded under vetting_archive.simbad_neighbours and gives the star no type.
     try:
         q_sim = (
-            f"SELECT b.main_id, b.otype_txt, DISTANCE(POINT('ICRS', b.ra, b.dec), POINT('ICRS', {ra:.6f}, {dec:.6f}))*3600.0 AS sep_arcsec "
-            f"FROM basic AS b WHERE 1=CONTAINS(POINT('ICRS', b.ra, b.dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, 0.0014)) "
+            f"SELECT b.main_id, b.otype_txt, DISTANCE(POINT('ICRS', b.ra, b.dec), POINT('ICRS', {ra2000:.6f}, {dec2000:.6f}))*3600.0 AS sep_arcsec "
+            f"FROM basic AS b WHERE 1=CONTAINS(POINT('ICRS', b.ra, b.dec), CIRCLE('ICRS', {ra2000:.6f}, {dec2000:.6f}, 0.0014)) "
             f"ORDER BY sep_arcsec ASC"
         )
         s_rows, m_sim, _ = _tap_query_cached(urls=SIMBAD_TAP_URLS, fallback_urls=SIMBAD_TAP_FALLBACK_URLS, query=q_sim, archive="simbad", release="live", cache=cache, timeout_s=15)
         manifests.append(m_sim)
-        if not s_rows:
-            q_sim_id = (
-                f"SELECT b.main_id, b.otype_txt FROM basic AS b "
-                f"JOIN ident AS i ON b.oid = i.oidref WHERE i.id = 'Gaia DR3 {sid}'"
-            )
-            s_rows, m_sim_id, _ = _tap_query_cached(urls=SIMBAD_TAP_URLS, fallback_urls=SIMBAD_TAP_FALLBACK_URLS, query=q_sim_id, archive="simbad", release="live", cache=cache, timeout_s=15)
-            manifests.append(m_sim_id)
+        q_sim_id = (
+            f"SELECT b.main_id, b.otype_txt FROM basic AS b "
+            f"JOIN ident AS i ON b.oid = i.oidref WHERE i.id = 'Gaia DR3 {sid}'"
+        )
+        id_rows, m_sim_id, _ = _tap_query_cached(urls=SIMBAD_TAP_URLS, fallback_urls=SIMBAD_TAP_FALLBACK_URLS, query=q_sim_id, archive="simbad", release="live", cache=cache, timeout_s=15)
+        manifests.append(m_sim_id)
+        assigned = assign_simbad_entry(s_rows, id_rows, float(vcfg["simbad_match_radius_arcsec"]))
+        own = assigned["own"]
         # Three distinct outcomes: ok + entry (simbad_type = its otype, None if SIMBAD gives none), ok + no entry
         # (simbad_type None, simbad_entry False: a real negative answer), failed (simbad_type None, status "failed: ...").
-        va["simbad_entry"] = bool(s_rows)
-        if s_rows:
-            otype = s_rows[0].get("otype_txt")
+        va["simbad_entry"] = own is not None
+        va["simbad_matched_by"] = assigned["matched_by"]
+        va["simbad_neighbours"] = assigned["neighbours"]
+        if own is not None:
+            otype = own.get("otype_txt")
             out["simbad_type"] = str(otype) if otype else None
-            out["name"] = str(s_rows[0].get("main_id") or out["name"])
+            out["name"] = str(own.get("main_id") or out["name"])
             out["known_in_literature"] = True
         else:
             out["simbad_type"] = None
@@ -1609,7 +1712,25 @@ def enrich_star_live_for_vetting(
     except Exception as exc:
         out["simbad_type"] = None
         va.pop("simbad_entry", None)
+        va.pop("simbad_matched_by", None)
+        va.pop("simbad_neighbours", None)
         qs["simbad"] = _failed(exc)
+
+    # 2b. 2MASS point-source row, its quality flags and its 2MASS neighbours (IRSA Gator fast path -> IRSA TAP),
+    # since 1.17.0: input of the `tmass_quality` check
+    try:
+        tm_rows, tm_mans = _fetch_tmass_cone(ra2000, dec2000, cache)
+        manifests.extend(tm_mans)
+        rec = tmass_psc_record(tm_rows, ra2000, dec2000, float(vcfg["tmass_match_radius_arcsec"]))
+        if rec is None:
+            va.pop("tmass_psc", None)
+            qs["tmass_psc"] = "no_coverage"
+        else:
+            va["tmass_psc"] = rec
+            qs["tmass_psc"] = "ok"
+    except Exception as exc:
+        va.pop("tmass_psc", None)
+        qs["tmass_psc"] = _failed(exc)
 
     # 3a. AllWISE coadd quality (IRSA Gator fast path -> IRSA TAP -> NOIRLab Data Lab backup)
     aw_rows: list[dict[str, Any]] = []

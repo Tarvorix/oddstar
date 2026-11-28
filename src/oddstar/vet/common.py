@@ -68,7 +68,9 @@ def simbad_lookup(star: dict[str, Any]) -> dict[str, Any]:
     - A fixture or hand-built dict without a recorded status counts an explicit, non-None `simbad_type`.
 
     Returns {"evaluated", "simbad_type", "entry", "query_status"}; `entry` is None when it cannot be told (a
-    record enriched before `vetting_archive.simbad_entry` was written).
+    record enriched before `vetting_archive.simbad_entry` was written). A successful live lookup also returns
+    "neighbours": the SIMBAD objects near the star that are not the star (`vetting_archive.simbad_neighbours`,
+    since 1.17.0); they never give the star a type.
     """
     va = star.get("vetting_archive") or {}
     status = (va.get("query_status") or {}).get("simbad")
@@ -79,7 +81,8 @@ def simbad_lookup(star: dict[str, Any]) -> dict[str, Any]:
         entry = va.get("simbad_entry")
         if entry is None and stype is not None:
             entry = True
-        return {"evaluated": True, "simbad_type": None if stype is None else str(stype), "entry": entry, "query_status": "ok"}
+        return {"evaluated": True, "simbad_type": None if stype is None else str(stype), "entry": entry, "query_status": "ok",
+                "neighbours": list(va.get("simbad_neighbours") or [])}
     if "live_enriched" in star:
         return {"evaluated": False, "simbad_type": None, "entry": None, "query_status": "not run"}
     if stype is None:
@@ -91,6 +94,11 @@ def simbad_note(sim: dict[str, Any]) -> str:
     """Short text for a SIMBAD lookup outcome from `simbad_lookup`."""
     if not sim["evaluated"]:
         return f"SIMBAD lookup not available (query_status simbad={sim['query_status']})"
+    typed = [n for n in (sim.get("neighbours") or []) if n.get("otype")]
+    near = ""
+    if typed:
+        n0 = typed[0]
+        near = f" (nearby SIMBAD object {n0.get('main_id')}, type {n0['otype']}, {float(n0['sep_arcsec']):.1f}\" away, is another star)"
     if sim["simbad_type"] is None:
-        return "SIMBAD: no entry" if sim["entry"] is not True else "SIMBAD: entry without object type"
-    return f"SIMBAD type={sim['simbad_type']}"
+        return ("SIMBAD: no entry" if sim["entry"] is not True else "SIMBAD: entry without object type") + near
+    return f"SIMBAD type={sim['simbad_type']}" + near

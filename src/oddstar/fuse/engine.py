@@ -34,6 +34,7 @@ CHANNEL_INSTRUMENT_GROUP: dict[str, str] = {
 ARTIFACT_INTEGRITY_CHECKS = {
     "xmatch_integrity",
     "wise_quality",
+    "tmass_quality",
     "centroid_offset",
     "single_frames",
     "systematics_window",
