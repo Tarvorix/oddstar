@@ -1,0 +1,22 @@
+{
+  "check": "evolved",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "abs_g_mag": 0.5126462189912733,
+    "is_evolved": false,
+    "teff_k": 6999.527,
+    "teff_k_source": "gspphot"
+  },
+  "note": "HR position M_G=0.51, Teff=7000 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+  "source_evidence": {
+    "bytes": 294,
+    "path": "runs/v1180-halo-b8a-generic_outlier/vet_evidence/766938634870850432/vet_evolved.json",
+    "sha256": "3ef63770fbb62e4793111340c4cf549a88e36dfa1383e6de2d5af8eda3bceaa1"
+  },
+  "status": "pass"
+}

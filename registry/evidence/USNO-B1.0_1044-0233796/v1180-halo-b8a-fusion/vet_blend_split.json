@@ -1,0 +1,21 @@
+{
+  "check": "blend_split",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "input_values": {
+      "blend_split_sources": null
+    },
+    "live_star": true,
+    "missing_inputs": [
+      "blend_split_sources"
+    ]
+  },
+  "note": "Missing input: modern high-resolution imaging (blend split) [vanishing_data.blend_split_sources; query_status highres_imaging=not run; the vanishing channel has no live ingestion for this product]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

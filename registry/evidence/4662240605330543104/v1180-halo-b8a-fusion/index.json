@@ -1,0 +1,46 @@
+{
+  "config_hash": "a839843951d5",
+  "config_hash_full": "a839843951d5e5ac9d2f0840b35b9804c7df1391189ff86e8f318c5f3987dee0",
+  "files": [
+    {
+      "bytes": 1271,
+      "channel": null,
+      "check": "centroid_offset",
+      "kind": "vetting",
+      "path": "vet_centroid_offset.json",
+      "sha256": "6b779a1114814b43b094bbed0b373bc941a548a77c0d92dc49b86f09fb0e1a16"
+    },
+    {
+      "bytes": 1277,
+      "channel": null,
+      "check": "centroid_offset",
+      "kind": "vetting",
+      "path": "vet_centroid_offset_2.json",
+      "sha256": "356c969f9d9118ca3c92df2e992286c63e774b5e792b460dea18e37d617bdec8"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier",
+    "ir_excess"
+  ],
+  "git_commit": "afca7a62df567ee7fb9cf1ed356afadf4e224e27",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1180-halo-b8a-fusion",
+  "scope": "rejection_only",
+  "source_id": "4662240605330543104",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-29T05:21:27.002093+00:00",
+  "vetting": [
+    {
+      "check": "centroid_offset",
+      "evidence": "vet_centroid_offset.json",
+      "status": "fail"
+    },
+    {
+      "check": "centroid_offset",
+      "evidence": "vet_centroid_offset_2.json",
+      "status": "fail"
+    }
+  ]
+}

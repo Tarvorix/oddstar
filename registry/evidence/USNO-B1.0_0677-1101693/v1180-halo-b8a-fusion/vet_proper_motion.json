@@ -1,0 +1,63 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [],
+      "match_radius_arcsec": 3.0,
+      "missing": [
+        "plate_images"
+      ],
+      "note": "Missing input: digitized first-epoch plate images at the catalogued position [vanishing_data.plate_images; query_status plate_images=failed: poss1_blue: plate cutout poss1_blue at 357.80539 -22.23640 is not readable: ValueError: not a FITS file: b'<HTML>\\n<HEAD> <TITLE>ERR; the vanishing channel has no live ingestion for this product]",
+      "place": null,
+      "verdict": null
+    },
+    "input_values": {
+      "dec_deg": -22.2364,
+      "nearest_gaia_track": {
+        "epoch": 2002.0,
+        "g_mag": 13.3048315,
+        "n_gaia_stars": 18,
+        "plate_epoch": 1954.5,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 41.56,
+        "source_id": "2341058481161255552"
+      },
+      "plate_neighbours": null,
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 357.805392,
+      "usno_dec_deg": -22.2364,
+      "usno_epoch": 1954.5,
+      "usno_ra_deg": 357.805392
+    },
+    "live_star": true,
+    "match_radius_arcsec": 3.0,
+    "missing_inputs": [
+      "plate_images"
+    ],
+    "moved_star_test": {
+      "missing": [
+        "plate_images"
+      ],
+      "neighbours": null,
+      "note": "Missing input: digitized first-epoch plate images at the catalogued position [vanishing_data.plate_images; query_status plate_images=failed: poss1_blue: plate cutout poss1_blue at 357.80539 -22.23640 is not readable: ValueError: not a FITS file: b'<HTML>\\n<HEAD> <TITLE>ERR; the vanishing channel has no live ingestion for this product]",
+      "verdict": null
+    },
+    "n_gaia_stars": 18,
+    "nearest_track_sep_arcsec": 41.56
+  },
+  "note": "No Gaia counterpart; paths of 18 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 41.56\" (Gaia DR3 2341058481161255552, at 2002.0) (match radius 3.0\"). Not settled for a star too faint for Gaia: Missing input: digitized first-epoch plate images at the catalogued position [vanishing_data.plate_images; query_status plate_images=failed: poss1_blue: plate cutout poss1_blue at 357.80539 -22.23640 is not readable: ValueError: not a FITS file: b'<HTML>\\n<HEAD> <TITLE>ERR; the vanishing channel has no live ingestion for this product]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

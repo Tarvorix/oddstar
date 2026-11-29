@@ -1,0 +1,141 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 9.53,
+        "ensemble_w2_amp_mag": 0.0733,
+        "n_comparison_stars": 10,
+        "n_visits": 22,
+        "target_ensemble_pearson_r": 0.835,
+        "target_variation": {
+          "active": true,
+          "chi2_w1": 0.2,
+          "chi2_w2": 1.71,
+          "jump_snr": 2.28,
+          "n_visits": 22,
+          "slope_snr": 4.16,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.1375
+      },
+      "status": "fail"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": null,
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [
+        {
+          "btjd": 3786.8221,
+          "depth_qlp_detrended": 0.0022,
+          "depth_qlp_vs_interior": 0.0109,
+          "depth_tesscut_detrended": 0.0075,
+          "depth_tesscut_vs_interior": 0.0449,
+          "edge_distance_days": 0.197,
+          "sector": 91
+        },
+        {
+          "btjd": 3787.0686,
+          "depth_qlp_detrended": -0.0011,
+          "depth_qlp_vs_interior": 0.0049,
+          "depth_tesscut_detrended": 0.0109,
+          "depth_tesscut_vs_interior": 0.0481,
+          "edge_distance_days": 0.443,
+          "sector": 91
+        },
+        {
+          "btjd": 3787.3186,
+          "depth_qlp_detrended": -0.0071,
+          "depth_qlp_vs_interior": -0.0034,
+          "depth_tesscut_detrended": 0.0022,
+          "depth_tesscut_vs_interior": 0.0355,
+          "edge_distance_days": 0.693,
+          "sector": 91
+        }
+      ],
+      "edge_blocked": true,
+      "events": [
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": -0.000293,
+          "bkg_excess_sigma": -0.01,
+          "bkg_flag": false,
+          "btjd": 1579.969,
+          "centroid_jump_px": 0.0076,
+          "centroid_jump_sigma": 2.67,
+          "deepest_coincident": true,
+          "depth": 0.0033,
+          "edge_distance_days": 1.756,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 10
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": -0.030372,
+          "bkg_excess_sigma": -0.76,
+          "bkg_flag": false,
+          "btjd": 2325.5451,
+          "centroid_jump_px": 0.0086,
+          "centroid_jump_sigma": 2.37,
+          "deepest_coincident": true,
+          "depth": 0.0013,
+          "edge_distance_days": 3.97,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 37
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.317806,
+          "bkg_excess_sigma": 0.38,
+          "bkg_flag": false,
+          "btjd": 2567.7256,
+          "centroid_jump_px": 0.0125,
+          "centroid_jump_sigma": 3.14,
+          "deepest_coincident": true,
+          "depth": 0.0026,
+          "edge_distance_days": 0.527,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 46
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 6.459114,
+          "bkg_excess_sigma": 37.38,
+          "bkg_flag": true,
+          "btjd": 3786.8221,
+          "centroid_jump_px": 0.0204,
+          "centroid_jump_sigma": 7.21,
+          "deepest_coincident": true,
+          "depth": 0.0022,
+          "edge_distance_days": 0.197,
+          "edge_flag": true,
+          "jump_flag": false,
+          "sector": 91
+        }
+      ],
+      "n_sectors": 4,
+      "status": "not_evaluated"
+    }
+  },
+  "note": "TESS: 0 event bin(s) above 0.030 in 4 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event); 3 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 91 BTJD 3787.069, 0.44 d from the edge (QLP/TESScut depth vs interior 0.0049/0.0481, detrended -0.001/0.011); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.073 mag (reduced chi2 9.53) vs target 0.138 mag, r=0.835; scan/zero-point systematic: target variation correlates with the field ensemble (r >= 0.70) and ensemble varies by >= 0.50 x the target amplitude",
+  "source_evidence": {
+    "bytes": 4604,
+    "path": "runs/v1180-halo-b8a-ir_timedomain/vet_evidence/3512511704498935936/vet_systematics_window.json",
+    "sha256": "7e1a6c6a7a792864ee6fa80315d856132836e7a7f8b8e5771800b0fc3789bb06"
+  },
+  "status": "fail"
+}

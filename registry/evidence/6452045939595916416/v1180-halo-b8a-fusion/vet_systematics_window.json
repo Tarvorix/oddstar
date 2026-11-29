@@ -1,0 +1,195 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 8.23,
+        "ensemble_w2_amp_mag": 0.0653,
+        "n_comparison_stars": 10,
+        "n_visits": 21,
+        "target_ensemble_pearson_r": 0.525,
+        "target_variation": {
+          "active": false,
+          "chi2_w1": 0.36,
+          "chi2_w2": 0.65,
+          "jump_snr": 1.85,
+          "n_visits": 21,
+          "slope_snr": 0.61,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.0785
+      },
+      "status": "pass"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": {
+      "bkg_excess_frac": 3.195918,
+      "bkg_excess_sigma": 539.71,
+      "excursion": true,
+      "growth": {
+        "depth_by_aperture": [
+          0.0065,
+          -0.00115,
+          0.00662,
+          0.02815
+        ],
+        "depth_from_pixels": 0.00772,
+        "depth_star": -0.00312,
+        "err_pixel": 0.209,
+        "err_star": 0.00184,
+        "flux_level": [
+          464.12,
+          592.65,
+          726.08,
+          759.26
+        ],
+        "n_px": [
+          4,
+          8,
+          20,
+          37
+        ],
+        "note": "depth by aperture (1, 1.6, 2.5, 3.5 px; 4, 8, 20, 37 pixels): 0.0065, -0.0011, 0.0066, 0.0282; the part that follows the star's light is -0.0031 +/- 0.0018, the part that follows the pixels is 0.0077 in the 1.6 px aperture (0.572 +/- 0.209 per pixel)",
+        "pixel_deficit": 0.5716,
+        "radii_px": [
+          1.0,
+          1.6,
+          2.5,
+          3.5
+        ],
+        "required_star_depth": 0.09665,
+        "sigma": 3.0,
+        "verdict": "not_background_like"
+      },
+      "n_box": 49,
+      "n_reference": 237,
+      "note": "the dip the search flagged (sector 94, BTJD 3867.983, depth 0.193, 24 h box): the background under the aperture is +3.196 of the star's flux against the rest of its segment (+539.7 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 4, 8, 20, 37 pixels): 0.0065, -0.0011, 0.0066, 0.0282; the part that follows the star's light is -0.0031 +/- 0.0018, the part that follows the pixels is 0.0077 in the 1.6 px aperture (0.572 +/- 0.209 per pixel)",
+      "search_dip": {
+        "btjd": 3867.98261,
+        "depth": 0.1933,
+        "duration_hours": 24.0,
+        "sector": 94,
+        "snr": 119.641
+      },
+      "sector": 94,
+      "verdict": "clear"
+    },
+    "search_dip_gap": null,
+    "signals": [
+      "optical_dips"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 3856.921,
+            "depth_qlp_detrended": 0.0099,
+            "depth_qlp_vs_interior": 0.1127,
+            "depth_tesscut_detrended": -0.0043,
+            "depth_tesscut_vs_interior": 0.0025,
+            "edge_distance_days": 0.125,
+            "sector": 94
+          },
+          {
+            "btjd": 3857.1803,
+            "depth_qlp_detrended": 0.0002,
+            "depth_qlp_vs_interior": 0.0705,
+            "depth_tesscut_detrended": -0.0049,
+            "depth_tesscut_vs_interior": 0.0005,
+            "edge_distance_days": 0.385,
+            "sector": 94
+          },
+          {
+            "btjd": 3857.4303,
+            "depth_qlp_detrended": -0.0062,
+            "depth_qlp_vs_interior": 0.0403,
+            "depth_tesscut_detrended": -0.0031,
+            "depth_tesscut_vs_interior": 0.0015,
+            "edge_distance_days": 0.635,
+            "sector": 94
+          }
+        ],
+        "length": 23,
+        "n_scalars": 161,
+        "sha256": "0ced04b7b9a5c0a9716dc7543dfe4d34844d593fd5995f86660258d9a5d42010",
+        "shape": [
+          23
+        ]
+      },
+      "edge_blocked": false,
+      "events": {
+        "_reduced": "array",
+        "head": [
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": -0.166719,
+            "bkg_excess_sigma": -1.06,
+            "bkg_flag": false,
+            "btjd": 1351.2509,
+            "centroid_jump_px": 0.0097,
+            "centroid_jump_sigma": 2.16,
+            "deepest_coincident": true,
+            "depth": 0.0031,
+            "edge_distance_days": 1.736,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 1
+          },
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": 0.800493,
+            "bkg_excess_sigma": 2.45,
+            "bkg_flag": false,
+            "btjd": 2059.4212,
+            "centroid_jump_px": 0.012,
+            "centroid_jump_sigma": 3.22,
+            "deepest_coincident": true,
+            "depth": 0.0021,
+            "edge_distance_days": 1.153,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 27
+          },
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": 4.742766,
+            "bkg_excess_sigma": 247.98,
+            "bkg_flag": true,
+            "btjd": 3867.9301,
+            "centroid_jump_px": 0.0407,
+            "centroid_jump_sigma": 13.32,
+            "deepest_coincident": false,
+            "depth": 0.1872,
+            "edge_distance_days": 0.57,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 94
+          }
+        ],
+        "length": 11,
+        "n_scalars": 143,
+        "sha256": "abd0134052fb1fb1f8b4e5f6d408a8f6297554d6b03758a3c0da966d458dd977",
+        "shape": [
+          11
+        ]
+      },
+      "n_sectors": 4,
+      "status": "fail"
+    }
+  },
+  "note": "TESS: 7 event bin(s) above 0.030 coincide with systematics, e.g. sector 94 BTJD 3867.930 (depth 0.187): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.065 mag (reduced chi2 8.23) vs target 0.079 mag, r=0.525; target W2 shows no significant variation to attribute",
+  "source_evidence": {
+    "bytes": 14698,
+    "path": "runs/v1180-halo-b8a-optical_dips/vet_evidence/6452045939595916416/vet_systematics_window.json",
+    "sha256": "2db7ccd39204ef60a7f45328b03548a36e12439e00b8fa4bd1773d83f6262904"
+  },
+  "status": "fail"
+}

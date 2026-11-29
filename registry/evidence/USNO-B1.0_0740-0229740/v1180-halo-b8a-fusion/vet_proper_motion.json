@@ -1,0 +1,74 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "n_gaia_in_cone": 0,
+      "n_ps1_in_cone": 0,
+      "note": "No Gaia star was, and no Pan-STARRS object is, within 3.0\" of the place where 1 first-epoch plate image(s) (1954) show the source",
+      "place": {
+        "east_arcsec": 0.3,
+        "epoch": 1954.3,
+        "n_images": 1,
+        "north_arcsec": 0.28,
+        "of_position": [
+          160.254175,
+          -15.985992
+        ]
+      },
+      "verdict": false
+    },
+    "input_values": {
+      "dec_deg": -15.985992,
+      "nearest_gaia_track": {
+        "epoch": 2002.0,
+        "g_mag": 20.256454,
+        "n_gaia_stars": 22,
+        "plate_epoch": 1954.3,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 31.61,
+        "source_id": "3749373855178620288"
+      },
+      "plate_neighbours": [],
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 160.254175,
+      "usno_dec_deg": -15.985992,
+      "usno_epoch": 1954.3,
+      "usno_ra_deg": 160.254175
+    },
+    "match_radius_arcsec": 3.0,
+    "moved_star_test": {
+      "missing": [],
+      "n_objects_in_radius": 0,
+      "neighbours": [],
+      "note": "Of 0 Pan-STARRS object(s) between 3.0\" and 10.0\" none is the source, moved: none in the radius",
+      "plate_moved_max_dmag": 1.5,
+      "source_first_epoch_images": 2,
+      "source_first_epoch_seen": 1,
+      "verdict": false
+    },
+    "n_gaia_stars": 22,
+    "nearest_track_sep_arcsec": 31.61
+  },
+  "note": "No Gaia counterpart; paths of 22 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 31.61\" (Gaia DR3 3749373855178620288, at 2002.0) (match radius 3.0\"). No Gaia star was, and no Pan-STARRS object is, within 3.0\" of the place where 1 first-epoch plate image(s) (1954) show the source. Of 0 Pan-STARRS object(s) between 3.0\" and 10.0\" none is the source, moved: none in the radius",
+  "source_evidence": {
+    "bytes": 2105,
+    "path": "runs/v1180-halo-b8a-vanishing/vet_evidence/USNO-B1.0 0740-0229740/vet_proper_motion.json",
+    "sha256": "c4d218430d0f5179da9f033c78d8648544e3e12167a45f0b5731bf4d0fe95f53"
+  },
+  "status": "pass"
+}

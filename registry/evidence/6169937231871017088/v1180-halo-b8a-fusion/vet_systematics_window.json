@@ -1,0 +1,68 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 16.14,
+        "ensemble_w2_amp_mag": 0.1018,
+        "n_comparison_stars": 10,
+        "n_visits": 22,
+        "target_ensemble_pearson_r": 0.948,
+        "target_variation": {
+          "active": true,
+          "chi2_w1": 0.31,
+          "chi2_w2": 2.21,
+          "jump_snr": 3.07,
+          "n_visits": 22,
+          "slope_snr": 5.18,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.143
+      },
+      "status": "fail"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": null,
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [],
+      "edge_blocked": false,
+      "events": [
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": -0.020648,
+          "bkg_excess_sigma": -0.49,
+          "bkg_flag": false,
+          "btjd": 1604.0106,
+          "centroid_jump_px": 0.0139,
+          "centroid_jump_sigma": 2.8,
+          "deepest_coincident": true,
+          "depth": 0.0094,
+          "edge_distance_days": 3.619,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 11
+        }
+      ],
+      "n_sectors": 1,
+      "status": "pass"
+    }
+  },
+  "note": "TESS: 0 event bin(s) above 0.030 in 1 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.102 mag (reduced chi2 16.14) vs target 0.143 mag, r=0.948; scan/zero-point systematic: target variation correlates with the field ensemble (r >= 0.70) and ensemble varies by >= 0.50 x the target amplitude",
+  "source_evidence": {
+    "bytes": 1930,
+    "path": "runs/v1180-halo-b8a-ir_timedomain/vet_evidence/6169937231871017088/vet_systematics_window.json",
+    "sha256": "18e03272ed82ddaf118b14eb9d31efc133dd750e27eaf81d5368aa04dbbd79bd"
+  },
+  "status": "fail"
+}

@@ -1,0 +1,26 @@
+{
+  "check": "depth",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "depth_margin_mag": 2.151,
+    "input_values": {
+      "panstarrs_depth_mag": 22.201,
+      "usno_mag_r": 20.05
+    },
+    "later_depth_mag": 22.201,
+    "min_depth_margin_mag": 2.0,
+    "usno_mag": 20.05
+  },
+  "note": "Later survey depth (22.2 mag) exceeds early mag (20.1) by 2.2 mag (min 2.0)",
+  "source_evidence": {
+    "bytes": 360,
+    "path": "runs/v1180-halo-b8a-vanishing/vet_evidence/USNO-B1.0 1162-0198146/vet_depth.json",
+    "sha256": "0259b6b01400dba77202187ab34fb61db31bc1bfdfc04f46810ac2d30738a659"
+  },
+  "status": "pass"
+}

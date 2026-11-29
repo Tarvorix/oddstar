@@ -1,0 +1,204 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "n_gaia_in_cone": 0,
+      "n_ps1_in_cone": 3,
+      "note": "No Gaia star was, and no Pan-STARRS object is, within 3.0\" of the place where 1 first-epoch plate image(s) (1954) show the source",
+      "place": {
+        "east_arcsec": 1.4,
+        "epoch": 1954.3,
+        "n_images": 1,
+        "north_arcsec": -0.96,
+        "of_position": [
+          211.45372,
+          -13.561328
+        ]
+      },
+      "verdict": false
+    },
+    "input_values": {
+      "dec_deg": -13.561328,
+      "nearest_gaia_track": {
+        "epoch": 2002.0,
+        "g_mag": 21.47362,
+        "n_gaia_stars": 56,
+        "plate_epoch": 1966.9,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 10.34,
+        "source_id": "6302385227184926208"
+      },
+      "plate_neighbours": [
+        {
+          "dmag": null,
+          "first_epoch_images": 2,
+          "first_epoch_seen": 0,
+          "kind": "could_be_the_source_moved",
+          "n_detections": 2,
+          "objID": "91722114527675733",
+          "r_mag": null,
+          "sep_arcsec": 4.48,
+          "track": {
+            "first_epoch": 1954.3,
+            "first_to_now_arcsec": 5.1,
+            "kind": "open",
+            "later": [
+              {
+                "d_line_arcsec": 3.9,
+                "d_stay_arcsec": 7.49,
+                "plate_epoch": 1995.41,
+                "survey": "poss2ukstu_red"
+              },
+              {
+                "d_line_arcsec": 4.68,
+                "d_stay_arcsec": 7.15,
+                "plate_epoch": 1982.522,
+                "survey": "poss2ukstu_blue"
+              },
+              {
+                "d_line_arcsec": 4.44,
+                "d_stay_arcsec": 7.79,
+                "plate_epoch": 1992.313,
+                "survey": "poss2ukstu_ir"
+              }
+            ],
+            "max_residual_arcsec": 1.0,
+            "min_images": 2,
+            "n_first_epoch": 1,
+            "n_on_line": 0,
+            "n_stayed": 0,
+            "why": "3 later image(s) usable: 0 on the line, 0 at the first-epoch place"
+          }
+        },
+        {
+          "dmag": null,
+          "first_epoch_images": 2,
+          "first_epoch_seen": 2,
+          "kind": "on_the_plates_where_it_is_now",
+          "n_detections": 3,
+          "objID": "91722114524655636",
+          "r_mag": null,
+          "sep_arcsec": 5.64,
+          "track": null
+        },
+        {
+          "dmag": 0.2,
+          "first_epoch_images": 2,
+          "first_epoch_seen": 2,
+          "kind": "on_the_plates_where_it_is_now",
+          "n_detections": 80,
+          "objID": "91722114522335311",
+          "r_mag": 17.990400314331055,
+          "sep_arcsec": 6.94,
+          "track": null
+        }
+      ],
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 211.45372,
+      "usno_dec_deg": -13.561328,
+      "usno_epoch": 1966.9,
+      "usno_ra_deg": 211.45372
+    },
+    "live_star": true,
+    "match_radius_arcsec": 3.0,
+    "missing_inputs": [
+      "plate_neighbours"
+    ],
+    "moved_star_test": {
+      "missing": [
+        "plate_neighbours"
+      ],
+      "n_objects_in_radius": 3,
+      "neighbours": [
+        {
+          "dmag": null,
+          "first_epoch_images": 2,
+          "first_epoch_seen": 0,
+          "kind": "could_be_the_source_moved",
+          "n_detections": 2,
+          "objID": "91722114527675733",
+          "r_mag": null,
+          "sep_arcsec": 4.48,
+          "track": {
+            "first_epoch": 1954.3,
+            "first_to_now_arcsec": 5.1,
+            "kind": "open",
+            "later": [
+              {
+                "d_line_arcsec": 3.9,
+                "d_stay_arcsec": 7.49,
+                "plate_epoch": 1995.41,
+                "survey": "poss2ukstu_red"
+              },
+              {
+                "d_line_arcsec": 4.68,
+                "d_stay_arcsec": 7.15,
+                "plate_epoch": 1982.522,
+                "survey": "poss2ukstu_blue"
+              },
+              {
+                "d_line_arcsec": 4.44,
+                "d_stay_arcsec": 7.79,
+                "plate_epoch": 1992.313,
+                "survey": "poss2ukstu_ir"
+              }
+            ],
+            "max_residual_arcsec": 1.0,
+            "min_images": 2,
+            "n_first_epoch": 1,
+            "n_on_line": 0,
+            "n_stayed": 0,
+            "why": "3 later image(s) usable: 0 on the line, 0 at the first-epoch place"
+          }
+        },
+        {
+          "dmag": null,
+          "first_epoch_images": 2,
+          "first_epoch_seen": 2,
+          "kind": "on_the_plates_where_it_is_now",
+          "n_detections": 3,
+          "objID": "91722114524655636",
+          "r_mag": null,
+          "sep_arcsec": 5.64,
+          "track": null
+        },
+        {
+          "dmag": 0.2,
+          "first_epoch_images": 2,
+          "first_epoch_seen": 2,
+          "kind": "on_the_plates_where_it_is_now",
+          "n_detections": 80,
+          "objID": "91722114522335311",
+          "r_mag": 17.990400314331055,
+          "sep_arcsec": 6.94,
+          "track": null
+        }
+      ],
+      "note": "Pan-STARRS object 91722114527675733 lies 4.48\" from the plate position, has no r magnitude, and no first-epoch plate shows it where it is now (0 of 2 images): it may be the plate source, moved; later plates: 3 later image(s) usable: 0 on the line, 0 at the first-epoch place",
+      "plate_moved_max_dmag": 1.5,
+      "source_first_epoch_images": 2,
+      "source_first_epoch_seen": 1,
+      "verdict": null
+    },
+    "n_gaia_stars": 56,
+    "nearest_track_sep_arcsec": 10.34
+  },
+  "note": "No Gaia counterpart; paths of 56 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 10.34\" (Gaia DR3 6302385227184926208, at 2002.0) (match radius 3.0\"). Not settled for a star too faint for Gaia: Pan-STARRS object 91722114527675733 lies 4.48\" from the plate position, has no r magnitude, and no first-epoch plate shows it where it is now (0 of 2 images): it may be the plate source, moved; later plates: 3 later image(s) usable: 0 on the line, 0 at the first-epoch place",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

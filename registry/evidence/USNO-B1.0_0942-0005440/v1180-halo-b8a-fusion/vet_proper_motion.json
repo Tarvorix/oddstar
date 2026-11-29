@@ -1,0 +1,125 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "note": "No first-epoch plate image shows the source, so there is no measured place to compare at",
+      "place": null,
+      "verdict": false
+    },
+    "input_values": {
+      "dec_deg": 4.283914,
+      "nearest_gaia_track": {
+        "epoch": 1995.34,
+        "g_mag": 12.931961,
+        "n_gaia_stars": 11,
+        "plate_epoch": 1973.8,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 6.17,
+        "source_id": "2554387165996033152"
+      },
+      "plate_neighbours": [
+        {
+          "dmag": null,
+          "first_epoch_images": 0,
+          "first_epoch_seen": 0,
+          "kind": "could_be_the_source_moved",
+          "n_detections": 2,
+          "objID": "113130091397999945",
+          "r_mag": null,
+          "sep_arcsec": 6.0,
+          "track": {
+            "kind": "open",
+            "later": [],
+            "max_residual_arcsec": 1.0,
+            "min_images": 2,
+            "n_first_epoch": 0,
+            "why": "no first-epoch image shows the source"
+          }
+        },
+        {
+          "dmag": -6.32,
+          "first_epoch_images": 0,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 96,
+          "objID": "113140091398450420",
+          "r_mag": 12.964400291442871,
+          "sep_arcsec": 6.41,
+          "track": null
+        }
+      ],
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 9.136664,
+      "usno_dec_deg": 4.283914,
+      "usno_epoch": 2000.0,
+      "usno_ra_deg": 9.136664
+    },
+    "live_star": true,
+    "match_radius_arcsec": 3.0,
+    "missing_inputs": [
+      "plate_neighbours"
+    ],
+    "moved_star_test": {
+      "missing": [
+        "plate_neighbours"
+      ],
+      "n_objects_in_radius": 2,
+      "neighbours": [
+        {
+          "dmag": null,
+          "first_epoch_images": 0,
+          "first_epoch_seen": 0,
+          "kind": "could_be_the_source_moved",
+          "n_detections": 2,
+          "objID": "113130091397999945",
+          "r_mag": null,
+          "sep_arcsec": 6.0,
+          "track": {
+            "kind": "open",
+            "later": [],
+            "max_residual_arcsec": 1.0,
+            "min_images": 2,
+            "n_first_epoch": 0,
+            "why": "no first-epoch image shows the source"
+          }
+        },
+        {
+          "dmag": -6.32,
+          "first_epoch_images": 0,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 96,
+          "objID": "113140091398450420",
+          "r_mag": 12.964400291442871,
+          "sep_arcsec": 6.41,
+          "track": null
+        }
+      ],
+      "note": "Pan-STARRS object 113130091397999945 lies 6.0\" from the plate position, has no r magnitude, and no first-epoch plate shows it where it is now (0 of 0 images): it may be the plate source, moved; later plates: no first-epoch image shows the source",
+      "plate_moved_max_dmag": 1.5,
+      "source_first_epoch_images": 1,
+      "source_first_epoch_seen": 0,
+      "verdict": null
+    },
+    "n_gaia_stars": 11,
+    "nearest_track_sep_arcsec": 6.17
+  },
+  "note": "No Gaia counterpart; paths of 11 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 6.17\" (Gaia DR3 2554387165996033152, at 1995.34) (match radius 3.0\"). Not settled for a star too faint for Gaia: Pan-STARRS object 113130091397999945 lies 6.0\" from the plate position, has no r magnitude, and no first-epoch plate shows it where it is now (0 of 0 images): it may be the plate source, moved; later plates: no first-epoch image shows the source",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

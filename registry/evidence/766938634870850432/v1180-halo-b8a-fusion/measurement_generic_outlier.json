@@ -1,0 +1,69 @@
+{
+  "caveats": [
+    "Hypothesis-free outlier score provides leads only; every driving feature must pass domain vetting.",
+    "Modalities not observed (feature set to 0.0, no evidence either way): ir_var_chi2, dip_snr, spec_line_snr, vanished_margin, radio_snr."
+  ],
+  "channel": "generic_outlier",
+  "epochs": [
+    "multi-archive"
+  ],
+  "extra": {},
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "score": {
+    "channel": "generic_outlier",
+    "false_alarm_prob": 9.8649705683863e-07,
+    "feature_contributions": {
+      "bp_rp": -1.757552000000004,
+      "chi_w4": -0.24309406075199913,
+      "delta_m_sigma": -6.23090831770074,
+      "dip_snr": 0.0,
+      "ir_var_chi2": 0.0,
+      "j_ks": -0.7280000000000015,
+      "ks_w3": -0.09473184824108996,
+      "radio_snr": 0.0,
+      "ruwe": 1.3849447999999995,
+      "spec_line_snr": 0.0,
+      "vanished_margin": 0.0,
+      "w3_w4": -1.868939355099567
+    },
+    "flagged": true,
+    "rank_score": 1.5032215453055005,
+    "raw_statistic": 6.922591043375838,
+    "source_id": "766938634870850432",
+    "summary": "Outlier iForest_q=0.996, LOF_q=0.997, ||z||=6.92"
+  },
+  "source_id": "766938634870850432",
+  "uncertainties": {
+    "iforest_score": 0.02,
+    "lof_score": 0.1
+  },
+  "values": {
+    "iforest_quantile": 0.996,
+    "iforest_score": 0.544733010319935,
+    "lof_quantile": 0.997,
+    "lof_score": 2.4172772549418253,
+    "max_abs_z": 6.23090831770074,
+    "present_dip_snr": 0.0,
+    "present_ir_var_chi2": 0.0,
+    "present_radio_snr": 0.0,
+    "present_spec_line_snr": 0.0,
+    "present_vanished_margin": 0.0,
+    "z_bp_rp": -1.757552000000004,
+    "z_chi_w4": -0.24309406075199913,
+    "z_delta_m_sigma": -6.23090831770074,
+    "z_dip_snr": 0.0,
+    "z_ir_var_chi2": 0.0,
+    "z_j_ks": -0.7280000000000015,
+    "z_ks_w3": -0.09473184824108996,
+    "z_norm": 6.922591043375838,
+    "z_radio_snr": 0.0,
+    "z_ruwe": 1.3849447999999995,
+    "z_spec_line_snr": 0.0,
+    "z_vanished_margin": 0.0,
+    "z_w3_w4": -1.868939355099567
+  }
+}

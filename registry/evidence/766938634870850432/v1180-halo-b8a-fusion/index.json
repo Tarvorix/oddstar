@@ -1,0 +1,131 @@
+{
+  "config_hash": "a839843951d5",
+  "config_hash_full": "a839843951d5e5ac9d2f0840b35b9804c7df1391189ff86e8f318c5f3987dee0",
+  "files": [
+    {
+      "bytes": 2040,
+      "channel": "generic_outlier",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_generic_outlier.json",
+      "sha256": "8446e5cc756e023dc25fcc21d0e74109458ebe56aba6dc7216f9b88bd2c62450"
+    },
+    {
+      "bytes": 517,
+      "channel": null,
+      "check": "astrometry",
+      "kind": "vetting",
+      "path": "vet_astrometry.json",
+      "sha256": "54b3a9160f4b4707c8ee910eccc3f8bb25e9525467816d558db02e25ce3d69e2"
+    },
+    {
+      "bytes": 318,
+      "channel": null,
+      "check": "companion",
+      "kind": "vetting",
+      "path": "vet_companion.json",
+      "sha256": "f6283268aaaf8cf55e1def901cd87741e2a55d21442c660a1b46b740d76d5f06"
+    },
+    {
+      "bytes": 620,
+      "channel": null,
+      "check": "evolved",
+      "kind": "vetting",
+      "path": "vet_evolved.json",
+      "sha256": "6140711ae018d65e2c88872b7b9e7b1c46a7cc590b506ca0e4fa8a7c2e9cdcb7"
+    },
+    {
+      "bytes": 827,
+      "channel": null,
+      "check": "extinction",
+      "kind": "vetting",
+      "path": "vet_extinction.json",
+      "sha256": "a695516f451624ed2ba743692bac77f600766a669cf55ae7cdbc7d96fc51c219"
+    },
+    {
+      "bytes": 1338,
+      "channel": null,
+      "check": "known_variable",
+      "kind": "vetting",
+      "path": "vet_known_variable.json",
+      "sha256": "959b180a1ce5f53d32b020d315cb5949d76f6448313ecc3aaf3ad17374407673"
+    },
+    {
+      "bytes": 656,
+      "channel": null,
+      "check": "metallicity",
+      "kind": "vetting",
+      "path": "vet_metallicity.json",
+      "sha256": "72cc1a43693fad74a60b3f0d794008fcdc0c6bd85a98aa122cb849b28cd37a3b"
+    },
+    {
+      "bytes": 376,
+      "channel": null,
+      "check": "parameter_agreement",
+      "kind": "vetting",
+      "path": "vet_parameter_agreement.json",
+      "sha256": "0767bf75b93cce998153005f4560a0bdd66fc4e8442c7920b6219571117ef3cc"
+    },
+    {
+      "bytes": 703,
+      "channel": null,
+      "check": "xmatch_integrity",
+      "kind": "vetting",
+      "path": "vet_xmatch_integrity.json",
+      "sha256": "984b32f9f32d2c58dfc31343e700d7a4aa7acb609e05072540234ce1e09a5182"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier"
+  ],
+  "git_commit": "afca7a62df567ee7fb9cf1ed356afadf4e224e27",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1180-halo-b8a-fusion",
+  "scope": "full",
+  "source_id": "766938634870850432",
+  "tier": "Explained",
+  "timestamp_utc": "2026-11-29T05:21:25.848446+00:00",
+  "vetting": [
+    {
+      "check": "astrometry",
+      "evidence": "vet_astrometry.json",
+      "status": "pass"
+    },
+    {
+      "check": "companion",
+      "evidence": "vet_companion.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "evolved",
+      "evidence": "vet_evolved.json",
+      "status": "pass"
+    },
+    {
+      "check": "extinction",
+      "evidence": "vet_extinction.json",
+      "status": "pass"
+    },
+    {
+      "check": "known_variable",
+      "evidence": "vet_known_variable.json",
+      "status": "fail"
+    },
+    {
+      "check": "metallicity",
+      "evidence": "vet_metallicity.json",
+      "status": "fail"
+    },
+    {
+      "check": "parameter_agreement",
+      "evidence": "vet_parameter_agreement.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "xmatch_integrity",
+      "evidence": "vet_xmatch_integrity.json",
+      "status": "pass"
+    }
+  ]
+}
