@@ -1,0 +1,130 @@
+{
+  "record_version": 1,
+  "run_id": "v1180-halo-b9a-ir_excess",
+  "searches": [
+    {
+      "certificate": "validation/certificates/ir_excess-dr3-a839843951d5.json",
+      "channel": "ir_excess",
+      "config_hash": "a839843951d5",
+      "cuts": [
+        {
+          "count_after": 1000,
+          "count_before": 1000,
+          "cut_name": "gaia_halo_live",
+          "description": "Live Gaia DR3 x AllWISE x 2MASS region='halo' (n=1000, after_random_index=1072197607)"
+        }
+      ],
+      "flagged": [
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 17.199393889355118,
+          "source_id": "4566357968675469824",
+          "summary": "W4_obs/W4_phot=0.74 (chi_emp_w4=-1.02, model chi_w4=2.76, f_dust=0.0088, T_dust=396K [367-420]; photosphere=sample_locus, N_locus=993)"
+        }
+      ],
+      "gaia_release": "dr3",
+      "git_commit": "9cd59cc2cabe1ab61e59a4220d3e172196e996b7",
+      "n_flagged": 1,
+      "n_searched": 1000,
+      "sample": {
+        "file": "samples/103e00c77c526318.json",
+        "n": 1000,
+        "source_ids_sha256": "103e00c77c5263180bf30ded202d0e5f497ebc354d484d39f39a71ba4e0ca95f"
+      },
+      "search_payload_sha256": "5b56bfc0bb2927d487738ce697a726a13ad08b9ca23784b12344d0372d3d0006",
+      "seed": 20261116,
+      "vetting": {
+        "4566357968675469824": [
+          {
+            "check": "xmatch_integrity",
+            "note": "Gaia-to-WISE propagated sep=0.100 arcsec, neighbours=1",
+            "status": "pass"
+          },
+          {
+            "check": "wise_quality",
+            "note": "cc_flags=0000, ext_flg=0, ph_qual=AAAC, w4rchi2=0.92, w4m=15, w4nm=1/15",
+            "status": "fail"
+          },
+          {
+            "check": "centroid_offset",
+            "note": "W4 image centroid not measured or too uncertain to bound the offset: W3 offset=1.21\"+/-0.09\" (limit 2.27\", pass); W4 offset=4.37\"+/-2.06\" (limit 4.20\", non_constraining) [queries: cutouts_wise=ok]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "neighbours",
+            "note": "0 catalogued neighbours inside W4 beam contributing 0.00% of the target W3/W4 flux",
+            "status": "pass"
+          },
+          {
+            "check": "radio_counterpart",
+            "note": "No radio continuum counterparts within 10.0 arcsec (remember <10% of dusty galaxies are radio-loud)",
+            "status": "pass"
+          },
+          {
+            "check": "deep_imaging",
+            "note": "Seeing-limited screen found a likely contaminant: LS DR10 source at 7.28\" (non-PSF source inside the W4 beam with unWISE flux >= 50% of the target excess)",
+            "status": "fail"
+          },
+          {
+            "check": "chance_alignment",
+            "note": "Measured AllWISE density: W3: 2 src >= 1.42 mJy in 282036 arcsec2 (n=7.09e-06/arcsec2), r=2.27\" -> P=0.0001; W4: 2 src >= 1.28 mJy in 282036 arcsec2 (n=7.09e-06/arcsec2), r=6.00\" -> P=0.0008 (limit P <= 0.01)",
+            "status": "pass"
+          },
+          {
+            "check": "extragalactic_colours",
+            "note": "WISE colors W1-W2=-0.00, W2-W3=1.67; photosphere-subtracted excess colours W1-W2=+0.64, W2-W3=+3.95, W3-W4=+1.33 (reported only: hot circumstellar dust occupies the same colour region as AGN, so excess colours alone do not discriminate)",
+            "status": "pass"
+          },
+          {
+            "check": "cirrus",
+            "note": "line-of-sight SFD E(B-V)=0.0567 (S&F 0.0487, I100=2.7396 MJy/sr); Atlas background rms W3=0.05, W4=0.40 mJy/beam within limits (E(B-V) <= 0.25, rms <= 5.0 mJy)",
+            "status": "pass"
+          },
+          {
+            "check": "single_frames",
+            "note": "3/16 single frames consistent (18.75%), max/median=185.09",
+            "status": "fail"
+          },
+          {
+            "check": "moving_object",
+            "note": "1 of 1 visit ephemeris queries not usable: [\"failed: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\\\n# Ticket: 188323735488109602\\\\nSkyBoT asteroid conesearch -> numIntAstromJ2000_para[1]: computeEphemeris: \\\\nProgram received signal SIGBUS: Access to an undefined portion of a memory object.\\\\n\\\\n'\"] [queries: wise_l1b=ok; skybot=failed: ArchiveAccessError: SkyBoT returned error \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "second_instrument",
+            "note": "No archival Spitzer, AKARI, IRAS or Herschel photometry near 22 micron at this position (SPHEREx ends at 5 micron: see spherex_colours) [queries: second_instrument=ok]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "spherex_colours",
+            "note": "No SPHEREx comparison is stored for this star (`oddstar spherex verdict` measures it and its comparison stars) [queries: spherex_colours=not_measured]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "youth",
+            "note": "Youth not constrained: UV: non_constraining (NUV excess +1.15+/-0.50 mag); X-ray: non_constraining (rosat_2rxs Lx<1.6e+30, erass1 no_coverage vs 1e+29 erg/s); association: none_listed; kinematics: not_young (tangential velocity 392.8 km/s, old-population limit 85) [queries: galex=ok; xray_2rxs=ok; xray_erass1=no_coverage; young_association=ok]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=5.39, Teff=5551 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          },
+          {
+            "check": "binary",
+            "note": "Faint-star Gaia RVS (RUWE=0.99, implied RV scatter=9.98 km/s without p-value): close SB1 binary unconstrained",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "vision_rubric",
+            "note": "Real-pixel rubric incomplete: missing [], S/N < 5 in ['W4'] [queries: cutouts_wise=ok; cutouts_ps1=ok]",
+            "status": "not_evaluated"
+          }
+        ]
+      },
+      "vetting_payload_sha256": "48690e9434186c99cf63efd8092f65b7bbd05e6e52a40a86d52d579b11c379dd"
+    }
+  ],
+  "timestamp_utc": "2026-11-29T23:32:39.450970+00:00"
+}

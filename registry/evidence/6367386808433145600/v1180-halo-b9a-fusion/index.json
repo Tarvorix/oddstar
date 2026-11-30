@@ -1,0 +1,45 @@
+{
+  "config_hash": "a839843951d5",
+  "config_hash_full": "a839843951d5e5ac9d2f0840b35b9804c7df1391189ff86e8f318c5f3987dee0",
+  "files": [
+    {
+      "bytes": 16060,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement.json",
+      "sha256": "764266a7e98aa3e0d2dfdd0d085edf3a4f2915db2e8ab524bb2e6a9492d6e366"
+    },
+    {
+      "bytes": 6266,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "54dc5f7e0a014fbb198632c7355a323dba3ba22126caffadd160f308776b051f"
+    }
+  ],
+  "flagged_channels": [
+    "optical_dips"
+  ],
+  "git_commit": "9cd59cc2cabe1ab61e59a4220d3e172196e996b7",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1180-halo-b9a-fusion",
+  "scope": "rejection_only",
+  "source_id": "6367386808433145600",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-30T03:28:04.511352+00:00",
+  "vetting": [
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement.json",
+      "status": "fail"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "fail"
+    }
+  ]
+}

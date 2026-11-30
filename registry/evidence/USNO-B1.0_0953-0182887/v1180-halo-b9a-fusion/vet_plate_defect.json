@@ -1,0 +1,90 @@
+{
+  "check": "plate_defect",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "early_plates_count": 2,
+    "input_values": {
+      "early_plates_count": 2,
+      "errors": {
+        "poss2ukstu_ir": "plate cutout poss2ukstu_ir at 144.69623 5.35336 is not readable: ValueError: not a FITS file: b'<HTML>\\n<HEAD> <TITLE>ERROR</TITLE> </HEAD>\\n<BODY>\\n<H1>ERROR</H1>\\n<P><HR><P>\\nSomething went wrong; the image file was not'"
+      },
+      "measurement_version": "dss_plate_v2",
+      "plate_images": [
+        {
+          "detected": false,
+          "field_fwhm_median_arcsec": 4.08,
+          "peak_fwhm_arcsec": 3.93,
+          "peak_offset_arcsec": 6.54,
+          "peak_snr": 11.42,
+          "plate_epoch": 1951.005,
+          "plate_id": "092P",
+          "snr_at_position": 2.28,
+          "status": "ok",
+          "survey": "poss1_red",
+          "survey_returned": "POSSI-E"
+        },
+        {
+          "detected": false,
+          "field_fwhm_median_arcsec": 3.55,
+          "peak_fwhm_arcsec": null,
+          "peak_offset_arcsec": null,
+          "peak_snr": null,
+          "plate_epoch": 1951.005,
+          "plate_id": "A3MQ",
+          "snr_at_position": 0.92,
+          "status": "ok",
+          "survey": "poss1_blue",
+          "survey_returned": "POSSI-O"
+        },
+        {
+          "detected": false,
+          "field_fwhm_median_arcsec": 3.26,
+          "peak_fwhm_arcsec": null,
+          "peak_offset_arcsec": null,
+          "peak_snr": null,
+          "plate_epoch": 1998.988,
+          "plate_id": "A2WQ",
+          "snr_at_position": 1.97,
+          "status": "ok",
+          "survey": "poss2ukstu_red",
+          "survey_returned": "POSSII-F"
+        },
+        {
+          "detected": false,
+          "field_fwhm_median_arcsec": 3.16,
+          "peak_fwhm_arcsec": null,
+          "peak_offset_arcsec": null,
+          "peak_snr": null,
+          "plate_epoch": 1992.969,
+          "plate_id": "A16W",
+          "snr_at_position": 0.92,
+          "status": "ok",
+          "survey": "poss2ukstu_blue",
+          "survey_returned": "POSSII-J"
+        }
+      ]
+    },
+    "live_star": true,
+    "min_required": 2,
+    "missing_inputs": [
+      "plate_images"
+    ],
+    "n_first_epoch_images": 2,
+    "n_first_epoch_seen": 0,
+    "n_later_images": 2,
+    "n_later_seen": 0,
+    "plate_image_first_epoch_before": 1960.0,
+    "plate_image_judge_max_r_mag": 19.5,
+    "plate_image_max_offset_arcsec": 2.0,
+    "plate_image_min_snr": 5.0,
+    "usno_mag_r": 19.74
+  },
+  "note": "The plate images show a point of light at the position on 0 of 2 first-epoch image(s) (limits: S/N 5 within 2\"), but at plate magnitude 19.74 a missing image is not evidence (judged only to 19.5): POSSI-E 1951.0: S/N 11.42 at 6.54\"; POSSI-O 1951.0: no peak; later plates: seen on 0 of 2",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

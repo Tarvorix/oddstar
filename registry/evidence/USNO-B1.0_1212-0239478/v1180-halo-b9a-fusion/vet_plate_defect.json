@@ -1,0 +1,23 @@
+{
+  "check": "plate_defect",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "early_plates_count": 2,
+    "input_values": {
+      "early_plates_count": 2
+    },
+    "live_star": true,
+    "min_required": 2,
+    "missing_inputs": [
+      "plate_images"
+    ]
+  },
+  "note": "Missing input: digitized first-epoch plate images at the catalogued position [vanishing_data.plate_images; query_status plate_images=failed: poss1_blue: plate cutout poss1_blue at 241.85035 31.23909 is not readable: ValueError: not a FITS file: b'<HTML>\\n<HEAD> <TITLE>ERRO; the vanishing channel has no live ingestion for this product]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

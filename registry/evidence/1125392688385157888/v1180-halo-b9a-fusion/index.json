@@ -1,0 +1,32 @@
+{
+  "config_hash": "a839843951d5",
+  "config_hash_full": "a839843951d5e5ac9d2f0840b35b9804c7df1391189ff86e8f318c5f3987dee0",
+  "files": [
+    {
+      "bytes": 6796,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "a8f6d8132185d6b132bf5ad04977cae9c1e13902c622960d5d5d0b980b7e8c0d"
+    }
+  ],
+  "flagged_channels": [
+    "optical_dips"
+  ],
+  "git_commit": "9cd59cc2cabe1ab61e59a4220d3e172196e996b7",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1180-halo-b9a-fusion",
+  "scope": "rejection_only",
+  "source_id": "1125392688385157888",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-30T03:28:04.135426+00:00",
+  "vetting": [
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "fail"
+    }
+  ]
+}

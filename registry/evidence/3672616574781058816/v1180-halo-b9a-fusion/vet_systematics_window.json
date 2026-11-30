@@ -1,0 +1,48 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 12.18,
+        "ensemble_w2_amp_mag": 0.084,
+        "n_comparison_stars": 10,
+        "n_visits": 21,
+        "target_ensemble_pearson_r": 0.776,
+        "target_variation": {
+          "active": true,
+          "chi2_w1": 0.17,
+          "chi2_w2": 1.95,
+          "jump_snr": 3.15,
+          "n_visits": 21,
+          "slope_snr": 4.43,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.138
+      },
+      "status": "fail"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": null,
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "status": "not_evaluated"
+    }
+  },
+  "note": "TESS: no sectors loaded (status=no_coverage; s50: only 0 good cadences) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.084 mag (reduced chi2 12.18) vs target 0.138 mag, r=0.776; scan/zero-point systematic: target variation correlates with the field ensemble (r >= 0.70) and ensemble varies by >= 0.50 x the target amplitude",
+  "source_evidence": {
+    "bytes": 1205,
+    "path": "runs/v1180-halo-b9a-ir_timedomain/vet_evidence/3672616574781058816/vet_systematics_window.json",
+    "sha256": "365918a196c2220991e3bb679c1ff7f9a411cd5687d46cfd101dabf510009a49"
+  },
+  "status": "fail"
+}

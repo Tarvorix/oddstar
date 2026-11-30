@@ -1,0 +1,96 @@
+{
+  "check": "neighbour_signal",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "measured_pull_arcsec": 0.0524,
+        "measured_pull_err_arcsec": 0.0737,
+        "median_residual_arcsec": 0.0537,
+        "n_visits": 22,
+        "pm_arcsec_yr": 0.0394,
+        "residual_per_w2_frac_arcsec": [
+          -0.1747,
+          0.0469
+        ],
+        "residual_trend_arcsec_yr": [
+          -0.0015,
+          0.0003
+        ],
+        "residual_w2_sigma": 0.95,
+        "scan_parity_offset_arcsec": [
+          0.0237,
+          -0.0126
+        ],
+        "star_offset_from_2010_arcsec_at_peak": 0.551,
+        "static_blend_frac": -0.0078,
+        "static_blend_frac_err": 0.0819,
+        "stationary_source_pull_predicted_arcsec": 0.0,
+        "track_arcsec": 0.411
+      },
+      "status": "pass"
+    },
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "status": "not_evaluated"
+    },
+    "tess_gaia_neighbours": {
+      "query_log": [
+        "ok (3 sources)"
+      ],
+      "radius_arcsec": 42.0,
+      "sources": [
+        {
+          "dec_deg": -5.9826860403273,
+          "flux_ratio": 0.0979,
+          "g_mag": 16.972662,
+          "id": "Gaia DR3 3640829448809479040",
+          "pmdec": -8.493993142403435,
+          "pmra": -5.107227072805019,
+          "ra_deg": 213.97009146539327,
+          "rp_mag": 16.465546,
+          "sep_arcsec": 17.11
+        },
+        {
+          "dec_deg": -5.993129138648304,
+          "flux_ratio": 0.06353,
+          "g_mag": 17.826527,
+          "id": "Gaia DR3 3640829453104175232",
+          "pmdec": -10.950273331478376,
+          "pmra": -4.033193161449579,
+          "ra_deg": 213.97501965272215,
+          "rp_mag": 16.935125,
+          "sep_arcsec": 33.53
+        },
+        {
+          "dec_deg": -5.994456573138243,
+          "flux_ratio": 0.00678,
+          "g_mag": 19.718935,
+          "id": "Gaia DR3 3640829384383854080",
+          "pmdec": -1.55797847873071,
+          "pmra": -6.738780915984983,
+          "ra_deg": 213.9779998842621,
+          "rp_mag": 19.364334,
+          "sep_arcsec": 40.04
+        }
+      ],
+      "status": "ok"
+    }
+  },
+  "note": "TESS: no sectors loaded (status=no_coverage; s51: no QLP light curve; s91: no QLP light curve) | NEOWISE: 22 visits, median PM-track residual 0.054\"; along-track residual trend implies a stationary flux share -0.008 +/- 0.082 over a 0.41\" track; residual-W2 dependence 1.0 sigma (0.052 +/- 0.074\" over the W2 range; a stationary source at the star's 2010.5 position carrying the variable flux would pull 0.000\")",
+  "source_evidence": {
+    "bytes": 2655,
+    "path": "runs/v1180-halo-b9a-ir_timedomain/vet_evidence/3640829453104176256/vet_neighbour_signal.json",
+    "sha256": "69cfefe2a7b754e008172f5c1c6a199458f0d7e67dae6f24850883028fde1ddf"
+  },
+  "status": "pass"
+}

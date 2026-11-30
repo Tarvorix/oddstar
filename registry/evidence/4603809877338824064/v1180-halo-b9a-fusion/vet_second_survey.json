@@ -1,0 +1,115 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "optical_dips": {
+        "detrend_edge_zone_candidates": {
+          "_reduced": "array",
+          "head": [
+            {
+              "btjd": 2401.9617,
+              "depth_qlp_detrended": -0.0006,
+              "depth_qlp_vs_interior": 0.0335,
+              "depth_tesscut_detrended": -0.0,
+              "depth_tesscut_vs_interior": 0.0014,
+              "edge_distance_days": 2.278,
+              "sector": 40
+            },
+            {
+              "btjd": 2402.4805,
+              "depth_qlp_detrended": 0.0044,
+              "depth_qlp_vs_interior": 0.0474,
+              "depth_tesscut_detrended": -0.0022,
+              "depth_tesscut_vs_interior": 0.0003,
+              "edge_distance_days": 1.867,
+              "sector": 40
+            },
+            {
+              "btjd": 2402.7103,
+              "depth_qlp_detrended": 0.0037,
+              "depth_qlp_vs_interior": 0.0479,
+              "depth_tesscut_detrended": -0.0047,
+              "depth_tesscut_vs_interior": -0.0013,
+              "edge_distance_days": 1.637,
+              "sector": 40
+            }
+          ],
+          "length": 32,
+          "n_scalars": 224,
+          "sha256": "098156f6d0d6cf3122826c6373a65817031feebb7a4eacdbb40e189bff0d4cb5",
+          "shape": [
+            32
+          ]
+        },
+        "independent_dimming": [],
+        "note": "TESS events s53 BTJD 2751.48 (depth 0.032, the search's box, not in the vetted light curves): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip",
+        "search_dip_gap": {
+          "box_coverage": 0.0,
+          "fetch_log": [
+            "s53: ok (1185 matched cadences, 631 30-min bins)"
+          ],
+          "note": "the dip the search flagged (sector 53, BTJD 2751.483, depth 0.032, 6 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s53: ok (1185 matched cadences, 631 30-min bins))",
+          "search_dip": {
+            "btjd": 2751.4825,
+            "depth": 0.03182,
+            "duration_hours": 6.0,
+            "sector": 53,
+            "snr": 14.651
+          },
+          "vetted_sectors": [
+            26,
+            40,
+            52,
+            53,
+            80
+          ]
+        },
+        "simultaneous": [],
+        "status": "not_evaluated",
+        "tess_events": [
+          {
+            "btjd": 2751.4825,
+            "btjd_end": 2751.6075,
+            "btjd_start": 2751.3575,
+            "depth_coincident": 0.03182,
+            "from_search": true,
+            "pad_days": 0.0,
+            "sector": 53
+          }
+        ]
+      }
+    },
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0371,
+    "n_surveys": 2,
+    "signals": [
+      "optical_dips"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 1249,
+        "query_log": null,
+        "status": "ok",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 2371,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "ok",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "optical_dips: TESS events s53 BTJD 2751.48 (depth 0.032, the search's box, not in the vetted light curves): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

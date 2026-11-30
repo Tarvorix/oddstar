@@ -1,0 +1,122 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "n_gaia_in_cone": 0,
+      "n_ps1_in_cone": 1,
+      "note": "No Gaia star was, and no Pan-STARRS object is, within 3.0\" of the place where 1 first-epoch plate image(s) (1952) show the source",
+      "place": {
+        "east_arcsec": -1.2,
+        "epoch": 1951.9,
+        "n_images": 1,
+        "north_arcsec": -0.95,
+        "of_position": [
+          357.85272,
+          -0.994975
+        ]
+      },
+      "verdict": false
+    },
+    "input_values": {
+      "dec_deg": -0.994975,
+      "nearest_gaia_track": {
+        "epoch": 1949.0,
+        "g_mag": 20.409815,
+        "n_gaia_stars": 26,
+        "plate_epoch": 1951.9,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 20.82,
+        "source_id": "2641614412725180928"
+      },
+      "plate_neighbours": [
+        {
+          "dmag": null,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "could_be_the_source_moved",
+          "n_detections": 2,
+          "objID": "106803578545867965",
+          "r_mag": null,
+          "sep_arcsec": 8.33,
+          "track": {
+            "first_epoch": 1951.9,
+            "first_to_now_arcsec": 9.85,
+            "kind": "open",
+            "later": [],
+            "max_residual_arcsec": 1.0,
+            "min_images": 2,
+            "n_first_epoch": 1,
+            "n_on_line": 0,
+            "n_stayed": 0,
+            "why": "0 later image(s) usable: 0 on the line, 0 at the first-epoch place"
+          }
+        }
+      ],
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 357.85272,
+      "usno_dec_deg": -0.994975,
+      "usno_epoch": 1951.9,
+      "usno_ra_deg": 357.85272
+    },
+    "live_star": true,
+    "match_radius_arcsec": 3.0,
+    "missing_inputs": [
+      "plate_neighbours"
+    ],
+    "moved_star_test": {
+      "missing": [
+        "plate_neighbours"
+      ],
+      "n_objects_in_radius": 1,
+      "neighbours": [
+        {
+          "dmag": null,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "could_be_the_source_moved",
+          "n_detections": 2,
+          "objID": "106803578545867965",
+          "r_mag": null,
+          "sep_arcsec": 8.33,
+          "track": {
+            "first_epoch": 1951.9,
+            "first_to_now_arcsec": 9.85,
+            "kind": "open",
+            "later": [],
+            "max_residual_arcsec": 1.0,
+            "min_images": 2,
+            "n_first_epoch": 1,
+            "n_on_line": 0,
+            "n_stayed": 0,
+            "why": "0 later image(s) usable: 0 on the line, 0 at the first-epoch place"
+          }
+        }
+      ],
+      "note": "Pan-STARRS object 106803578545867965 lies 8.33\" from the plate position, has no r magnitude, and no first-epoch plate shows it where it is now (0 of 1 images): it may be the plate source, moved; later plates: 0 later image(s) usable: 0 on the line, 0 at the first-epoch place",
+      "plate_moved_max_dmag": 1.5,
+      "source_first_epoch_images": 1,
+      "source_first_epoch_seen": 1,
+      "verdict": null
+    },
+    "n_gaia_stars": 26,
+    "nearest_track_sep_arcsec": 20.82
+  },
+  "note": "No Gaia counterpart; paths of 26 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 20.82\" (Gaia DR3 2641614412725180928, at 1949.0) (match radius 3.0\"). Not settled for a star too faint for Gaia: Pan-STARRS object 106803578545867965 lies 8.33\" from the plate position, has no r magnitude, and no first-epoch plate shows it where it is now (0 of 1 images): it may be the plate source, moved; later plates: 0 later image(s) usable: 0 on the line, 0 at the first-epoch place",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

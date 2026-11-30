@@ -1,0 +1,195 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 6.86,
+        "ensemble_w2_amp_mag": 0.062,
+        "n_comparison_stars": 10,
+        "n_visits": 21,
+        "target_ensemble_pearson_r": 0.076,
+        "target_variation": {
+          "active": false,
+          "chi2_w1": 0.56,
+          "chi2_w2": 0.5,
+          "jump_snr": 1.62,
+          "n_visits": 21,
+          "slope_snr": 0.09,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.1066
+      },
+      "status": "pass"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": {
+      "bkg_excess_frac": 1.342961,
+      "bkg_excess_sigma": 5.69,
+      "excursion": true,
+      "growth": {
+        "depth_by_aperture": [
+          0.02732,
+          0.0425,
+          0.03298,
+          0.00104
+        ],
+        "depth_from_pixels": 0.03837,
+        "depth_star": -0.0225,
+        "err_pixel": 0.5215,
+        "err_star": 0.00378,
+        "flux_level": [
+          500.91,
+          562.59,
+          947.02,
+          2904.07
+        ],
+        "n_px": [
+          4,
+          8,
+          18,
+          37
+        ],
+        "note": "depth by aperture (1, 1.6, 2.5, 3.5 px; 4, 8, 18, 37 pixels): 0.0273, 0.0425, 0.0330, 0.0010; the part that follows the star's light is -0.0225 +/- 0.0038, the part that follows the pixels is 0.0384 in the 1.6 px aperture (2.698 +/- 0.521 per pixel)",
+        "pixel_deficit": 2.6985,
+        "radii_px": [
+          1.0,
+          1.6,
+          2.5,
+          3.5
+        ],
+        "required_star_depth": 0.05967,
+        "sigma": 3.0,
+        "verdict": "background_like"
+      },
+      "n_box": 28,
+      "n_reference": 237,
+      "note": "the dip the search flagged (sector 55, BTJD 2820.585, depth 0.119, 24 h box): the background under the aperture is +1.343 of the star's flux against the rest of its segment (+5.7 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 4, 8, 18, 37 pixels): 0.0273, 0.0425, 0.0330, 0.0010; the part that follows the star's light is -0.0225 +/- 0.0038, the part that follows the pixels is 0.0384 in the 1.6 px aperture (2.698 +/- 0.521 per pixel)",
+      "search_dip": {
+        "btjd": 2820.5849,
+        "depth": 0.11935,
+        "duration_hours": 24.0,
+        "sector": 55,
+        "snr": 6.54
+      },
+      "sector": 55,
+      "verdict": "background"
+    },
+    "search_dip_gap": null,
+    "signals": [
+      "optical_dips"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 2802.0316,
+            "depth_qlp_detrended": 0.0362,
+            "depth_qlp_vs_interior": -0.0114,
+            "depth_tesscut_detrended": 0.0414,
+            "depth_tesscut_vs_interior": -0.0067,
+            "edge_distance_days": 1.856,
+            "sector": 55
+          },
+          {
+            "btjd": 2802.276,
+            "depth_qlp_detrended": 0.0384,
+            "depth_qlp_vs_interior": -0.0353,
+            "depth_tesscut_detrended": 0.039,
+            "depth_tesscut_vs_interior": -0.0303,
+            "edge_distance_days": 1.611,
+            "sector": 55
+          },
+          {
+            "btjd": 2802.532,
+            "depth_qlp_detrended": 0.069,
+            "depth_qlp_vs_interior": -0.0132,
+            "depth_tesscut_detrended": 0.0762,
+            "depth_tesscut_vs_interior": -0.0051,
+            "edge_distance_days": 1.355,
+            "sector": 55
+          }
+        ],
+        "length": 23,
+        "n_scalars": 161,
+        "sha256": "bda74910df48d11f611d26c08e19bcc259d30b9a5abc3b3a41968b63714f248a",
+        "shape": [
+          23
+        ]
+      },
+      "edge_blocked": false,
+      "events": {
+        "_reduced": "array",
+        "head": [
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": 0.22915,
+            "bkg_excess_sigma": 0.64,
+            "bkg_flag": false,
+            "btjd": 2802.0316,
+            "centroid_jump_px": 0.1527,
+            "centroid_jump_sigma": 2.79,
+            "deepest_coincident": false,
+            "depth": 0.0414,
+            "edge_distance_days": 1.856,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 55
+          },
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": 0.23746,
+            "bkg_excess_sigma": 0.66,
+            "bkg_flag": false,
+            "btjd": 2802.276,
+            "centroid_jump_px": 0.1527,
+            "centroid_jump_sigma": 2.79,
+            "deepest_coincident": false,
+            "depth": 0.039,
+            "edge_distance_days": 1.611,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 55
+          },
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": 0.32418,
+            "bkg_excess_sigma": 0.91,
+            "bkg_flag": false,
+            "btjd": 2802.532,
+            "centroid_jump_px": 0.1527,
+            "centroid_jump_sigma": 2.79,
+            "deepest_coincident": false,
+            "depth": 0.0762,
+            "edge_distance_days": 1.355,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 55
+          }
+        ],
+        "length": 23,
+        "n_scalars": 299,
+        "sha256": "b6514a5d47215b239b76915f0d7d422657827431cf7202b5d8c5199ff2b4d3e0",
+        "shape": [
+          23
+        ]
+      },
+      "n_sectors": 2,
+      "status": "fail"
+    }
+  },
+  "note": "Sky background, not the star: the dip the search flagged (sector 55, BTJD 2820.585, depth 0.119, 24 h box): the background under the aperture is +1.343 of the star's flux against the rest of its segment (+5.7 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 4, 8, 18, 37 pixels): 0.0273, 0.0425, 0.0330, 0.0010; the part that follows the star's light is -0.0225 +/- 0.0038, the part that follows the pixels is 0.0384 in the 1.6 px aperture (2.698 +/- 0.521 per pixel) | TESS: 7 event bin(s) above 0.030 coincide with systematics, e.g. sector 55 BTJD 2803.779 (depth 0.110): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.062 mag (reduced chi2 6.86) vs target 0.107 mag, r=0.076; target W2 shows no significant variation to attribute",
+  "source_evidence": {
+    "bytes": 20705,
+    "path": "runs/v1180-halo-b9a-optical_dips/vet_evidence/1744441584777408640/vet_systematics_window.json",
+    "sha256": "67d04bf56bf5633899a113012e224ccba35e48d4ac813c985c54f00bfd895e89"
+  },
+  "status": "fail"
+}

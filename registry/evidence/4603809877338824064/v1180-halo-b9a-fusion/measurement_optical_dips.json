@@ -1,0 +1,50 @@
+{
+  "caveats": [
+    "TESS 21 arcsec pixels require centroid/neighbour vetting."
+  ],
+  "channel": "optical_dips",
+  "epochs": [
+    "TESS/Kepler",
+    "ZTF/ASAS-SN"
+  ],
+  "extra": {
+    "search_status": "searched"
+  },
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "score": {
+    "channel": "optical_dips",
+    "false_alarm_prob": 7.97967341959517e-10,
+    "feature_contributions": {
+      "asymmetry": 0.2,
+      "dip_depth": 0.0318163819040016,
+      "dip_snr": 14.651437320592366,
+      "secular_fade_snr": 0.0
+    },
+    "flagged": true,
+    "rank_score": 12.0,
+    "raw_statistic": 14.651437320592366,
+    "source_id": "4603809877338824064",
+    "summary": "Optical dip depth=0.032, SNR=14.65, asym=0.20, BLS_SNR=3.44"
+  },
+  "source_id": "4603809877338824064",
+  "uncertainties": {
+    "dip_depth": 0.005
+  },
+  "values": {
+    "asymmetry": 0.2,
+    "best_sector": 53.0,
+    "best_time_btjd": 2751.4825,
+    "dip_depth": 0.0318163819040016,
+    "dip_snr": 14.651437320592366,
+    "duration_hours": 6.0,
+    "n_points_searched": 3587.0,
+    "n_segments_searched": 15.0,
+    "periodic_bls_snr": 3.4419286101760598,
+    "pipeline_agree": 1.0,
+    "secular_fade_snr": 0.0
+  }
+}

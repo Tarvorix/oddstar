@@ -1,0 +1,107 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "optical_dips": {
+        "detrend_edge_zone_candidates": [
+          {
+            "btjd": 2110.8672,
+            "depth_qlp_detrended": 0.0025,
+            "depth_qlp_vs_interior": 0.0324,
+            "depth_tesscut_detrended": -0.0041,
+            "depth_tesscut_vs_interior": 0.004,
+            "edge_distance_days": 0.652,
+            "sector": 29
+          },
+          {
+            "btjd": 2111.1128,
+            "depth_qlp_detrended": -0.0012,
+            "depth_qlp_vs_interior": 0.0361,
+            "depth_tesscut_detrended": -0.0046,
+            "depth_tesscut_vs_interior": 0.0044,
+            "edge_distance_days": 0.406,
+            "sector": 29
+          },
+          {
+            "btjd": 2111.3542,
+            "depth_qlp_detrended": 0.0003,
+            "depth_qlp_vs_interior": 0.0476,
+            "depth_tesscut_detrended": -0.0039,
+            "depth_tesscut_vs_interior": 0.007,
+            "edge_distance_days": 0.165,
+            "sector": 29
+          }
+        ],
+        "independent_dimming": [
+          "ASAS-SN g (2 consecutive nights >= 0.03 fainter)"
+        ],
+        "note": "TESS events s29 BTJD 2098.03 (depth 0.034, the search's box, not in the vetted light curves): no simultaneous survey night, but an independent survey confirms dimming episodes: ASAS-SN g (2 consecutive nights >= 0.03 fainter); but 3 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 29 BTJD 2111.354, 0.17 d from the edge (QLP/TESScut depth vs interior 0.0476/0.007, detrended 0.000/-0.004); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it",
+        "search_dip_gap": {
+          "box_coverage": 0.0,
+          "fetch_log": [
+            "s29: ok (1762 matched cadences, 765 30-min bins)"
+          ],
+          "note": "the dip the search flagged (sector 29, BTJD 2098.030, depth 0.034, 24 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s29: ok (1762 matched cadences, 765 30-min bins))",
+          "search_dip": {
+            "btjd": 2098.02957,
+            "depth": 0.03431,
+            "duration_hours": 24.0,
+            "sector": 29,
+            "snr": 127.111
+          },
+          "vetted_sectors": [
+            2,
+            29,
+            69,
+            96
+          ]
+        },
+        "simultaneous": [],
+        "status": "not_evaluated",
+        "tess_events": [
+          {
+            "btjd": 2098.02957,
+            "btjd_end": 2098.52957,
+            "btjd_start": 2097.52957,
+            "depth_coincident": 0.03431,
+            "from_search": true,
+            "pad_days": 0.0,
+            "sector": 29
+          }
+        ]
+      }
+    },
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0056,
+    "n_surveys": 1,
+    "signals": [
+      "optical_dips"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 2868,
+        "query_log": null,
+        "status": "ok",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 0,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "no_coverage",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "optical_dips: TESS events s29 BTJD 2098.03 (depth 0.034, the search's box, not in the vetted light curves): no simultaneous survey night, but an independent survey confirms dimming episodes: ASAS-SN g (2 consecutive nights >= 0.03 fainter); but 3 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 29 BTJD 2111.354, 0.17 d from the edge (QLP/TESScut depth vs interior 0.0476/0.007, detrended 0.000/-0.004); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it (not usable: ['ztf'])",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

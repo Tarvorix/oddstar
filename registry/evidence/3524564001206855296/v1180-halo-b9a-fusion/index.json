@@ -1,0 +1,72 @@
+{
+  "config_hash": "a839843951d5",
+  "config_hash_full": "a839843951d5e5ac9d2f0840b35b9804c7df1391189ff86e8f318c5f3987dee0",
+  "files": [
+    {
+      "bytes": 12744,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement.json",
+      "sha256": "0198520bdb979fd60a5430ccb368d09cdfbf159f8f0ec54401efe965a5466f7b"
+    },
+    {
+      "bytes": 13939,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement_2.json",
+      "sha256": "6683338f263dc94d4dd59cd971bbee6af24c9905ac1e67062c56cc9d9293691a"
+    },
+    {
+      "bytes": 5128,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "b533416ab38cde7d4a59cbe3c05acbe5e40324a0abf9a5175a405ad461de5486"
+    },
+    {
+      "bytes": 6932,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window_2.json",
+      "sha256": "70ddfce2292b7a329b9f3bd474e4fbe132b480292139ac411c2ec3b52044acae"
+    }
+  ],
+  "flagged_channels": [
+    "ir_timedomain",
+    "optical_dips"
+  ],
+  "git_commit": "9cd59cc2cabe1ab61e59a4220d3e172196e996b7",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1180-halo-b9a-fusion",
+  "scope": "rejection_only",
+  "source_id": "3524564001206855296",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-11-30T03:28:04.311960+00:00",
+  "vetting": [
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement.json",
+      "status": "fail"
+    },
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement_2.json",
+      "status": "fail"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "fail"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window_2.json",
+      "status": "fail"
+    }
+  ]
+}

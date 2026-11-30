@@ -1,0 +1,65 @@
+{
+  "check": "sso_crossing",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "detrend_edge_zone_candidates": [
+      {
+        "btjd": 2110.8672,
+        "depth_qlp_detrended": 0.0025,
+        "depth_qlp_vs_interior": 0.0324,
+        "depth_tesscut_detrended": -0.0041,
+        "depth_tesscut_vs_interior": 0.004,
+        "edge_distance_days": 0.652,
+        "sector": 29
+      },
+      {
+        "btjd": 2111.1128,
+        "depth_qlp_detrended": -0.0012,
+        "depth_qlp_vs_interior": 0.0361,
+        "depth_tesscut_detrended": -0.0046,
+        "depth_tesscut_vs_interior": 0.0044,
+        "edge_distance_days": 0.406,
+        "sector": 29
+      },
+      {
+        "btjd": 2111.3542,
+        "depth_qlp_detrended": 0.0003,
+        "depth_qlp_vs_interior": 0.0476,
+        "depth_tesscut_detrended": -0.0039,
+        "depth_tesscut_vs_interior": 0.007,
+        "edge_distance_days": 0.165,
+        "sector": 29
+      }
+    ],
+    "events": [],
+    "n_sectors": 4,
+    "search_dip_gap": {
+      "box_coverage": 0.0,
+      "fetch_log": [
+        "s29: ok (1762 matched cadences, 765 30-min bins)"
+      ],
+      "note": "the dip the search flagged (sector 29, BTJD 2098.030, depth 0.034, 24 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s29: ok (1762 matched cadences, 765 30-min bins))",
+      "search_dip": {
+        "btjd": 2098.02957,
+        "depth": 0.03431,
+        "duration_hours": 24.0,
+        "sector": 29,
+        "snr": 127.111
+      },
+      "vetted_sectors": [
+        2,
+        29,
+        69,
+        96
+      ]
+    }
+  },
+  "note": "Not evaluated for the flagged dip: the dip the search flagged (sector 29, BTJD 2098.030, depth 0.034, 24 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s29: ok (1762 matched cadences, 765 30-min bins)), so no Solar System body query was made at its time",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

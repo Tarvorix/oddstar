@@ -1,0 +1,75 @@
+{
+  "check": "sso_crossing",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "detrend_edge_zone_candidates": {
+      "_reduced": "array",
+      "head": [
+        {
+          "btjd": 2401.9617,
+          "depth_qlp_detrended": -0.0006,
+          "depth_qlp_vs_interior": 0.0335,
+          "depth_tesscut_detrended": -0.0,
+          "depth_tesscut_vs_interior": 0.0014,
+          "edge_distance_days": 2.278,
+          "sector": 40
+        },
+        {
+          "btjd": 2402.4805,
+          "depth_qlp_detrended": 0.0044,
+          "depth_qlp_vs_interior": 0.0474,
+          "depth_tesscut_detrended": -0.0022,
+          "depth_tesscut_vs_interior": 0.0003,
+          "edge_distance_days": 1.867,
+          "sector": 40
+        },
+        {
+          "btjd": 2402.7103,
+          "depth_qlp_detrended": 0.0037,
+          "depth_qlp_vs_interior": 0.0479,
+          "depth_tesscut_detrended": -0.0047,
+          "depth_tesscut_vs_interior": -0.0013,
+          "edge_distance_days": 1.637,
+          "sector": 40
+        }
+      ],
+      "length": 32,
+      "n_scalars": 224,
+      "sha256": "098156f6d0d6cf3122826c6373a65817031feebb7a4eacdbb40e189bff0d4cb5",
+      "shape": [
+        32
+      ]
+    },
+    "events": [],
+    "n_sectors": 5,
+    "search_dip_gap": {
+      "box_coverage": 0.0,
+      "fetch_log": [
+        "s53: ok (1185 matched cadences, 631 30-min bins)"
+      ],
+      "note": "the dip the search flagged (sector 53, BTJD 2751.483, depth 0.032, 6 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s53: ok (1185 matched cadences, 631 30-min bins))",
+      "search_dip": {
+        "btjd": 2751.4825,
+        "depth": 0.03182,
+        "duration_hours": 6.0,
+        "sector": 53,
+        "snr": 14.651
+      },
+      "vetted_sectors": [
+        26,
+        40,
+        52,
+        53,
+        80
+      ]
+    }
+  },
+  "note": "Not evaluated for the flagged dip: the dip the search flagged (sector 53, BTJD 2751.483, depth 0.032, 6 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s53: ok (1185 matched cadences, 631 30-min bins)), so no Solar System body query was made at its time",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}
