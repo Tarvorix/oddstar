@@ -7,7 +7,7 @@
 - **Linked Test**: `tests/test_neowise_disturbed_visits.py::test_variation_of_one_visit_with_a_disturbed_field_fails`
 - **Additional Tests**: `tests/test_neowise_disturbed_visits.py::test_quiet_field_or_lasting_variation_passes`, `tests/test_neowise_disturbed_visits.py::test_too_few_steady_visits_is_not_evaluated`, `tests/test_neowise_disturbed_visits.py::test_vetting_rejects_the_star`
 - **Added to Impostors**: `False`
-- **Commit (introduced the lesson files)**: `not recorded yet (filled by `oddstar lessons record-sha` after the commit that adds this lesson)`
+- **Commit (introduced the lesson files)**: `8aaae461dca9d50530cfb5925a1d85c23cbdad0e`
 
 ## What Happened
 Halo batch 9 left Gaia DR3 3640829453104176256 at Tier C for a W2 trend (slope S/N 4.32, limit 4.0) over 22 NEOWISE visits. The trend is the last visit of the mission (2024.50), 0.23 mag below the median in W2. In that visit the ten comparison stars are at -1.39 +/- 0.77 mag in W2 and -0.47 mag in W1. Without the visit the slope S/N is 2.68 and the star is not flagged. systematics_window passed: the ensemble moved the other way from the star (r = -0.705) and its large error in that visit kept its reduced chi-square at 1.31.
