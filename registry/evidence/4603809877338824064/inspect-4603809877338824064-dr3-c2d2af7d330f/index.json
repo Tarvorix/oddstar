@@ -1,0 +1,33 @@
+{
+  "config_hash": "c2d2af7d330f",
+  "config_hash_full": "c2d2af7d330fbee748611ac4a45d126bb1b9a667c47f99e3ddecaa1d46bdfd3a",
+  "files": [
+    {
+      "bytes": 6972,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "656bd10fb98ae578846464f865271a776a988d7ee423737f9e2e542edc07048e"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier",
+    "optical_dips"
+  ],
+  "git_commit": "fc62a8a9ee906c5f1ef739e1f515359ef72f607b",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "inspect-4603809877338824064-dr3-c2d2af7d330f",
+  "scope": "rejection_only",
+  "source_id": "4603809877338824064",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-12-02T15:28:21.818521+00:00",
+  "vetting": [
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "fail"
+    }
+  ]
+}

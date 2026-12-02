@@ -1,0 +1,192 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 11.06,
+        "ensemble_w2_amp_mag": 0.042,
+        "n_comparison_stars": 10,
+        "n_visits": 21,
+        "target_ensemble_pearson_r": 0.599,
+        "target_variation": {
+          "active": false,
+          "chi2_w1": 0.12,
+          "chi2_w2": 0.33,
+          "jump_snr": 0.81,
+          "n_visits": 21,
+          "slope_snr": 1.53,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.053
+      },
+      "status": "pass"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": {
+      "growth": null,
+      "n_box": 0,
+      "n_reference": 0,
+      "note": "the search's box holds 0 sample(s) and the rest of its segment 0 within 5.0 d (need 3 and 5)",
+      "search_dip": {
+        "btjd": 2751.4825,
+        "depth": 0.03182,
+        "duration_hours": 6.0,
+        "sector": 53,
+        "snr": 14.651
+      },
+      "sector": 53,
+      "verdict": "not_measured"
+    },
+    "search_dip_flagged": {
+      "flagged_frac": 1.0,
+      "flags": 2048,
+      "limit_frac": 0.5,
+      "n_flagged_cadences": 36,
+      "note": "the dip the search flagged (sector 53, BTJD 2751.483, depth 0.032, 6 h box) lies 100% in image cadences that carry quality flags (stray light from Earth or Moon; flag value 2048; limit 50%); the vetting photometry leaves those cadences out, and the search measured the dip in a light curve that kept them",
+      "search_dip": {
+        "btjd": 2751.4825,
+        "depth": 0.03182,
+        "duration_hours": 6.0,
+        "sector": 53,
+        "snr": 14.651
+      },
+      "sector": 53,
+      "verdict": "flagged"
+    },
+    "search_dip_gap": {
+      "box_coverage": 0.0,
+      "fetch_log": [
+        "s53: ok (1185 matched cadences, 631 30-min bins)"
+      ],
+      "note": "the dip the search flagged (sector 53, BTJD 2751.483, depth 0.032, 6 h box) is not in the light curves loaded for vetting: only 0% of the box lies in vetted bins (fetch log: s53: ok (1185 matched cadences, 631 30-min bins))",
+      "search_dip": {
+        "btjd": 2751.4825,
+        "depth": 0.03182,
+        "duration_hours": 6.0,
+        "sector": 53,
+        "snr": 14.651
+      },
+      "vetted_sectors": [
+        26,
+        40,
+        52,
+        53,
+        80
+      ]
+    },
+    "signals": null,
+    "tess": {
+      "detrend_edge_zone_candidates": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 2401.9617,
+            "depth_qlp_detrended": -0.0006,
+            "depth_qlp_vs_interior": 0.0335,
+            "depth_tesscut_detrended": -0.0,
+            "depth_tesscut_vs_interior": 0.0014,
+            "edge_distance_days": 2.278,
+            "sector": 40
+          },
+          {
+            "btjd": 2402.4805,
+            "depth_qlp_detrended": 0.0044,
+            "depth_qlp_vs_interior": 0.0474,
+            "depth_tesscut_detrended": -0.0022,
+            "depth_tesscut_vs_interior": 0.0003,
+            "edge_distance_days": 1.867,
+            "sector": 40
+          },
+          {
+            "btjd": 2402.7103,
+            "depth_qlp_detrended": 0.0037,
+            "depth_qlp_vs_interior": 0.0479,
+            "depth_tesscut_detrended": -0.0047,
+            "depth_tesscut_vs_interior": -0.0013,
+            "edge_distance_days": 1.637,
+            "sector": 40
+          }
+        ],
+        "length": 32,
+        "n_scalars": 224,
+        "sha256": "098156f6d0d6cf3122826c6373a65817031feebb7a4eacdbb40e189bff0d4cb5",
+        "shape": [
+          32
+        ]
+      },
+      "edge_blocked": true,
+      "events": {
+        "_reduced": "array",
+        "head": [
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": 0.056402,
+            "bkg_excess_sigma": 0.07,
+            "bkg_flag": false,
+            "btjd": 2033.3765,
+            "centroid_jump_px": 0.0178,
+            "centroid_jump_sigma": 5.41,
+            "deepest_coincident": true,
+            "depth": 0.0017,
+            "edge_distance_days": 1.721,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 26
+          },
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": -0.090919,
+            "bkg_excess_sigma": -0.17,
+            "bkg_flag": false,
+            "btjd": 2401.4542,
+            "centroid_jump_px": 0.0097,
+            "centroid_jump_sigma": 2.27,
+            "deepest_coincident": true,
+            "depth": 0.0028,
+            "edge_distance_days": 1.77,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 40
+          },
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": 1.494892,
+            "bkg_excess_sigma": 3.55,
+            "bkg_flag": false,
+            "btjd": 2732.0047,
+            "centroid_jump_px": 0.0155,
+            "centroid_jump_sigma": 3.5,
+            "deepest_coincident": true,
+            "depth": 0.0037,
+            "edge_distance_days": 0.418,
+            "edge_flag": true,
+            "jump_flag": false,
+            "sector": 52
+          }
+        ],
+        "length": 5,
+        "n_scalars": 65,
+        "sha256": "73897fdd5051047311af42b17bf2712a911cca8081c14c022970ffd483949214",
+        "shape": [
+          5
+        ]
+      },
+      "n_sectors": 5,
+      "status": "not_evaluated"
+    }
+  },
+  "note": "Flagged images, not a measurement of the star: the dip the search flagged (sector 53, BTJD 2751.483, depth 0.032, 6 h box) lies 100% in image cadences that carry quality flags (stray light from Earth or Moon; flag value 2048; limit 50%); the vetting photometry leaves those cadences out, and the search measured the dip in a light curve that kept them | TESS: 0 event bin(s) above 0.030 in 5 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event); 32 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 53 BTJD 2754.447, 1.49 d from the edge (QLP/TESScut depth vs interior 0.0806/0.0552, detrended 0.004/0.003); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.042 mag (reduced chi2 11.06) vs target 0.053 mag, r=0.599; target W2 shows no significant variation to attribute",
+  "source_evidence": {
+    "bytes": 15322,
+    "path": "dossiers/4603809877338824064/evidence/vet_systematics_window.json",
+    "sha256": "d149ad54c9f3a19d0303d4d8bdfe320fa99761fe4954c74d51a27cc4f7bf05c0"
+  },
+  "status": "fail"
+}
