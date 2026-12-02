@@ -2,9 +2,9 @@
   "channel": "optical_dips",
   "gaia_release": "dr3",
   "split": "all",
-  "config_hash": "a839843951d5",
-  "git_commit": "4d7a083659679eb12641fba92896f75b8888bd46",
-  "timestamp_utc": "2026-11-28T17:06:25.173921+00:00",
+  "config_hash": "c2d2af7d330f",
+  "git_commit": "10b34ddddf2b36fd0bef2689c8d891f94aa2d5b6",
+  "timestamp_utc": "2026-12-02T14:59:23.162604+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
   "blind_total": 3,
@@ -177,7 +177,7 @@
       "oddstar/config.py": "46af545c91b0db22ac5d71dcec4529e1d1cebfe3b62cb3be2b5268481ef3df0c",
       "oddstar/dossier/plots.py": "d13bd23ecfd0e93f449a3cf3f6a4d5669acb632be6c0ec5c1008b0156d7e7b3c",
       "oddstar/errors.py": "6e2757f307284892a5d69bf8967ee111d49bcd4c4100bf82316d02d7fb09ed30",
-      "oddstar/fuse/engine.py": "6b72196738a9086f48c34ea0244906d5de65ba9b52f50751277f8c1f4c4c3d67",
+      "oddstar/fuse/engine.py": "ea0f14865a79fca0ca7055cc47de121b300ae7382824a69eacf88746c0c36edc",
       "oddstar/io/archive_http.py": "e33c678e4975fa13a236540103d3af1e1d5a5894fbad9be0a5fbcc956e134889",
       "oddstar/io/cache.py": "df4d0326b6aaa6c90027c32f6b557ba3543460881431be583fefbb35eebf53bb",
       "oddstar/io/cutouts.py": "5942e57fb9e6c2b6182caa2aa3a90aae14457f23591cacb23977e250bc8a721f",
@@ -193,12 +193,12 @@
       "oddstar/vet/common.py": "8fe9626356519ddc6d32cef3cca48248c2afa5a9373cd8f43f1c15287c261348",
       "oddstar/vet/engine.py": "3320bd44bd0661cb1eab75fd2c18931c671de4cf1f464ecda89b0682aa06aa2c",
       "oddstar/vet/ir_checks.py": "f062bcf3027e304768c0e5fee60d952a36bba395f0696f32f17b7e29c96deaa5",
-      "oddstar/vet/lc_checks.py": "bf16d775a378d81a9bf881d4e010922035b689cfc36078121987e6c82ba52472",
+      "oddstar/vet/lc_checks.py": "0d5fddbf94abb069c05819c75e2a19deb85ab070b410b5e315e948a48c6b57ed",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
       "oddstar/vet/underluminous_checks.py": "50f9093f9d224f15068f8b456ca535032df7e3f835bd2e5a6ab5d680f6ed74a0",
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "d97848adbbb2ff2503bdf22f4d5f1c62681b9d3125f7051d692ca463b7b29c87"
+  "code_fingerprint": "4c1354e04930c4c2a33a5982591a13ceafecbe9c4c4920729c3e1226790047da"
 }
