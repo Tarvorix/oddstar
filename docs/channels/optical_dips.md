@@ -203,3 +203,31 @@ pixel aperture. Three review rounds had reached the same conclusion from the arc
 Not covered: comparison stars. The vetting cutout is 13 x 13 pixels and holds too few stars of similar brightness to
 compare with, so a dip is not yet tested against other stars of the same images. The centroid limit of
 `systematics_centroid_jump_min_px` is unchanged.
+
+## A dip in cadences the images flag (config 1.19.0)
+The search reads the QLP light curve of every star and keeps the cadences whose QLP quality flag is zero. The
+vetting photometry is made from the TESScut images, which carry the mission's own quality flags, and leaves every
+flagged cadence out. The two flags are not the same: QLP keeps cadences that the images mark as stray light from
+the Earth or the Moon (flag value 2048) or as scattered light (4096). A dip the search measures there is in no
+vetted bin. Until 1.19.0 the checks could then only say `not_evaluated` ("the dip the search flagged is not in the
+light curves loaded for vetting"), and the star stayed at Tier C with five open checks.
+
+Each sector of the vetting light curves now carries `quality_flagged_runs`: the runs of consecutive image cadences
+with the same quality flag, as [first BTJD, last BTJD, number of cadences, flag], and `image_cadence_days`. `search_dip_flagged` lays the box of the search over those runs (each widened by half a
+cadence at both ends) and gives the share of the box that lies in flagged cadences.
+
+`systematics_window` fails when that share is at least `systematics_flagged_box_frac` (0.5); the note starts with
+"Flagged images, not a measurement of the star" and names the flags, and the metrics hold `search_dip_flagged` (the
+share, the flag value, the number of flagged cadences and the verdict `flagged`, `not_flagged` or `not_known`). A
+sector that is not among the vetting light curves, or a record made before 1.19.0, gives `not_known` and changes
+nothing: the check stays `not_evaluated` as before. The search is not changed: it still reads one extraction of
+every sector, and the images are fetched only for a star it flagged.
+
+The rule cannot fail a dip measured in good cadences: it reads the flags of the box only, and a box in unflagged
+cadences has a share of zero whatever the rest of the sector holds.
+
+The cases that led to the rule, both in halo batch 9: Gaia DR3 2313527259757898240 (box depth 0.034, S/N 127, 24 h,
+sector 29 at BTJD 2098.030) and Gaia DR3 4603809877338824064 (depth 0.032, S/N 14.7, 6 h, sector 53 at BTJD
+2751.483). All 144 and all 36 image cadences of the two boxes carry flag 2048. In the QLP file the background of
+the first box runs from 5,000 to 86,000 counts and below zero while the flux falls to 4 per cent of its median at
+the end of the orbit; in the second the flux follows a background that swings between 9,000 and 28,000 counts.

@@ -45,6 +45,11 @@ A flagged star always gets `xmatch_integrity`, `known_variable`, `metallicity` a
 | `delta_m_sigma` | the suite of [underluminous](underluminous.md) |
 | `spec_line_snr`, `vanished_margin` | the spectral or plate suite, when the data exist |
 
+A failed `metallicity` check (a metal-poor subdwarf) explains a star only when every channel that flagged it is
+`generic_outlier` or `underluminous` (since config 1.19.0; before, only the two infrared channels were kept out of
+its reach). A subdwarf sits off the colour-luminosity locus; that does not explain a dip, an infrared signal, a line,
+a radio tone or a vanished source flagged on the same star, and such a star keeps the tier its other checks give.
+
 ### `tmass_quality` (since 1.17.0)
 J-Ks and Ks-W3 are built from the star's 2MASS row. Vetting fetches the 2MASS point sources within 10" of the star's place at J2000 (IRSA `fp_psc`; query status `tmass_psc`), takes the nearest one within `tmass_match_radius_arcsec` (2.0) as the star's row, and reads its contamination and confusion flag `cc_flg` (one character per band, J, H, Ks; `0` is clean).
 

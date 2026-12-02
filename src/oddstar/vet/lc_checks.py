@@ -44,6 +44,15 @@ background estimated around the star, so they agree on a dip that is a backgroun
 against the rest of its segment decide: whether the background rose in the box, and whether the missing flux follows
 the star's light or the number of pixels in the aperture (four concentric apertures on the TESScut pixels). A box
 with a background rise whose missing flux follows the pixels fails systematics_window.
+
+Cadences the images flag (`search_dip_flagged`, config 1.19.0): the search reads the QLP light curve with QLP's own
+quality flag. The TESScut images carry the mission's flags (scattered light among them), and the vetting photometry
+leaves every flagged cadence out. A dip measured in such cadences is then in no vetted bin, and before 1.19.0 the
+checks could only say "not evaluated". A box that lies mostly in flagged image cadences fails systematics_window.
+
+Visits in which the field stars do not hold still (`_neowise_systematics`, config 1.19.0): a NEOWISE visit whose
+comparison-star ensemble is off, or scattered, by a set share of the target's own amplitude says nothing reliable
+about the target. When the target's variation is not there without those visits, systematics_window fails.
 """
 
 from __future__ import annotations
@@ -64,6 +73,10 @@ SEARCH_DIP_MIN_BOX_COVERAGE = 0.5
 # Fewest 30-min samples inside the search's box, and in the rest of its segment, for the box to be measured
 SEARCH_DIP_BOX_MIN_SAMPLES = 3
 SEARCH_DIP_BOX_MIN_REFERENCE = 5
+# Names of the TESS image quality flags (TESS Science Data Products Description, data quality flags)
+TESS_QUALITY_FLAG_NAMES = {1: "attitude tweak", 2: "safe mode", 4: "coarse pointing", 8: "Earth pointing", 16: "argabrightening",
+                           32: "momentum dump", 128: "manual exclude", 2048: "stray light from Earth or Moon", 4096: "scattered light",
+                           8192: "bad calibration", 16384: "insufficient targets for error correction"}
 # Fewest concentric apertures for the growth fit (two unknowns per sample: the star's flux and a flux per pixel)
 SEARCH_DIP_GROWTH_MIN_APERTURES = 3
 
@@ -693,6 +706,74 @@ def search_dip_background(lc: dict[str, Any], cfg: PipelineConfig) -> dict[str, 
     return out
 
 
+def _quality_flag_names(flags: int) -> str:
+    names = [name for bit, name in sorted(TESS_QUALITY_FLAG_NAMES.items()) if flags & bit]
+    other = flags & ~sum(TESS_QUALITY_FLAG_NAMES)
+    if other:
+        names.append(f"other bits {other}")
+    return ", ".join(names) if names else "none"
+
+
+def search_dip_flagged(lc: dict[str, Any], cfg: PipelineConfig) -> dict[str, Any] | None:
+    """The image quality flags over the search's box. None when there is no search dip.
+
+    The share of the box (`btjd` +/- half `duration_hours`) that lies in image cadences carrying a quality flag,
+    from `quality_flagged_runs` of the sector record (each run widened by half an image cadence at both ends).
+    `flags` combines the flags of the runs that reach into the box and `n_flagged_cadences` is the covered time in
+    image cadences.
+
+    `verdict`: `flagged` when that share is at least `systematics_flagged_box_frac` (the check fails: the dip was
+    measured in cadences the mission marks as unreliable and the vetting photometry leaves out), `not_flagged`
+    below it, `not_known` when the sector is not among the vetting light curves or its record was made without the
+    flags (stored before 1.19.0).
+    """
+    sd = lc.get("search_dip")
+    if not isinstance(sd, dict):
+        return None
+    try:
+        sector, t0 = int(sd["sector"]), float(sd["btjd"])
+        dur_d, depth = float(sd["duration_hours"]) / 24.0, float(sd["depth"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    out: dict[str, Any] = {"search_dip": dict(sd), "sector": sector, "verdict": "not_known", "flagged_frac": None, "flags": None,
+                           "n_flagged_cadences": None, "limit_frac": _od(cfg, "systematics_flagged_box_frac")}
+    secs, _ = _analysis_sectors(lc, include_legacy=False)
+    sec = next((x for x in secs if int(x.get("sector", -1)) == sector), None)
+    if sec is None:
+        out["note"] = f"sector {sector} is not among the vetting light curves, so its image quality flags are not known"
+        return out
+    runs = sec.get("quality_flagged_runs")
+    if runs is None:
+        out["note"] = f"the record of sector {sector} holds no image quality flags (made before config 1.19.0)"
+        return out
+    cad = float(sec.get("image_cadence_days") or sec.get("cadence_days") or 0.0)
+    lo, hi = t0 - 0.5 * dur_d, t0 + 0.5 * dur_d
+    spans: list[tuple[float, float]] = []
+    flags = 0
+    for run in runs:
+        a, b = float(run[0]) - 0.5 * cad, float(run[1]) + 0.5 * cad
+        if b <= lo or a >= hi:
+            continue
+        spans.append((max(a, lo), min(b, hi)))
+        flags |= int(run[3])
+    covered, edge = 0.0, lo
+    for a, b in sorted(spans):  # union of the overlaps: widened runs of neighbouring cadences may touch
+        if b > edge:
+            covered += b - max(a, edge)
+            edge = b
+    frac = min(1.0, covered / max(1e-9, hi - lo))
+    n_cad = int(round(covered / cad)) if cad > 0 else None
+    out.update(flagged_frac=round(frac, 3), flags=flags, n_flagged_cadences=n_cad, verdict="flagged" if frac >= out["limit_frac"] else "not_flagged")
+    where = f"the dip the search flagged (sector {sector}, BTJD {t0:.3f}, depth {depth:.3f}, {dur_d * 24.0:.0f} h box)"
+    if out["verdict"] == "flagged":
+        out["note"] = (f"{where} lies {frac:.0%} in image cadences that carry quality flags ({_quality_flag_names(flags)}; flag value "
+                       f"{flags}; limit {out['limit_frac']:.0%}); the vetting photometry leaves those cadences out, and the search "
+                       "measured the dip in a light curve that kept them")
+    else:
+        out["note"] = f"{where}: {frac:.0%} of the box lies in image cadences that carry a quality flag (limit {out['limit_frac']:.0%})"
+    return out
+
+
 def _gap_block(lc: dict[str, Any], cfg: PipelineConfig, what: str) -> tuple[dict[str, Any] | None, str]:
     """(gap, sentence) for a check that must not pass while the search's dip is outside the vetted light curves."""
     gap = search_dip_gap(lc, cfg)
@@ -928,6 +1009,30 @@ def _neowise_saturation(neo: dict[str, Any], cfg: PipelineConfig) -> dict[str, A
     return out
 
 
+def _without_disturbed_visits(neo: dict[str, Any], ok: np.ndarray, e: np.ndarray, ee: np.ndarray, amp_t: float,
+                              cfg: PipelineConfig) -> dict[str, Any]:
+    """The target's variation without the visits in which the comparison ensemble itself is off (config 1.19.0).
+
+    A visit is disturbed when the ensemble's W2 offset from its own median, or the uncertainty of that offset (the
+    scatter of the comparison stars about their median in that visit), is at least `systematics_ensemble_visit_frac`
+    x the target's W2 amplitude: the frames of that visit do not fix the photometric scale to the precision of the
+    signal. `ok` marks the visits that have an ensemble; `e` and `ee` are its offsets and errors on those visits.
+    Returns the disturbed visits, the limit and `_ir_variation` of the remaining visits (visits without an ensemble
+    are kept: they are not known to be disturbed).
+    """
+    lim = _it(cfg, "systematics_ensemble_visit_frac") * amp_t
+    dist = (np.abs(e - np.median(e)) >= lim) | (np.isfinite(ee) & (ee >= lim))
+    idx = np.where(ok)[0][dist]
+    mjd = np.asarray(neo.get("mjd", []) or [], dtype=float)
+    visits = [{"visit": int(i), "mjd": round(float(mjd[i]), 1), "jyear": round(_jyear(float(mjd[i])), 2),
+               "ensemble_dw2_mag": round(float(x), 4), "ensemble_dw2_err_mag": (round(float(y), 4) if math.isfinite(y) else None)}
+              for i, x, y in zip(idx, e[dist], ee[dist])]
+    keep = np.ones(len(mjd), dtype=bool)
+    keep[idx] = False
+    sub = {k: [v for v, m in zip(neo.get(k) or [], keep) if m] for k in ("mjd", "w1_mjy", "w2_mjy", "w1_err_mjy", "w2_err_mjy") if neo.get(k)}
+    return {"visits": visits, "limit_mag": round(lim, 4), "variation": _ir_variation(sub, cfg) if visits else None}
+
+
 def _neowise_systematics(neo: dict[str, Any], cfg: PipelineConfig) -> dict[str, Any]:
     comp = neo.get("comparison")
     if not neo.get("mjd"):
@@ -976,6 +1081,8 @@ def _neowise_systematics(neo: dict[str, Any], cfg: PipelineConfig) -> dict[str, 
             f"(reduced chi2 {metrics['ensemble_reduced_chi2']}) vs target {amp_t:.3f} mag, r={metrics['target_ensemble_pearson_r']}")
     if not var.get("active"):
         return {"status": "pass", "note": base + "; target W2 shows no significant variation to attribute", "metrics": metrics}
+    rest = _without_disturbed_visits(neo, ok, e, ee, amp_t, cfg)
+    metrics.update(disturbed_visits=rest["visits"], disturbed_limit_mag=rest["limit_mag"], variation_without_disturbed=rest["variation"])
     if flag_corr or flag_amp:
         why = []
         if flag_corr:
@@ -983,6 +1090,20 @@ def _neowise_systematics(neo: dict[str, Any], cfg: PipelineConfig) -> dict[str, 
         if flag_amp:
             why.append(f"ensemble varies by >= {_it(cfg, 'systematics_ensemble_amp_frac'):.2f} x the target amplitude")
         return {"status": "fail", "note": base + "; scan/zero-point systematic: " + " and ".join(why), "metrics": metrics}
+    if rest["visits"]:
+        v = rest["variation"]
+        listed = "; ".join(f"{d['jyear']:.2f}: ensemble W2 {d['ensemble_dw2_mag']:+.3f} +/- {d['ensemble_dw2_err_mag']} mag" for d in rest["visits"][:4])
+        head = (f"{len(rest['visits'])} visit(s) in which the field stars do not hold still (offset or scatter of the ensemble >= "
+                f"{rest['limit_mag']:.3f} mag = {_it(cfg, 'systematics_ensemble_visit_frac'):.2f} x the target amplitude; {listed})")
+        if not v.get("usable") or v.get("n_visits", 0) < int(_it(cfg, "min_visits")):
+            return {"status": "not_evaluated", "metrics": metrics,
+                    "note": base + f"; {head}; too few other visits ({v.get('n_visits', 0)}) to test the variation without them"}
+        if not v.get("active"):
+            return {"status": "fail", "metrics": metrics,
+                    "note": base + f"; disturbed frames, not the star: the variation rests on {head}; without them the target is not "
+                            f"flagged (chi2 W1 {v['chi2_w1']}, chi2 W2 {v['chi2_w2']}, slope S/N {v['slope_snr']}, jump S/N {v['jump_snr']})"}
+        return {"status": "pass", "metrics": metrics,
+                "note": base + f"; target W2 variation is not shared by field stars in the same frames and stays without {head}"}
     return {"status": "pass", "note": base + "; target W2 variation is not shared by field stars in the same frames", "metrics": metrics}
 
 
@@ -1015,6 +1136,13 @@ def check_systematics_window(star: dict[str, Any], cfg: PipelineConfig, out_dir:
     if bg and bg["verdict"] == "background":
         status = "fail"
         notes.insert(0, f"Sky background, not the star: {bg['note']}")
+    # The image quality flags over the search's box (config 1.19.0). The photometry here leaves flagged cadences out,
+    # so a dip measured in them is in no vetted bin; the mission's own flag is the evidence against it.
+    fl = search_dip_flagged(lc, cfg)
+    metrics["search_dip_flagged"] = fl
+    if fl and fl["verdict"] == "flagged":
+        status = "fail"
+        notes.insert(0, f"Flagged images, not a measurement of the star: {fl['note']}")
     # The star varies in NEOWISE and the NEOWISE part could not be tested: a TESS result says nothing about the
     # infrared frames, so it must not carry the check. An explicit fixture flag counts as an evaluation.
     ir_untested = bool(neow["status"] == "not_evaluated" and "scan_systematic" not in neo

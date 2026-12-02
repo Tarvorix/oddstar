@@ -57,7 +57,18 @@ Fixtures set explicit `w1_w2_neighbour_blend` / `scan_systematic` flags (present
   part: the check is `not_evaluated`. Since config 1.7.0 a star brighter than the NEOWISE saturation limits
   (`neowise_saturation_w1_mag` 8.0, `neowise_saturation_w2_mag` 7.0; Explanatory Supplement II.1.c.iv) in every band that carries
   its variation fails this check: saturated profile-fit fluxes carry a brightness- and temperature-dependent bias that the quoted
-  errors do not hold. Before 1.7.0 such stars had no comparison stars and stayed `not_evaluated`.
+  errors do not hold. Before 1.7.0 such stars had no comparison stars and stayed `not_evaluated`. Since config 1.19.0 the
+  ensemble is also read visit by visit. A visit is disturbed when the ensemble's W2 offset from its own median, or the
+  uncertainty of that offset (the scatter of the comparison stars about their median in that visit), is at least
+  `systematics_ensemble_visit_frac` (0.5) x the target's W2 amplitude: the frames of that visit do not fix the photometric scale
+  to the precision of the signal. The channel's own thresholds are then applied to the target without the disturbed visits. Not
+  flagged without them: the check fails ("disturbed frames, not the star"). Still flagged: the check passes and the note says the
+  variation stays without them. Fewer than `min_visits` visits left: `not_evaluated`. The metrics hold `disturbed_visits`,
+  `disturbed_limit_mag` and `variation_without_disturbed`. The two older tests read the ensemble as a whole and miss a single
+  bad visit when the ensemble moves the other way from the target (no positive correlation) and its large error keeps its
+  reduced chi-square low. The case that led to the rule: Gaia DR3 3640829453104176256 (halo batch 9), slope S/N 4.32 from the
+  last visit of the mission (2024.50, W2 0.23 mag fainter) where the ten comparison stars are at -1.39 +/- 0.77 mag; without
+  that visit the slope S/N is 2.68 and the star is not flagged.
 - **`evolved`** (since config 1.7.0 also for this channel): M_G < `vetting.evolved_mg_bright_limit` with Teff <
   `vetting.evolved_teff_max_k` (8000 K) fails: a luminous giant varies in the infrared by tenths of a magnitude (long-period and
   semi-regular variables). No absolute magnitude, or a giant-bright star with a default temperature, is `not_evaluated`.

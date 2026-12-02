@@ -134,6 +134,7 @@ class _Sky:
         self.calls: list[tuple[str, str]] = []
         self.slow_pixels: set[tuple[int, int]] = set()
         self.esa_up = False
+        self.esa_busy = False
 
     def add(self, n: int, ra: float, dec: float, random_index: int, **over: Any) -> int:
         sid = _sid_at(ra, dec, n)
@@ -165,6 +166,8 @@ class _Sky:
         q = (data or {}).get("QUERY", "")
         self.calls.append((url, q))
         if url == ESA:
+            if self.esa_busy:
+                return _Resp(429, "<html><body>SERVICE ERROR - 429: maximum number of jobs allowed per user in the queue (50)</body></html>", "text/html")
             if not self.esa_up:
                 return _Resp(200, "<html><body>Preparing for Gaia DR4</body></html>", "text/html; charset=UTF-8")
             raise AssertionError("the ESA answers of these tests are given per test")
@@ -347,3 +350,20 @@ def test_single_star_falls_back_to_the_mirror_route(tmp_path: Path, sky: _Sky, m
     assert star["source_id"] == str(sid) and star["mags"]["J"] == 10.9 and len(mans) >= 5
     with pytest.raises(ArchiveAccessError, match="not found"):
         ls.fetch_single_star_live("424242", cfg, cache)
+
+
+def test_a_busy_esa_queue_is_not_waited_for_when_the_mirror_route_exists(tmp_path: Path, sky: _Sky, monkeypatch: Any) -> None:
+    """On 2026-12-02 (Gaia DR4 opened) ESA answered HTTP 429 "maximum number of jobs in the queue" for hours. The
+    single-star fetch and the sample join waited the full busy schedule (about thirteen minutes) before taking the
+    mirror route, for every star."""
+    cfg = _cfg()
+    cache = RawCache(tmp_path / "raw", max_cache_gb=1.0)
+    sky.esa_busy = True
+    slept: list[float] = []
+    monkeypatch.setattr(ls.time, "sleep", lambda s: slept.append(s))
+    monkeypatch.setattr(ls, "enrich_star_live_for_vetting", lambda star, cfg, cache: (star, []))
+    sid = sky.add(1, 150.0, 60.0, 30)
+    star, _ = ls.fetch_single_star_live(str(sid), cfg, cache)
+    assert star["source_id"] == str(sid) and not [s for s in slept if s >= min(ls.TAP_BUSY_WAITS_S)]
+    assert sum(1 for u, _ in sky.calls if u == ESA) == 1  # asked once, not once per wait
+

@@ -2,6 +2,107 @@
 
 All threshold, sample-cut, and prompt changes must be logged here under Ground Rule R4 before running validation or search.
 
+## [1.19.0] - 2026-12-02
+
+### Three checks from the three Tier C stars of halo batch 9 that are not plate sources
+Halo batch 9 (runs `v1180-halo-b9a-*`, config 1.18.0, fusion `v1180-halo-b9a-fusion`) left three stars at Tier C
+that the archive files explain (`review/recheck-2026-12-02.md`; lessons `L011_*`):
+
+- **Gaia DR3 2313527259757898240 and 4603809877338824064** (`optical_dips`): boxes of depth 0.034 (24 h, TESS sector
+  29) and 0.032 (6 h, sector 53). All 144 and all 36 image cadences of the boxes carry quality flag 2048 (stray
+  light from Earth or Moon). The QLP light curve the search reads has its own quality flag, which kept 103 and 22
+  of those cadences. The vetting photometry leaves flagged cadences out, so no vetted bin held either box and five
+  checks were `not_evaluated`.
+- **The same two stars in one-star mode**: `generic_outlier` flagged them too and the tier was Explained, "Explained
+  by 'metallicity'". A metal-poor subdwarf does not explain a dip.
+- **Gaia DR3 3640829453104176256** (`ir_timedomain`): a W2 trend of slope S/N 4.32 that is the last NEOWISE visit
+  alone (2024.50, 0.23 mag below the median). In that visit the ten comparison stars are at -1.39 +/- 0.77 mag.
+  Without it the slope S/N is 2.68. `systematics_window` passed, because the ensemble moved the other way from the
+  star and its large error kept its reduced chi-square at 1.31.
+
+Measured before the rules were fixed, on the stars the stored live runs had already flagged.
+
+**Dips.** Nine stars of the stored live dip runs have a box that was not in the vetted bins (the note "is not in the
+light curves loaded for vetting"). For each, the TESScut images of the sector that holds the box were read again:
+
+| Star | Run | Box (sector, hours, depth) | Share of the box in flagged image cadences | Flags | `systematics_window` before, after | Failed another check already |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2313527259757898240 | `v1180-halo-b9a` | 29, 24 h, 0.034 | 100 % | 2048 | not_evaluated, fail | no |
+| 4603809877338824064 | `v1180-halo-b9a` | 53, 6 h, 0.032 | 100 % | 2048 | not_evaluated, fail | no |
+| 6554644904339964160 | `v1180-halo-b9a` | 28, 12 h, 0.124 | 80 % | 2048 | not_evaluated, fail | yes (`pipeline_agreement`) |
+| 4581682858665703296 | `v1180-halo-b9a` | 53, 6 h, 0.699 | 0 % | none | fail, fail | yes (three checks) |
+| 6686141929474117888 | `v1180-halo-b8a` | 94, 48 h, 0.112 | 22 % | 128 | not_evaluated, not_evaluated | yes (`pipeline_agreement`) |
+| 5191824022948084864 | `v1180-halo-b7a` | 93, 6 h, 0.083 | 79 % | 8, 32, 128 | fail, fail | yes (two checks) |
+| 6547363805197203584 | `v1180-halo-b7a` | 1, 6 h, 0.030 | 100 % | 2048 | not_evaluated, fail | no |
+| 2416540641603369984 | `v1180-halo-b7a` | 69, 48 h, 0.205 | 2 % | 128 | not_evaluated, not_evaluated | no |
+| 23767631757133952 | `v1130-local1300` | 42, 48 h, 0.261 | 0 % | none | not_evaluated, not_evaluated | yes (`second_survey`) |
+
+For the last two stars the pipeline's photometry has no good cadence in the sector of the box (the fetch log says
+"only 0 good cadences"), so the sector has no record and the pipeline's verdict is `not_known`; the shares in the
+table were read from the image cubes directly. For 6547363805197203584 and 23767631757133952 the Gaia mirrors
+refused the star's row on 2026-12-02 and the flags were read from the cube without the rest of the vetting.
+
+Three tiers change, from C to Rejected: 2313527259757898240 and 4603809877338824064 in batch 9 and
+6547363805197203584 in batch 7 (a 3.0 per cent, 6 h box of sector 1 whose 12 image cadences all carry flag 2048).
+2416540641603369984 stays at Tier C: its box is in a sector where the star gives no usable photometry on the
+cutout, which this rule does not address. A box in unflagged cadences has a share of zero, so the rule cannot fail
+a dip measured in good data; no injection test is needed to bound that.
+
+**Infrared variation.** The 72 stars that the seven stored live `ir_timedomain` runs flagged (`v1110-halo`,
+`v1120-local1300`, `v1150-halo-b5a`, `v1150-halo-b6a`, `v1170-halo-b7a`, `v1180-halo-b8a`, `v1180-halo-b9a`), vetted
+again from the stored star records, which hold the comparison ensemble:
+
+| 72 flagged stars | Stars | `systematics_window` before, after |
+| --- | --- | --- |
+| a disturbed visit, variation gone without it | 13 | 12 fail, fail; 1 pass, fail |
+| a disturbed visit, variation stays without it | 2 | fail, fail (the older tests) |
+| no disturbed visit | 37 | 30 fail, 7 pass or not_evaluated; unchanged by this rule |
+| ensemble not usable or the star failed before the ensemble was read (saturation) | 20 | fail, fail |
+
+In all 15 stars with a disturbed visit it is one visit, the last of the mission (2024.46 to 2024.58), with the
+ensemble off by 0.05 to 0.14 mag in 14 of them. One verdict changes: 3640829453104176256, pass to fail, which makes
+it Rejected. The six stars that passed and have no disturbed visit still pass.
+
+**Metallicity.** In the 14 stored fusion runs a failed `metallicity` check explained 7 stars. None of them had a
+channel other than `generic_outlier` or `underluminous` flagged, so no stored tier changes.
+
+The rules, written before any star is registered with them. Two new values, one under each channel:
+
+- **`quality_flagged_runs`** (no threshold): the TESScut extraction records the runs of consecutive image cadences
+  that carry the same quality flag, as [first BTJD, last BTJD, cadences, flag], and each sector of the vetting light
+  curves carries them with `image_cadence_days`.
+- **`channels.optical_dips.systematics_flagged_box_frac: 0.5`**: `search_dip_flagged` gives the share of the
+  search's box that lies in flagged image cadences. At 0.5 or more `systematics_window` fails; the note starts with
+  "Flagged images, not a measurement of the star". The value is that of `SEARCH_DIP_MIN_BOX_COVERAGE`, the share of
+  the box that must lie in vetted bins before a check may pass for the dip: a box is either mostly in vetted bins
+  or mostly outside them. It was not tuned: the measured shares are 0, 0, 2, 22, 79, 80, 100, 100 and 100 per cent. A sector
+  that is not among the vetting light curves, or a record without the runs, gives `not_known` and the check stays
+  as it was.
+- **`channels.ir_timedomain.systematics_ensemble_visit_frac: 0.5`**: a NEOWISE visit is disturbed when the
+  comparison ensemble's W2 offset from its own median, or the uncertainty of that offset, is at least 0.5 x the
+  target's W2 amplitude. The channel's own thresholds are applied to the target without the disturbed visits:
+  not flagged, `systematics_window` fails ("disturbed frames, not the star"); still flagged, it passes; fewer than
+  `min_visits` visits left, `not_evaluated`. The value is that of `systematics_ensemble_amp_frac`, which asks the
+  same question of the ensemble as a whole. For 3640829453104176256 the limit is 0.166 mag; the ensemble error in
+  the last visit is 0.770 mag and its largest value in the other 21 visits is 0.083 mag.
+- **Tier rule**: a failed `metallicity` check explains a star only when every channel that flagged it is
+  `generic_outlier` or `underluminous` (`OPTICAL_COLOR_CHANNELS` in `oddstar.fuse.engine`). Before, only
+  `ir_excess` and `ir_timedomain` were kept out of its reach.
+- **Not changed**: the searches and their thresholds. The dip search still reads the QLP light curve with the QLP
+  flag; the images are fetched only for a flagged star. The two older ensemble tests and their limits. The W1
+  alternation of 3640829453104176256 with the scan direction (reduced chi-square 4.05, under the limit) gets no rule.
+
+### Not a threshold: a busy ESA archive
+On 2026-12-02 Gaia DR4 opened and the ESA TAP service answered HTTP 429 (queue full) for hours. The single-star
+fetch and the sample join waited the full busy schedule (about thirteen minutes) before taking the mirror route.
+Both now take the mirror route at once (`busy_waits_s=()`); the rows are the same as on the days ESA was closed.
+
+### Effect on the certificates
+`oddstar/vet/lc_checks.py` and `oddstar/fuse/engine.py` are part of the certificate fingerprint and the config hash
+changes with the two new values, so all certificates are reissued. The validation fixtures carry no search dip and
+no comparison ensemble, and no impostor is flagged outside `generic_outlier` or `underluminous` together with a
+failed `metallicity` check, so no result of the benchmark and impostor suites changes.
+
 ## [1.18.0] - 2026-11-28
 
 ### Dip checks: a dip made by the subtracted sky background

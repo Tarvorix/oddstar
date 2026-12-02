@@ -1,4 +1,4 @@
-version: "1.18.0"
+version: "1.19.0"
 
 storage:
   max_cache_gb: 10.0
@@ -71,6 +71,10 @@ channels:
     systematics_ensemble_corr: 0.7
     systematics_ensemble_corr_min_amp_frac: 0.2
     systematics_ensemble_amp_frac: 0.5
+    # Vetting-only (since 1.19.0): a visit is disturbed when the comparison ensemble's W2 offset, or its uncertainty,
+    # is at least this share of the target's W2 amplitude; a variation that is gone without the disturbed visits
+    # fails systematics_window
+    systematics_ensemble_visit_frac: 0.5
     # Vetting-only (since 1.7.0): NEOWISE single exposures saturate brighter than these magnitudes (Explanatory
     # Supplement II.1.c.iv); a variation carried only by saturated bands fails systematics_window
     neowise_saturation_w1_mag: 8.0
@@ -135,6 +139,9 @@ channels:
     # systematics_growth_min_star_ratio x the search depth and the part that follows the pixels is this many sigma
     systematics_growth_sigma: 3.0
     systematics_growth_min_star_ratio: 0.5
+    # Vetting-only (since 1.19.0): systematics_window fails when at least this share of the search's box lies in
+    # cadences that the TESS images flag (the vetting photometry leaves flagged cadences out)
+    systematics_flagged_box_frac: 0.5
     # Vetting-only (since 1.1.0): neighbour_signal TESS difference-image centroid
     neighbour_centroid_window_days: 2.0
     neighbour_source_offset_sigma: 3.0

@@ -574,14 +574,16 @@ def extract_tesscut_photometry(
     test scattered light, pointing jumps and difference-image centroid shifts on the same cadences. `growth_flux`
     holds the same photometry in the apertures of `TESS_GROWTH_RADII_PX` (rows, in that order) and `growth_n_px`
     their pixel counts, so vetting can tell a deficit that follows the star's light from one that follows the
-    number of pixels.
+    number of pixels. `quality_flagged_runs` lists the cadences the images flag (`quality_flagged_runs`), which the
+    photometry leaves out, and `image_cadence_days` the cadence of the images.
     """
     from astropy.io import fits
     from astropy.wcs import WCS
 
     empty = {"time": np.asarray([]), "flux": np.asarray([]), "bkg_per_px": np.asarray([]), "centroid_dcol_px": np.asarray([]),
              "centroid_drow_px": np.asarray([]), "n_ap_px": 0, "target_px": None, "neighbour_px": [],
-             "growth_flux": np.zeros((len(TESS_GROWTH_RADII_PX), 0)), "growth_n_px": [0] * len(TESS_GROWTH_RADII_PX)}
+             "growth_flux": np.zeros((len(TESS_GROWTH_RADII_PX), 0)), "growth_n_px": [0] * len(TESS_GROWTH_RADII_PX),
+             "quality_flagged_runs": [], "image_cadence_days": None}
     with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
         name = next(n for n in zf.namelist() if n.endswith(".fits"))
         raw = zf.read(name)
@@ -608,6 +610,32 @@ def extract_tesscut_photometry(
         nxp, nyp = (float(v) for v in wcs.world_to_pixel_values(n_ra, n_dec))
         nb_px.append({"id": nb.get("id"), "dcol_px": round(nxp - x0, 3), "drow_px": round(nyp - y0, 3), "flux_ratio": nb.get("flux_ratio")})
     return dict(ph, neighbour_px=nb_px)
+
+
+def quality_flagged_runs(t: np.ndarray, q: np.ndarray) -> list[list[float]]:
+    """Runs of consecutive image cadences that carry the same quality flag, as [first BTJD, last BTJD, cadences, flag].
+
+    `flag` is the QUALITY value of the run (2048 and 4096 are the scattered-light flags of the TESS full-frame
+    images); a change of the value starts a new run, so the flags of a stretch of time are those of its own cadences.
+    The photometry drops these cadences, so a dip that the search measured inside them is not in the vetting light
+    curves; the runs let the checks say that the mission itself marked the cadences.
+    """
+    t = np.asarray(t, dtype=float)
+    q = np.asarray(q, dtype=int)
+    keep = np.isfinite(t)
+    t, q = t[keep], q[keep]
+    order = np.argsort(t)
+    t, q = t[order], q[order]
+    runs: list[list[float]] = []
+    start: int | None = None
+    for i in range(len(t) + 1):
+        value = int(q[i]) if i < len(t) else 0
+        if start is not None and value != int(q[start]):
+            runs.append([round(float(t[start]), 5), round(float(t[i - 1]), 5), int(i - start), int(q[start])])
+            start = None
+        if start is None and value != 0:
+            start = i
+    return runs
 
 
 def cube_photometry(t: np.ndarray, cube: np.ndarray, q: np.ndarray, x0: float, y0: float) -> dict[str, Any] | None:
@@ -643,6 +671,8 @@ def cube_photometry(t: np.ndarray, cube: np.ndarray, q: np.ndarray, x0: float, y
         "neighbour_px": [],
         "growth_flux": growth[:, ok],
         "growth_n_px": [int(g.sum()) for g in growth_ap],
+        "quality_flagged_runs": quality_flagged_runs(t, q),
+        "image_cadence_days": float(np.median(np.diff(np.sort(t[np.isfinite(t)])))) if int(np.isfinite(t).sum()) > 1 else None,
     }
 
 
@@ -715,6 +745,11 @@ def tess_sector_record(sector: int, t_q: np.ndarray, f_q: np.ndarray, ph: dict[s
         "growth_radii_px": list(TESS_GROWTH_RADII_PX),
         "growth_n_px": list(ph["growth_n_px"]),
         "growth_flux": [[round(float(x), 3) for x in _b(row[idx_c])] for row in ph["growth_flux"]],
+        # What the images flag and the photometry therefore leaves out (config 1.19.0). Absent from a `ph` made
+        # before that, and then the sector record has no such key: the checks read "not known", not "none flagged".
+        **({"quality_flagged_runs": [list(r) for r in ph["quality_flagged_runs"]],
+            "image_cadence_days": (round(float(ph["image_cadence_days"]), 6) if ph.get("image_cadence_days") else None)}
+           if "quality_flagged_runs" in ph else {}),
     }
 
 
@@ -738,7 +773,8 @@ def fetch_tess_pipeline_pair(
     a fraction of the median target flux (`bkg_frac`), the flux-weighted centroid offsets (pixels) and the pixel
     offsets of the supplied Gaia neighbours. `growth_flux` is the TESScut photometry in the concentric apertures of
     `growth_radii_px` (one row each, in the units of the images, on the same bins) and `growth_n_px` their pixel
-    counts. `status` is `ok`, `no_coverage` (no TIC, no sector, or no QLP light curve) or `query_failed` (every
+    counts. `quality_flagged_runs` holds the runs of image cadences that carry a quality flag and are therefore in
+    no bin. `status` is `ok`, `no_coverage` (no TIC, no sector, or no QLP light curve) or `query_failed` (every
     sector that exists failed to download or parse).
     """
     manifests: list[ManifestRecord] = []

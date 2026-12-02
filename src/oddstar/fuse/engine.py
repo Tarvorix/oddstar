@@ -76,8 +76,11 @@ ASTROPHYSICAL_EXPLAINED_CHECKS = {
     "vision_rubric",
 }
 
-IR_CHANNELS = {"ir_excess", "ir_timedomain"}
 OPTICAL_COLOR_ONLY_EXPLAINERS = {"metallicity"}
+# The channels whose flag a low metallicity can explain: a place off the colour-luminosity locus. A metal-poor
+# subdwarf is fainter and bluer than a disk star; it does not dim for hours, vary in the infrared, emit a line or a
+# radio tone, or vanish from a plate. Until config 1.19.0 only the two infrared channels were kept out of its reach.
+OPTICAL_COLOR_CHANNELS = {"underluminous", "generic_outlier"}
 
 
 def calibrate_fap(
@@ -117,10 +120,10 @@ def assign_tier(
         if v.check in ARTIFACT_INTEGRITY_CHECKS:
             return "Rejected", f"Failed integrity/artifact check '{v.check}': {v.note}"
 
-    # Astrophysical/background impostor failures -> Explained (scoped by flagged modality;
-    # optical subdwarf metallicity never explains an active mid-IR excess or IR variability flag).
+    # Astrophysical/background impostor failures -> Explained (scoped by flagged modality: optical subdwarf
+    # metallicity explains a star only when every flagged channel is a colour-luminosity one).
     flagged_channels = {s.channel for s in flagged}
-    if flagged_channels & IR_CHANNELS:
+    if flagged_channels - OPTICAL_COLOR_CHANNELS:
         explaining_failed = [v for v in failed if v.check not in OPTICAL_COLOR_ONLY_EXPLAINERS]
     else:
         explaining_failed = failed

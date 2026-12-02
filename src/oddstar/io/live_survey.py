@@ -974,6 +974,7 @@ def _fetch_live_two_stage(
                 release=f"{cfg.gaia.release}_{reg}_batch",
                 cache=cache,
                 timeout_s=60,
+                busy_waits_s=(),  # a busy ESA queue is not waited for: the mirror route below gives the same rows
             )
             manifests.append(b_man)
         except ArchiveAccessError:
@@ -1198,11 +1199,14 @@ def fetch_single_star_live(
             release=cfg.gaia.release,
             cache=cache,
             timeout_s=45,
+            # No wait on a busy ESA queue: the mirror route below gives the same row. On 2026-12-02, the day Gaia
+            # DR4 opened, the queue stayed full and each star waited the thirteen minutes of TAP_BUSY_WAITS_S first.
+            busy_waits_s=(),
         )
         mans = [man]
     except ArchiveAccessError:
-        # ESA closed: the same row from a Gaia mirror and IRSA (the single-star form has no uniqueness cut, so a
-        # star the sample cuts drop is still not found here, and is reported as such below)
+        # ESA closed or busy: the same row from a Gaia mirror and IRSA (the single-star form has no uniqueness cut,
+        # so a star the sample cuts drop is still not found here, and is reported as such below)
         from oddstar.io import mirror_sample
 
         rows, mans = mirror_sample.joined_rows_from_mirror([clean], cfg, cache)
