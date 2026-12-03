@@ -1,10 +1,12 @@
 # Gaia DR4
 
-Gaia DR4 opened on 2026-12-02. The pipeline can read it with `--release dr4`. The default release in
-`configs/default.yaml` is still `dr3`: no full DR4 run has been made yet (see "What is not done").
+Gaia DR4 opened on 2026-12-02. The pipeline can read it with `--release dr4`, also on a day when no Gaia query
+service answers. The default release in `configs/default.yaml` is still `dr3`: no sample has been searched on DR4
+yet (see "What is not done").
 
-Code: `src/oddstar/io/gaia_dr4.py`. Tests: `tests/test_gaia_dr4.py`. Under `--release dr3` the pipeline does not
-enter that module, and every DR3 query text is what it was, so a stored DR3 answer is still found in the raw cache.
+Code: `src/oddstar/io/gaia_dr4.py`, `src/oddstar/io/gaia_dr4_region.py`. Tests: `tests/test_gaia_dr4.py`,
+`tests/test_gaia_dr4_region.py`. Under `--release dr3` the pipeline does not enter that module, and every DR3 query
+text is what it was, so a stored DR3 answer is still found in the raw cache.
 
 ## What differs from DR3
 
@@ -46,16 +48,58 @@ and then only the columns it needs of the block that can hold the star: about 50
 After a round in which no service answered, the services are not asked again for 15 minutes; a stored answer is
 still used. Reading the files needs `pyarrow` (`pip install 'oddstar[gaia_bulk]'`; it is in the lock file).
 
-Two things have no bulk-file route and need a TAP service:
+## A whole region without a service
 
-- **The list of halo, bulge or local stars** (the index a live sample starts from). The halo cut covers 628 files
-  of 122 GB.
-- **The DR3 cross-match tables** to AllWISE and 2MASS. They are not published as files in this form.
+A live sample starts from the list of every star of a region and needs each star's row, its DR3 number and its rows
+in Gaia DR3's AllWISE and 2MASS best-neighbour tables. When no TAP service answers at all, the region is read once
+from the release files and stored (`src/oddstar/io/gaia_dr4_region.py`, tests in `tests/test_gaia_dr4_region.py`):
+
+1. **The stars.** Every `GaiaSource` file of a sky patch that can hold a star of the region is read, and the
+   region's cut is applied to the rows. The cut is the one of the index query; a test evaluates both on the same
+   rows, at each limit and with missing values.
+2. **The DR3 number** of each star, from `Dr3Neighbourhood`.
+3. **The cross-match rows** of those DR3 numbers, from the files of `gaiadr3.allwise_best_neighbour` and
+   `gaiadr3.tmass_psc_xsc_best_neighbour` (`Gaia/gedr3/cross_match/`; the DR3 cross-match is the EDR3 one). These
+   files are sorted by the other catalogue's number, so each is read through once and only the region's rows are
+   kept. The MD5 of every file is checked against the server's list.
+
+The match to AllWISE and 2MASS is Gaia's own, with the same cuts on `number_of_neighbours` and `number_of_mates` as
+under DR3. Nothing is matched by position.
+
+**The halo region, read on 2026-12-03** (19 minutes, six files at a time): 628 `GaiaSource` files, the link
+table of 393 sky patches, 33 AllWISE and 47 2MASS cross-match files.
+
+| | Stars |
+| --- | --- |
+| Pass the halo cut in DR4 | 10,941 |
+| Have a probable DR3 match | 10,917 (10,825 keep their number) |
+| Have a row in Gaia DR3's AllWISE best-neighbour table | 10,580 |
+| Have a row in Gaia DR3's 2MASS best-neighbour table | 10,873 |
+| Have both rows and pass the cross-match cuts | 10,492 |
+| Of those, not in the sample of any DR3 run | 9,071 |
+
+*Check against the services.* Earlier DR3 runs asked the TAP services for the best-neighbour rows of 7,923 DR3
+numbers, and the answers are in the raw cache. 2,329 of those numbers are in the DR4 halo catalogue. The rows read
+from the files are the rows the services gave: 2,260 of 2,260 AllWISE rows and 2,321 of 2,321 2MASS rows are equal
+(name, `number_of_neighbours`, `number_of_mates`), and the 69 and 8 numbers without a row have none in either.
+
+*The DR4 halo list is not the DR3 halo list.* The DR3 list has 28,274 stars and the DR4 list 10,941; 8,139 are in
+both. The cut is the same; the metallicities are not. Of 448 DR3 halo stars looked up in five DR4 files, 132 pass
+the cut in DR4 and 280 fail it on metallicity alone: their DR4 [M/H] has a median of -0.63, above the limit of
+-0.8 that their DR3 value was below. 2,802 stars are in the DR4 list only.
+
+The stored catalogue (`dr4_bulk_region_<region>` in the raw cache) is a stored copy of the release: the sample
+fetch, `gaia_dr4.source_rows`, `gaia_dr4.dr3_ids` and `mirror_sample.dr3_best_neighbours` read it before they ask
+a service. Each file read is also stored as a piece, so an interrupted read goes on where it stopped. A star that
+is in no stored catalogue is asked for as before.
+
+A sample search starts the read by itself when the index query fails and no mirror answers, and reports its
+progress on standard error.
 
 ## Running it
 
 ```
-oddstar inspect "Gaia DR3 2313527259757898240" --live --release dr4
+oddstar inspect "Gaia DR3 2416540641603369984" --live --release dr4
 oddstar search optical_dips --live --region halo --release dr4 --skip-searched
 ```
 
@@ -67,17 +111,24 @@ oddstar search optical_dips --live --region halo --release dr4 --skip-searched
 
 ## What is not done
 
-- **No full run on real DR4 yet.** On 2026-12-02 and 2026-12-03 the ESA archive answered every query with "too many
-  requests" and both mirrors were down. The reads above (star row, link to DR3 both ways, flags, neighbour cone)
-  were checked on real data through the files. A sample search and one-star mode also need the star list and the
-  DR3 cross-match tables, which need a service.
+- **No sample search on DR4 yet.** On 2026-12-02 and 2026-12-03 the ESA archive answered every query with "too
+  many requests" and both mirrors were down. Everything a halo sample needs from Gaia is now stored from the
+  release files, and one-star mode ran on DR4 with no Gaia service: 2416540641603369984 in two minutes, Tier C
+  with the dip flagged and the five checks open that its DR3 record of halo batch 7 has (one-star mode also flags
+  it in `generic_outlier`); not registered. No batch has been searched.
 - **The validation certificates named `dr4` are from a stand-in**, not from the DR4 catalogue: the offline benchmark
-  stars with their parallax errors scaled down. Validation on real DR4 rows comes first; the default release changes
-  after it, in a commit of its own with a `configs/CHANGELOG.md` entry.
+  stars with their parallax errors scaled down. The default release changes only after validation on real DR4
+  rows, in a commit of its own with a `configs/CHANGELOG.md` entry.
+- **The halo sample is a different sample** (see above): about 60% of the DR3 halo stars are not metal-poor by
+  DR4's values. Counts, completeness and false-alarm rates measured on DR3 samples do not carry over. The limit of
+  -0.8 was chosen for DR3's metallicity scale and has not been looked at again for DR4's.
 - **The 5 km/s limit of the radial-velocity check was set on DR3.** DR4 has more transits per star over a longer
   time, so the same limit catches more binaries and may catch more noise. It has not been re-measured.
-- **Sample membership changes.** The halo cut uses metallicity and temperature, and DR4's values differ from
-  DR3's: 2313527259757898240 has [M/H] = -0.74 in DR4 and is outside the halo cut (below -0.8) that it passed under
-  DR3. Counts and completeness measured on DR3 samples do not carry over.
-- **A star new in DR4**, without a probable DR3 match, cannot get AllWISE and 2MASS photometry through the DR3
-  cross-match tables. Matching such stars by position is not built.
+- **Only the halo region is stored.** The bulge and local regions are read the same way on their first use and
+  have not been. One-star mode on a star outside a stored region still needs a TAP service for the DR3
+  cross-match rows.
+- **A star new in DR4**, without a probable DR3 match (24 of the 10,941 halo stars), has no AllWISE and 2MASS
+  photometry through the DR3 cross-match tables and is not in a sample. Matching such stars by position is not
+  built.
+- **Neighbour cones of a vetted star** (`cone_rows`) read one block of a sky file per star when no service answers,
+  about 30 MB. A cone with a further condition (the SPHEREx comparison-star search) has no file route.

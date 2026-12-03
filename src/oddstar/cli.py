@@ -854,7 +854,9 @@ def _inspect_single_target(
     cache = RawCache(root / cfg.storage.raw_dir, max_cache_gb=cfg.storage.max_cache_gb)
 
     if live:
-        star, live_mans = fetch_single_star_live(clean_id, cfg, cache)
+        # Under Gaia DR4 a star named "Gaia DR3 <number>" is looked up by that DR3 number, so the prefix is kept
+        named_dr3 = source_id.strip().startswith("Gaia DR3 ") and str(cfg.gaia.release).lower() == "dr4"
+        star, live_mans = fetch_single_star_live(source_id.strip() if named_dr3 else clean_id, cfg, cache)
         from oddstar.io.spherex import attach_colours
 
         star = attach_colours(star, cache)  # the stored SPHEREx comparison, when `oddstar spherex verdict` made one

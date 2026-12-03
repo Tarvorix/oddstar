@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 import threading
 import time
 import xml.etree.ElementTree as ET
@@ -967,6 +968,7 @@ def _fetch_live_two_stage(
     cfg: PipelineConfig,
     cache: RawCache,
     exclude_dr3_ids: frozenset[str] | None = None,
+    progress: Any = None,
 ) -> tuple[list[dict[str, Any]], list[ManifestRecord]]:
     """Two-stage Gaia-index -> AllWISE/2MASS batch join for paginated live queries.
 
@@ -978,28 +980,50 @@ def _fetch_live_two_stage(
     idx_query = gaia_dr4.index_query(base_where_gaia) if dr4 else " ".join(
         f"SELECT g.source_id, g.random_index FROM gaiadr3.gaia_source AS g WHERE {base_where_gaia}".split()
     )
-    try:
-        idx_rows, idx_man, _ = _tap_query_cached(
-            urls=GAIA_TAP_URLS,
-            query=idx_query,
-            archive="gaia",
-            release=f"{cfg.gaia.release}_{reg}_index",
-            cache=cache,
-            timeout_s=90,
-            **({"busy_waits_s": ()} if dr4 else {}),
-        )
-    except ArchiveAccessError:
-        # ESA closed and no mirror answered the whole-region query in time: read the same list from a mirror in
-        # patches of sky and store it as this index, so the next call reads one stored answer.
-        from oddstar.io import mirror_sample
+    idx_sig = _tap_signature(GAIA_TAP_URLS, idx_query)
+    idx_release = f"{cfg.gaia.release}_{reg}_index"
+    # A list read from the release files (gaia_dr4_region) is the whole region whatever its length
+    idx_whole = False
+    bulk_idx = None
+    if dr4 and cache.lookup("gaia", idx_release, idx_sig) is None:
+        from oddstar.io import gaia_dr4_region
 
-        idx_rows, stored, _ = mirror_sample.region_index_from_mirror(
-            where_gaia=base_where_gaia, reg=reg, cfg=cfg, cache=cache,
-            store_as_signature=_tap_signature(GAIA_TAP_URLS, idx_query), store_query_text=idx_query,
-        )
-        assert stored is not None
-        idx_man = stored
-    if len(idx_rows) >= GAIA_SYNC_ROW_CAP:
+        # Stored before any service is asked: the region catalogue read from the DR4 release files
+        bulk_idx = gaia_dr4_region.region_index(reg, cfg, cache, build=False)
+    if bulk_idx is not None:
+        (idx_rows, idx_man), idx_whole = bulk_idx, True
+    else:
+        try:
+            idx_rows, idx_man, _ = _tap_query_cached(
+                urls=GAIA_TAP_URLS,
+                query=idx_query,
+                archive="gaia",
+                release=idx_release,
+                cache=cache,
+                timeout_s=90,
+                **({"busy_waits_s": ()} if dr4 else {}),
+            )
+        except ArchiveAccessError:
+            from oddstar.io import mirror_sample
+
+            if dr4 and not mirror_sample.mirror_answers(base_where_gaia, reg, cfg, cache):
+                # No Gaia TAP service at all: read the region from the release files on ESA's download server
+                from oddstar.io import gaia_dr4_region
+
+                built = gaia_dr4_region.region_index(
+                    reg, cfg, cache, progress=progress or (lambda msg: print(msg, file=sys.stderr, flush=True)))
+                assert built is not None
+                (idx_rows, idx_man), idx_whole = built, True
+            else:
+                # ESA closed and no mirror answered the whole-region query in time: read the same list from a mirror
+                # in patches of sky and store it as this index, so the next call reads one stored answer.
+                idx_rows, stored, _ = mirror_sample.region_index_from_mirror(
+                    where_gaia=base_where_gaia, reg=reg, cfg=cfg, cache=cache,
+                    store_as_signature=idx_sig, store_query_text=idx_query,
+                )
+                assert stored is not None
+                idx_man = stored
+    if len(idx_rows) >= GAIA_SYNC_ROW_CAP and not idx_whole:
         rows, mans = _fetch_live_sliced(
             where_gaia=base_where_gaia, key="random_index", reg=reg, n_lim=n_lim, after_key=after_random_index, cfg=cfg, cache=cache,
             exclude_dr3_ids=exclude_dr3_ids,

@@ -27,7 +27,7 @@ from oddstar.io.cache import RawCache
 from oddstar.io.physics import angular_separation_arcsec, propagate_position
 from oddstar.run_records import dr3_searched_ids
 
-from test_mirror_sample import AIP, ARI, ESA, ROOT, _Resp, _Sky, _tap_json
+from test_mirror_sample import AIP, ARI, ESA, ROOT, _Resp, _sid_at, _Sky, _tap_json
 
 REAL_ID = 2313527259757898240
 REAL_DR4 = {"ra": 0.47474677023850526, "dec": -32.79092895979128, "pmra": -41.421356152965835, "pmdec": -142.31628252816722, "ref_epoch": 2017.5}
@@ -283,6 +283,18 @@ def test_bulk_cone_and_the_move_to_2016(tmp_path: Path, sky: _Sky4, monkeypatch:
     assert sep_2016 > 7.0
     near, _ = g4.cone_rows(ga["ra"], ga["dec"], sep_2016 - 0.5, ("phot_g_mean_mag",), cfg, cache, pmra=ga["pmra"], pmdec=ga["pmdec"])
     assert [r["source_id"] for r in near] == [a]
+    # a row group whose stars are all far from the cone is not read: `far` is in the same file, some degrees away
+    far_pos = next((ra, dec) for ra in (153.0, 156.0, 159.0, 147.0, 144.0) for dec in (63.0, 66.0, 57.0, 54.0)
+                   if g4.region_path(_sid_at(ra, dec, 9))[:3] == g4.region_path(a)[:3])
+    far = sky.add(9, *far_pos, 400)
+    monkeypatch.setattr(g4, "_ROW_GROUP_MEMO", {})
+    bulk2 = _Bulk(sky, tmp_path / "bulk_far", monkeypatch)
+    wide, _ = g4.cone_rows(ga["ra"], ga["dec"], 13.0, ("phot_g_mean_mag",), cfg, cache, pmra=ga["pmra"], pmdec=ga["pmdec"])
+    assert [r["source_id"] for r in wide] == [a, b]
+    name = f"GaiaSource_{g4.region_path(a)[:3]}_001_001.parquet"
+    n_groups = pq.ParquetFile(next((tmp_path / "bulk_far").rglob(name))).metadata.num_row_groups
+    assert 1 <= len([r for r in bulk2.reads if r[0] == name]) < n_groups
+    assert g4._id_range_near(far, far, *far_pos, 0.01) and not g4._id_range_near(far, far, ga["ra"], ga["dec"], 0.01)
     # a further condition cannot be applied to the bulk files: the failure is reported, not a list without it
     with pytest.raises(ArchiveAccessError):
         g4.cone_rows(ga["ra"], ga["dec"], 12.0, (), cfg, cache, where="phot_bp_mean_mag - phot_rp_mean_mag BETWEEN 0.5 AND 1.0")

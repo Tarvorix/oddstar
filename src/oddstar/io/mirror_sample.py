@@ -221,6 +221,16 @@ def _index_patch(where_gaia: str, reg: str, level: int, pix: int, cfg: PipelineC
     return rows_all, mans
 
 
+def mirror_answers(where_gaia: str, reg: str, cfg: PipelineConfig, cache: RawCache, timeout_s: int = 45) -> bool:
+    """True when a mirror answers the smallest patch of the region index (one query, no splitting)."""
+    pix = next(p for p in range(12 * 4**INDEX_MAX_LEVEL) if pixel_may_hold_region(reg, cfg, INDEX_MAX_LEVEL, p))
+    try:
+        _index_patch(where_gaia, reg, INDEX_MAX_LEVEL, pix, cfg, cache, timeout_s)
+    except ArchiveAccessError:
+        return False
+    return True
+
+
 def region_index_from_mirror(
     *,
     where_gaia: str,
@@ -422,18 +432,28 @@ def _best_neighbour_queries(inl: str) -> tuple[str, str]:
     )
 
 
-def dr3_best_neighbours(dr3_ids: list[int], cache: RawCache,
+def dr3_best_neighbours(dr3_ids: list[int], cache: RawCache, cfg: PipelineConfig | None = None,
                         ) -> tuple[dict[int, dict[str, Any]], dict[int, dict[str, Any]], list[ManifestRecord]]:
     """Gaia DR3's AllWISE and 2MASS best-neighbour rows by DR3 source number: ({id: row}, {id: row}, manifests).
 
     Used under Gaia DR4, which has no cross-match tables to the two catalogues: the star's DR3 number comes from
     `gaiadr4.dr3_neighbourhood`. The mirrors are asked first, with the query text and the cache label of the DR3
     mirror route, so an answer stored by a DR3 run is used again; the ESA archive is asked when no mirror answers.
+    With `cfg`, a DR3 number held by a stored region catalogue (`gaia_dr4_region`: the same two tables, read from
+    the release files) is not asked for.
     """
     awn: dict[int, dict[str, Any]] = {}
     tmn: dict[int, dict[str, Any]] = {}
     mans: list[ManifestRecord] = []
     ids = sorted({int(i) for i in dr3_ids})
+    if cfg is not None:
+        from oddstar.io import gaia_dr4_region
+
+        s_awn, s_tmn, s_mans = gaia_dr4_region.stored_best_neighbours(ids, cfg, cache)
+        awn.update({i: r for i, r in s_awn.items() if r is not None})
+        tmn.update({i: r for i, r in s_tmn.items() if r is not None})
+        mans.extend(s_mans)
+        ids = [i for i in ids if i not in s_awn]
     for i in range(0, len(ids), 500):
         q_aw, q_tm = _best_neighbour_queries(_in_list(ids[i : i + 500]))
         for query, label, into in ((q_aw, "allwise_bn", awn), (q_tm, "tmass_bn", tmn)):

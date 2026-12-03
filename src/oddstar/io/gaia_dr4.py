@@ -42,6 +42,7 @@ import io
 import json
 import math
 import re
+import threading
 import time
 from typing import Any, Callable
 
@@ -93,9 +94,12 @@ SOURCE_ID_HEALPIX_LEVEL = 12
 SOURCE_ID_HEALPIX_SHIFT = 35
 # No point of a HEALPix pixel is further than this from its centre (radians, times nside); see mirror_sample
 PIXEL_RADIUS_TIMES_NSIDE = 1.25
+# A cone read skips the row groups whose run of source numbers covers no pixel of this level near the cone
+CONE_PRUNE_LEVEL = 6
 # Tables of the last row groups read, so the two cones of one star do not download the same columns twice
 _ROW_GROUP_MEMO: dict[tuple[str, int, tuple[str, ...]], Any] = {}
 _ROW_GROUP_MEMO_MAX = 6
+_ROW_GROUP_MEMO_LOCK = threading.Lock()  # a region is read by several threads (gaia_dr4_region)
 
 
 def is_dr4(cfg: PipelineConfig | Any) -> bool:
@@ -290,16 +294,20 @@ def _region_of(path: str, regions: dict[str, list[str]]) -> str | None:
 
 def _read_row_group(pf: Any, url: str, group: int, columns: tuple[str, ...]) -> Any:
     key = (url, group, columns)
-    if key not in _ROW_GROUP_MEMO:
+    with _ROW_GROUP_MEMO_LOCK:
+        if key in _ROW_GROUP_MEMO:
+            return _ROW_GROUP_MEMO[key]
+    try:
+        tb = pf.read_row_group(group, columns=list(columns))
+    except ArchiveAccessError:
+        raise
+    except Exception as exc:
+        raise ArchiveAccessError(f"Gaia bulk file {url}: {type(exc).__name__}: {exc}", retryable=True) from exc
+    with _ROW_GROUP_MEMO_LOCK:
         while len(_ROW_GROUP_MEMO) >= _ROW_GROUP_MEMO_MAX:
             _ROW_GROUP_MEMO.pop(next(iter(_ROW_GROUP_MEMO)))
-        try:
-            _ROW_GROUP_MEMO[key] = pf.read_row_group(group, columns=list(columns))
-        except ArchiveAccessError:
-            raise
-        except Exception as exc:
-            raise ArchiveAccessError(f"Gaia bulk file {url}: {type(exc).__name__}: {exc}", retryable=True) from exc
-    return _ROW_GROUP_MEMO[key]
+        _ROW_GROUP_MEMO[key] = tb
+    return tb
 
 
 def _clean(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -388,6 +396,22 @@ def _regions_near(ra: float, dec: float, radius_deg: float, regions: dict[str, l
     return sorted(out)
 
 
+def _id_range_near(lo: int, hi: int, ra: float, dec: float, radius_deg: float) -> bool:
+    """False only when no source numbered `lo` to `hi` can lie within `radius_deg` of the position.
+
+    A source number names its HEALPix pixel, and a run of numbers is a run of pixels: the pixels of level
+    `CONE_PRUNE_LEVEL` that the run covers are tested by centre and size.
+    """
+    from oddstar.io.mirror_sample import healpix_nested_centre
+
+    shift = SOURCE_ID_HEALPIX_SHIFT + 2 * (SOURCE_ID_HEALPIX_LEVEL - CONE_PRUNE_LEVEL)
+    reach = radius_deg + math.degrees(PIXEL_RADIUS_TIMES_NSIDE / (1 << CONE_PRUNE_LEVEL))
+    return any(
+        angular_separation_arcsec(ra, dec, *healpix_nested_centre(CONE_PRUNE_LEVEL, pix)) / 3600.0 <= reach
+        for pix in range(int(lo) >> shift, (int(hi) >> shift) + 1)
+    )
+
+
 def bulk_cone(ra: float, dec: float, radius_deg: float, columns: tuple[str, ...], cache: RawCache,
               ) -> tuple[list[dict[str, Any]], list[ManifestRecord]]:
     """`gaia_source` rows within `radius_deg` of a position at the DR4 epoch, from the bulk files."""
@@ -404,7 +428,12 @@ def bulk_cone(ra: float, dec: float, radius_deg: float, columns: tuple[str, ...]
         for reg in _regions_near(ra, dec, radius_deg, regions):
             for url in regions[reg]:
                 pf = _open_parquet(url)
+                id_col = pf.schema_arrow.names.index("source_id")
                 for g in range(pf.metadata.num_row_groups):
+                    # the file is sorted by source_id: a row group is a run of sky pixels
+                    st = pf.metadata.row_group(g).column(id_col).statistics
+                    if st is not None and st.has_min_max and not _id_range_near(st.min, st.max, ra, dec, radius_deg):
+                        continue
                     tb = _read_row_group(pf, url, g, cols)
                     t_ra = np.radians(tb["ra"].to_numpy(zero_copy_only=False).astype(float))
                     t_dec = np.radians(tb["dec"].to_numpy(zero_copy_only=False).astype(float))
@@ -463,9 +492,15 @@ def _in_list(values: list[int]) -> str:
 def source_rows(ids: list[Any], cfg: PipelineConfig, cache: RawCache, *, chunk: int = 500, sleep: Any = None,
                 ) -> tuple[dict[int, dict[str, Any]], list[ManifestRecord]]:
     """{DR4 number: pipeline row} of `gaia_source` (see `to_pipeline_row`)."""
+    from oddstar.io import gaia_dr4_region
+
     want = sorted({int(i) for i in ids})
     out: dict[int, dict[str, Any]] = {}
-    mans: list[ManifestRecord] = []
+    # A star of a region catalogue already stored (the same table, read from the release files) is not asked for
+    stored, mans = gaia_dr4_region.stored_records(want, cfg, cache)
+    for sid, rec in stored.items():
+        out[sid] = to_pipeline_row(rec["source"])
+    want = [i for i in want if i not in out]
     for i in range(0, len(want), chunk):
         part = want[i : i + chunk]
         try:
@@ -502,13 +537,19 @@ def _links(column: str, ids: list[Any], cache: RawCache, chunk: int, sleep: Any,
 def dr3_ids(dr4_ids: list[Any], cfg: PipelineConfig, cache: RawCache, *, chunk: int = 500, sleep: Any = None,
             ) -> tuple[dict[int, int], list[ManifestRecord]]:
     """{DR4 number: DR3 number} for the DR4 sources that have a probable DR3 match (`dr3_neighbourhood`)."""
-    rows, mans = _links("source_id", dr4_ids, cache, chunk, sleep)
+    from oddstar.io import gaia_dr4_region
+
+    want = sorted({int(i) for i in dr4_ids})
+    stored, s_mans = gaia_dr4_region.stored_records(want, cfg, cache)
+    out = {sid: int(rec["dr3_source_id"]) for sid, rec in stored.items() if rec.get("dr3_source_id") is not None}
+    rows, mans = _links("source_id", [i for i in want if i not in stored], cache, chunk, sleep)
     best: dict[int, dict[str, Any]] = {}
     for r in rows:
         sid = int(r["source_id"])
         if sid not in best or (_num(r.get("angular_distance")) or 1e9) < (_num(best[sid].get("angular_distance")) or 1e9):
             best[sid] = r
-    return {sid: int(r["dr3_source_id"]) for sid, r in best.items()}, mans
+    out.update({sid: int(r["dr3_source_id"]) for sid, r in best.items()})
+    return out, [*s_mans, *mans]
 
 
 def dr4_ids(dr3_source_ids: list[Any], cfg: PipelineConfig, cache: RawCache, *, chunk: int = 500, sleep: Any = None,
@@ -627,7 +668,7 @@ def joined_rows(source_ids: list[Any], cfg: PipelineConfig, cache: RawCache,
     links, l_mans = dr3_ids(list(gaia), cfg, cache)
     mans.extend(l_mans)
     linked = {sid: links[sid] for sid in gaia if sid in links}
-    awn3, tmn3, bn_mans = ms.dr3_best_neighbours(sorted(set(linked.values())), cache)
+    awn3, tmn3, bn_mans = ms.dr3_best_neighbours(sorted(set(linked.values())), cache, cfg)
     mans.extend(bn_mans)
     awn = {sid: awn3[d3] for sid, d3 in linked.items() if d3 in awn3}
     tmn = {sid: tmn3[d3] for sid, d3 in linked.items() if d3 in tmn3}
