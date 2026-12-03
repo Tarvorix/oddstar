@@ -362,11 +362,16 @@ def gaia_neighbours(source_id: str, ra: float, dec: float, g_mag: float | None, 
     `ra`, `dec` are the star's Gaia position (2016.0). With no G magnitude for the star, every source in the
     radius is returned.
     """
+    from oddstar.io import gaia_dr4
     from oddstar.io.live_survey import GAIA_TAP_URLS, _tap_query_cached
 
-    query = ("SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), "
-             f"CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {NEIGHBOUR_RADIUS_ARCSEC / 3600.0:.6f}))")
-    rows, _, _ = _tap_query_cached(urls=GAIA_TAP_URLS, query=query, archive="gaia", release=release, cache=cache, timeout_s=30, sleep=sleep)
+    if str(release).lower() == gaia_dr4.RELEASE:
+        # DR4 rows come back with their positions at 2016.0, like the star's
+        rows, _ = gaia_dr4.cone_rows(ra, dec, NEIGHBOUR_RADIUS_ARCSEC, ("phot_g_mean_mag",), None, cache, timeout_s=30, sleep=sleep)
+    else:
+        query = ("SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), "
+                 f"CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {NEIGHBOUR_RADIUS_ARCSEC / 3600.0:.6f}))")
+        rows, _, _ = _tap_query_cached(urls=GAIA_TAP_URLS, query=query, archive="gaia", release=release, cache=cache, timeout_s=30, sleep=sleep)
     out = []
     for r in rows:
         if str(r["source_id"]) == str(source_id):
@@ -587,8 +592,17 @@ COMPARISON_CONE_FRACTIONS = (0.25, 0.5, 1.0)
 def gaia_sources_in_cone(ra: float, dec: float, radius_deg: float, bp_rp_lo: float, bp_rp_hi: float, cfg: Any, cache: RawCache,
                          *, sleep: Any = None) -> list[tuple[float, str]]:
     """(separation in arcsec, source id) of the Gaia sources in a cone whose BP - RP is in a range, nearest first."""
+    from oddstar.io import gaia_dr4
     from oddstar.io import live_survey as ls
 
+    if gaia_dr4.is_dr4(cfg):
+        d4_rows, _ = gaia_dr4.cone_rows(
+            ra, dec, radius_deg * 3600.0, (), cfg, cache, release_label=f"{cfg.gaia.release}_spherex_cone", timeout_s=90, sleep=sleep,
+            where=f"phot_bp_mean_mag - phot_rp_mean_mag BETWEEN {bp_rp_lo:.4f} AND {bp_rp_hi:.4f}", row_cap=ls.GAIA_SYNC_ROW_CAP,
+        )
+        d4 = [(angular_separation_arcsec(ra, dec, float(r["ra"]), float(r["dec"])), str(int(r["source_id"]))) for r in d4_rows]
+        d4.sort()
+        return d4
     query = (f"SELECT g.source_id, g.ra, g.dec FROM gaiadr3.gaia_source AS g "
              f"WHERE 1=CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_deg:.4f})) "
              f"AND g.phot_bp_mean_mag - g.phot_rp_mean_mag BETWEEN {bp_rp_lo:.4f} AND {bp_rp_hi:.4f}")

@@ -38,6 +38,34 @@ FLAGGED_KEYS = ("source_id", "raw_statistic", "false_alarm_prob", "rank_score", 
 FUSION_ROW_KEYS = ("source_id", "tier", "rank_score", "combined_fap", "flagged_channels", "patterns", "open_holes", "explained_reason")
 
 
+def dr3_searched_ids(root: Path) -> frozenset[str]:
+    """Every source number in the committed sample of a search made under Gaia DR3 (`registry/runs`, `registry/samples`).
+
+    For `--skip-searched` under Gaia DR4: a star searched under DR3 has a new place in DR4's `random_index`, so the
+    cursor of the DR3 batches does not keep it out of a DR4 batch. Samples of DR4 runs are not read, so a DR4 batch
+    made again later gives the same stars.
+    """
+    reg = root / "registry"
+    out: set[str] = set()
+    seen: set[str] = set()
+    for path in sorted((reg / "runs").glob("*.json")):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for search in record.get("searches") or []:
+            rel_file = str((search.get("sample") or {}).get("file") or "")
+            if str(search.get("gaia_release") or "").lower() != "dr3" or not rel_file or rel_file in seen:
+                continue
+            seen.add(rel_file)
+            try:
+                sample = json.loads((reg / rel_file).read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            out.update(str(s) for s in sample.get("source_ids") or [] if str(s).isdigit())
+    return frozenset(out)
+
+
 def source_ids_sha256(source_ids: list[str]) -> str:
     """SHA-256 of the sorted, newline-joined source_ids (the identity of a sample)."""
     return sha256_bytes("\n".join(sorted(str(s) for s in source_ids)).encode("utf-8"))

@@ -183,9 +183,16 @@ def pixel_may_hold_region(reg: str, cfg: PipelineConfig, level: int, pix: int) -
 
 def _index_patch(where_gaia: str, reg: str, level: int, pix: int, cfg: PipelineConfig, cache: RawCache,
                  timeout_s: int) -> tuple[list[dict[str, Any]], list[ManifestRecord]]:
+    from oddstar.io import gaia_dr4
+
     lo, hi = source_id_range(level, pix)
+    if gaia_dr4.is_dr4(cfg):
+        # DR4 numbers carry the HEALPix pixel in the same bits; `where_gaia` is written with the DR3 column names
+        table, where_gaia = f"{gaia_dr4.SCHEMA}.gaia_source", gaia_dr4.region_where(where_gaia)
+    else:
+        table = "gaiadr3.gaia_source"
     query = " ".join(
-        f"""SELECT g.source_id, g.random_index FROM gaiadr3.gaia_source AS g
+        f"""SELECT g.source_id, g.random_index FROM {table} AS g
             WHERE {where_gaia} AND g.source_id >= {lo} AND g.source_id < {hi}""".split()
     )
     try:
@@ -250,7 +257,7 @@ def region_index_from_mirror(
             release=f"{cfg.gaia.release}_{reg}_index",
             request_signature=store_as_signature,
             query_text=(
-                f"[assembled from {len(patch_mans)} source_id ranges at a Gaia DR3 mirror "
+                f"[assembled from {len(patch_mans)} source_id ranges at a Gaia {str(cfg.gaia.release).upper()} mirror "
                 f"({len(pixels)} HEALPix level-{INDEX_START_LEVEL} pixels), not one query] {store_query_text}"
             ),
             payload=json.dumps(index, sort_keys=True).encode("utf-8"),
@@ -395,49 +402,96 @@ def _tmass_rows(wanted: dict[int, str], cache: RawCache) -> tuple[dict[int, dict
     return out, mans
 
 
+def _mirror_query(query: str, release: str, cache: RawCache, mans: list[ManifestRecord]) -> list[dict[str, Any]]:
+    rows, man, _ = ls._tap_query_cached(
+        urls=GAIA_MIRROR_URLS, query=" ".join(query.split()), archive="gaia", release=release, cache=cache, timeout_s=90,
+    )
+    if len(rows) >= MIRROR_ROW_GUARD:
+        raise ArchiveAccessError(f"Mirror answer of {len(rows)} rows may be cut short", retryable=False)
+    mans.append(man)
+    return rows
+
+
+def _best_neighbour_queries(inl: str) -> tuple[str, str]:
+    """The AllWISE and 2MASS best-neighbour lookups of Gaia DR3 for a list of DR3 source numbers."""
+    return (
+        "SELECT source_id, original_ext_source_id, number_of_neighbours, number_of_mates "
+        f"FROM gaiadr3.allwise_best_neighbour WHERE source_id IN ({inl})",
+        "SELECT source_id, original_ext_source_id, number_of_neighbours, number_of_mates "
+        f"FROM gaiadr3.tmass_psc_xsc_best_neighbour WHERE source_id IN ({inl})",
+    )
+
+
+def dr3_best_neighbours(dr3_ids: list[int], cache: RawCache,
+                        ) -> tuple[dict[int, dict[str, Any]], dict[int, dict[str, Any]], list[ManifestRecord]]:
+    """Gaia DR3's AllWISE and 2MASS best-neighbour rows by DR3 source number: ({id: row}, {id: row}, manifests).
+
+    Used under Gaia DR4, which has no cross-match tables to the two catalogues: the star's DR3 number comes from
+    `gaiadr4.dr3_neighbourhood`. The mirrors are asked first, with the query text and the cache label of the DR3
+    mirror route, so an answer stored by a DR3 run is used again; the ESA archive is asked when no mirror answers.
+    """
+    awn: dict[int, dict[str, Any]] = {}
+    tmn: dict[int, dict[str, Any]] = {}
+    mans: list[ManifestRecord] = []
+    ids = sorted({int(i) for i in dr3_ids})
+    for i in range(0, len(ids), 500):
+        q_aw, q_tm = _best_neighbour_queries(_in_list(ids[i : i + 500]))
+        for query, label, into in ((q_aw, "allwise_bn", awn), (q_tm, "tmass_bn", tmn)):
+            try:
+                rows = _mirror_query(query, f"dr3_mirror_{label}", cache, mans)
+            except ArchiveAccessError:
+                rows, man, _ = ls._tap_query_cached(url=ls.GAIA_TAP_URL, query=" ".join(query.split()), archive="gaia",
+                                                    release=f"dr3_esa_{label}", cache=cache, timeout_s=90, busy_waits_s=())
+                mans.append(man)
+            for r in rows:
+                into[int(r["source_id"])] = r
+    return awn, tmn, mans
+
+
 def joined_rows_from_mirror(source_ids: list[Any], cfg: PipelineConfig, cache: RawCache,
                             ) -> tuple[list[dict[str, Any]], list[ManifestRecord]]:
     """The rows the ESA sample join returns for these stars, read from a Gaia mirror and IRSA.
 
     Same columns and same cuts as `live_survey._select_columns_sql`, `_join_and_phot_cuts_sql` and
     `_phot_quality_where_sql`; a star that fails a cut or lacks a catalogue row is absent, as in the join.
-    Rows are sorted by random_index.
+    Rows are sorted by random_index. Under Gaia DR4 the rows come from `gaia_dr4.joined_rows`.
     """
+    from oddstar.io import gaia_dr4
+
+    if gaia_dr4.is_dr4(cfg):
+        return gaia_dr4.joined_rows(source_ids, cfg, cache)
     ids = sorted({int(s) for s in source_ids})
     if not ids:
         return [], []
-    li = cfg.live_ingestion
     rel = cfg.gaia.release
     mans: list[ManifestRecord] = []
-
-    def mirror(query: str, release: str) -> list[dict[str, Any]]:
-        rows, man, _ = ls._tap_query_cached(
-            urls=GAIA_MIRROR_URLS, query=" ".join(query.split()), archive="gaia", release=release, cache=cache, timeout_s=90,
-        )
-        if len(rows) >= MIRROR_ROW_GUARD:
-            raise ArchiveAccessError(f"Mirror answer of {len(rows)} rows may be cut short", retryable=False)
-        mans.append(man)
-        return rows
 
     gaia: dict[int, dict[str, Any]] = {}
     awn: dict[int, dict[str, Any]] = {}
     tmn: dict[int, dict[str, Any]] = {}
     for i in range(0, len(ids), 500):
         inl = _in_list(ids[i : i + 500])
-        for r in mirror(f"SELECT {', '.join(GAIA_COLUMNS)} FROM gaiadr3.gaia_source WHERE source_id IN ({inl})",
-                        f"{rel}_mirror_source"):
+        for r in _mirror_query(f"SELECT {', '.join(GAIA_COLUMNS)} FROM gaiadr3.gaia_source WHERE source_id IN ({inl})",
+                               f"{rel}_mirror_source", cache, mans):
             gaia[int(r["source_id"])] = r
-        for r in mirror(
-            "SELECT source_id, original_ext_source_id, number_of_neighbours, number_of_mates "
-            f"FROM gaiadr3.allwise_best_neighbour WHERE source_id IN ({inl})", f"{rel}_mirror_allwise_bn",
-        ):
+        q_aw, q_tm = _best_neighbour_queries(inl)
+        for r in _mirror_query(q_aw, f"{rel}_mirror_allwise_bn", cache, mans):
             awn[int(r["source_id"])] = r
-        for r in mirror(
-            "SELECT source_id, original_ext_source_id, number_of_neighbours, number_of_mates "
-            f"FROM gaiadr3.tmass_psc_xsc_best_neighbour WHERE source_id IN ({inl})", f"{rel}_mirror_tmass_bn",
-        ):
+        for r in _mirror_query(q_tm, f"{rel}_mirror_tmass_bn", cache, mans):
             tmn[int(r["source_id"])] = r
+    rows, j_mans = join_catalogue_rows(ids, gaia, awn, tmn, cfg, cache)
+    return rows, [*mans, *j_mans]
 
+
+def join_catalogue_rows(ids: list[int], gaia: dict[int, dict[str, Any]], awn: dict[int, dict[str, Any]],
+                        tmn: dict[int, dict[str, Any]], cfg: PipelineConfig, cache: RawCache,
+                        ) -> tuple[list[dict[str, Any]], list[ManifestRecord]]:
+    """Apply the cross-match cuts and add the AllWISE and 2MASS rows from IRSA.
+
+    `gaia`, `awn` and `tmn` are keyed by the star's number in the release in use; `gaia` rows are at epoch 2016.0.
+    """
+    li = cfg.live_ingestion
+    mans: list[ManifestRecord] = []
     keep = [
         sid for sid in ids
         if sid in gaia and sid in awn and sid in tmn

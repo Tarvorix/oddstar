@@ -26,11 +26,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "h5py>=3.14", "hdf5plugin>=5.0"]
+dev = ["pytest>=8.0", "h5py>=3.14", "hdf5plugin>=5.0", "pyarrow>=17.0"]
 # Readers for Breakthrough Listen HDF5 scans (radio_narrowband --live); filterbank (.fil) scans need neither
 radio = ["h5py>=3.14", "hdf5plugin>=5.0"]
 # ASAS-SN Sky Patrol v2 client used by second_survey vetting (import name: pyasassn)
 surveys = ["skypatrol>=0.6.21"]
+# Parquet reader for the Gaia DR4 bulk files (oddstar.io.gaia_dr4), read when no Gaia TAP service answers
+gaia_bulk = ["pyarrow>=17.0"]
 
 [project.scripts]
 oddstar = "oddstar.cli:main"

@@ -179,9 +179,16 @@ def parse_usno_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def gaia_cone(ra: float, dec: float, radius_arcsec: float, cfg: PipelineConfig, cache: RawCache, *, sleep: Any = None) -> tuple[list[dict[str, Any]], str, bool]:
-    q = ("SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag FROM gaiadr3.gaia_source "
-         f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec / 3600.0:.6f}))")
-    rows, man, hit = ls._tap_query_cached(urls=ls.GAIA_TAP_URLS, query=q, archive="gaia", release=cfg.gaia.release, cache=cache, timeout_s=30, sleep=sleep)
+    from oddstar.io import gaia_dr4
+
+    if gaia_dr4.is_dr4(cfg):
+        # DR4 rows come back with their positions at 2016.0 (GAIA_EPOCH), which is what the plate code moves them from
+        rows, d4_mans = gaia_dr4.cone_rows(ra, dec, radius_arcsec, ("phot_g_mean_mag",), cfg, cache, timeout_s=30, sleep=sleep)
+        man, hit = d4_mans[-1], False
+    else:
+        q = ("SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag FROM gaiadr3.gaia_source "
+             f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec / 3600.0:.6f}))")
+        rows, man, hit = ls._tap_query_cached(urls=ls.GAIA_TAP_URLS, query=q, archive="gaia", release=cfg.gaia.release, cache=cache, timeout_s=30, sleep=sleep)
     out = []
     for r in rows:
         g_ra, g_dec = _float(r.get("ra")), _float(r.get("dec"))

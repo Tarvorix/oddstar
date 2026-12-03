@@ -30,6 +30,7 @@ from oddstar.io.physics import (
     mag_to_flux_mjy,
     propagate_position,
 )
+from oddstar.io import gaia_dr4
 from oddstar.io.cutouts import fetch_allwise_cutouts, fetch_ps1_stack_cutout, measure_wise_cutouts
 from oddstar.io.high_energy import fetch_galex_sources, heasarc_cone
 from oddstar.io.skybot import skybot_cone_search
@@ -664,6 +665,10 @@ def _row_to_star_dict(row: dict[str, Any], gaia_release: str = "dr3") -> dict[st
     ruwe = float(row.get("ruwe") or 1.0)
     teff = float(row.get("teff_gspphot") or 5500.0)
     teff_source = "gspphot" if row.get("teff_gspphot") else "default_5500K"
+    is_dr4 = str(gaia_release).lower() == gaia_dr4.RELEASE
+    if is_dr4 and row.get("teff_gspphot"):
+        # DR4: gaia_source.teff, from the table ap_origin names (gaia_dr4 module text)
+        teff_source = f"gaia_dr4_{row.get('ap_origin') or 'unknown'}"
     logg = float(row.get("logg_gspphot") or 4.4)
     feh = float(row.get("mh_gspphot") or -0.5)
     # Reddening APPLIED to the star: Gaia GSP-Phot E(BP-RP) / 1.31 when present, else None (never a silent default).
@@ -672,6 +677,8 @@ def _row_to_star_dict(row: dict[str, Any], gaia_release: str = "dr3") -> dict[st
     ebv_gaia = row.get("ebpminrp_gspphot")
     ebv_star = max(0.0, float(ebv_gaia) / 1.31) if ebv_gaia is not None else None
     ebv_star_source = "gaia_gspphot" if ebv_star is not None else "missing"
+    if is_dr4 and ebv_star is not None:
+        ebv_star_source = f"gaia_dr4_{row.get('extinction_origin') or 'unknown'}"
     av = 3.1 * (ebv_star or 0.0)
 
     mags = {
@@ -736,10 +743,27 @@ def _row_to_star_dict(row: dict[str, Any], gaia_release: str = "dr3") -> dict[st
     if row.get("allwise_n_neighbours") is not None:
         allwise_rec["n_neighbours_gaia_xmatch"] = int(row["allwise_n_neighbours"])
 
+    dr4_fields: dict[str, Any] = {}
+    if is_dr4:
+        # `ra`/`dec` of a DR4 row are already at 2016.0 (gaia_dr4.to_pipeline_row); the catalogue values are kept
+        dr4_fields = {
+            "gaia_dr3_source_id": None if row.get("dr3_source_id") is None else str(row["dr3_source_id"]),
+            "gaia_ref_epoch_yr": row.get("ref_epoch"),
+            "position_epoch_yr": gaia_dr4.PIPELINE_EPOCH_YR,
+            "ra_deg_dr4": row.get("ra_dr4"),
+            "dec_deg_dr4": row.get("dec_dr4"),
+            "gaia_ap_origin": row.get("ap_origin"),
+            "gaia_extinction_origin": row.get("extinction_origin"),
+            "gaia_phot_variable_flag": row.get("phot_variable_flag"),
+            "gaia_phot_variable_best_class": row.get("phot_variable_best_class"),
+            "gaia_unreliable_astrometry": row.get("unreliable_astrometry"),
+        }
+
     return {
         "source_id": sid,
-        "name": f"Gaia DR3 {sid}",
+        "name": gaia_dr4.designation(sid) if is_dr4 else f"Gaia DR3 {sid}",
         "gaia_release": gaia_release,
+        **dr4_fields,
         "ra_deg": ra,
         "dec_deg": dec,
         "gal_b_deg": gal_b,
@@ -850,6 +874,7 @@ def _fetch_live_sliced(
     after_key: int | None,
     cfg: PipelineConfig,
     cache: RawCache,
+    exclude_dr3_ids: frozenset[str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[ManifestRecord]]:
     """The first `n_lim` stars by `key` (after `after_key`) that pass the region and photometry cuts, read in slices.
 
@@ -867,8 +892,40 @@ def _fetch_live_sliced(
     rows_all: list[dict[str, Any]] = []
     manifests: list[ManifestRecord] = []
     narrowings = 0
+    dr4 = gaia_dr4.is_dr4(cfg)
     while len(rows_all) < n_lim and lo < key_max:
         hi = min(lo + width, key_max)
+        if dr4:
+            # Under DR4 a slice lists the region's stars in the range (one page, sorted); their catalogue rows and
+            # the cross-match cuts come from gaia_dr4.joined_rows. A full page of listed stars means the range may
+            # hold more, exactly as below.
+            list_query = " ".join(
+                f"""SELECT TOP {SLICE_PAGE_ROWS} g.source_id, g.{key} FROM {gaia_dr4.SCHEMA}.gaia_source AS g
+                    WHERE {gaia_dr4.region_where(where_gaia)} AND g.{key} > {lo} AND g.{key} <= {hi}
+                    ORDER BY g.{key} ASC""".split()
+            )
+            try:
+                listed, man, _ = _tap_query_cached(
+                    urls=GAIA_TAP_URLS, query=list_query, archive="gaia", release=f"{cfg.gaia.release}_{reg}_slice", cache=cache,
+                    timeout_s=90, busy_waits_s=(),
+                )
+            except ArchiveAccessError:
+                if narrowings >= SLICE_MAX_NARROWINGS or width <= 1:
+                    raise
+                narrowings += 1
+                width = max(1, width // 4)
+                continue
+            manifests.append(man)
+            j_rows, j_mans = gaia_dr4.joined_rows([r["source_id"] for r in listed], cfg, cache)
+            manifests.extend(j_mans)
+            rows_all.extend(_without_dr3_ids(j_rows, exclude_dr3_ids))
+            if len(listed) >= SLICE_PAGE_ROWS:
+                lo = max(int(r[key]) for r in listed)
+            else:
+                lo = hi
+                if len(listed) < SLICE_PAGE_ROWS // 4:
+                    width *= 2
+            continue
         query = " ".join(
             f"""
             SELECT TOP {SLICE_PAGE_ROWS} {_select_columns_sql()}
@@ -909,6 +966,7 @@ def _fetch_live_two_stage(
     after_random_index: int | None,
     cfg: PipelineConfig,
     cache: RawCache,
+    exclude_dr3_ids: frozenset[str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[ManifestRecord]]:
     """Two-stage Gaia-index -> AllWISE/2MASS batch join for paginated live queries.
 
@@ -916,7 +974,8 @@ def _fetch_live_two_stage(
     An index at the cap is truncated to an arbitrary part of the region, so it is not used: the sample is then read
     in `random_index` slices instead, which gives the stars the untruncated index would have given.
     """
-    idx_query = " ".join(
+    dr4 = gaia_dr4.is_dr4(cfg)
+    idx_query = gaia_dr4.index_query(base_where_gaia) if dr4 else " ".join(
         f"SELECT g.source_id, g.random_index FROM gaiadr3.gaia_source AS g WHERE {base_where_gaia}".split()
     )
     try:
@@ -927,6 +986,7 @@ def _fetch_live_two_stage(
             release=f"{cfg.gaia.release}_{reg}_index",
             cache=cache,
             timeout_s=90,
+            **({"busy_waits_s": ()} if dr4 else {}),
         )
     except ArchiveAccessError:
         # ESA closed and no mirror answered the whole-region query in time: read the same list from a mirror in
@@ -942,6 +1002,7 @@ def _fetch_live_two_stage(
     if len(idx_rows) >= GAIA_SYNC_ROW_CAP:
         rows, mans = _fetch_live_sliced(
             where_gaia=base_where_gaia, key="random_index", reg=reg, n_lim=n_lim, after_key=after_random_index, cfg=cfg, cache=cache,
+            exclude_dr3_ids=exclude_dr3_ids,
         )
         return rows, [idx_man, *mans]
     ordered = sorted(idx_rows, key=lambda r: int(r["random_index"]))
@@ -967,6 +1028,9 @@ def _fetch_live_two_stage(
             """.split()
         )
         try:
+            if dr4:
+                # DR4 has no AllWISE/2MASS cross-match tables to join: the rows are put together in gaia_dr4
+                raise ArchiveAccessError("no single join under Gaia DR4", retryable=False)
             b_rows, b_man, _ = _tap_query_cached(
                 urls=GAIA_TAP_URLS,
                 query=batch_query,
@@ -984,10 +1048,17 @@ def _fetch_live_two_stage(
 
             b_rows, b_mans = mirror_sample.joined_rows_from_mirror([r["source_id"] for r in chunk], cfg, cache)
             manifests.extend(b_mans)
-        matched_rows.extend(b_rows)
+        matched_rows.extend(_without_dr3_ids(b_rows, exclude_dr3_ids))
 
     matched_rows.sort(key=lambda r: int(r["random_index"]))
     return matched_rows[:n_lim], manifests
+
+
+def _without_dr3_ids(rows: list[dict[str, Any]], exclude_dr3_ids: frozenset[str] | None) -> list[dict[str, Any]]:
+    """Rows whose DR3 number (`dr3_source_id`, set under Gaia DR4) is not in `exclude_dr3_ids`."""
+    if not exclude_dr3_ids:
+        return rows
+    return [r for r in rows if str(r.get("dr3_source_id")) not in exclude_dr3_ids]
 
 
 def _region_where_sql(reg: str, cfg: PipelineConfig) -> str:
@@ -1040,8 +1111,14 @@ def fetch_live_halo_bulge_sample(
     limit: int = 300,
     region: str = "halo",
     after_random_index: int | None = None,
+    exclude_dr3_ids: frozenset[str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[ManifestRecord]]:
-    """Fetch a real sample of old Galactic Halo, Galactic Bulge, or local high-PM stars from Gaia DR3."""
+    """Fetch a real sample of old Galactic Halo, Galactic Bulge, or local high-PM stars from Gaia (DR3 or DR4).
+
+    `exclude_dr3_ids` (Gaia DR4 only) leaves out stars whose DR3 number is in the set: the stars already searched
+    under DR3, whose order in the DR4 `random_index` is a new one. The sample is then the first `limit` stars that
+    pass the cuts and are not in the set.
+    """
     n_lim = max(10, min(2000, int(limit)))
     reg = region.lower().strip()
     extra_cursor = f" AND g.random_index > {int(after_random_index)}" if after_random_index is not None else ""
@@ -1055,6 +1132,19 @@ def fetch_live_halo_bulge_sample(
     else:
         where_region = base_where_gaia
         order_clause = "ORDER BY g.source_id ASC"
+
+    if gaia_dr4.is_dr4(cfg):
+        # No single join exists under DR4 (no AllWISE/2MASS cross-match tables): list the region, then put the
+        # rows together. Same sample definition: the first `n_lim` stars by random_index (halo, bulge) or by
+        # source_id (local) that pass the region and cross-match cuts.
+        if reg in {"halo", "bulge"}:
+            rows, mans = _fetch_live_two_stage(base_where_gaia=base_where_gaia, reg=reg, n_lim=n_lim,
+                                               after_random_index=after_random_index, cfg=cfg, cache=cache,
+                                               exclude_dr3_ids=exclude_dr3_ids)
+        else:
+            rows, mans = _fetch_live_sliced(where_gaia=base_where_gaia, key="source_id", reg=reg, n_lim=n_lim, after_key=None,
+                                            cfg=cfg, cache=cache, exclude_dr3_ids=exclude_dr3_ids)
+        return [_row_to_star_dict(r, gaia_release=cfg.gaia.release) for r in rows], mans
 
     # If a two-stage Gaia index is already cached for paginated queries, use it directly without a 60s sync timeout.
     if reg in {"halo", "bulge"} and after_random_index is not None:
@@ -1148,6 +1238,18 @@ def fetch_gaia_astrometry(source_ids: list[str], cfg: PipelineConfig, cache: Raw
     ids = sorted({str(s).replace("Gaia DR3 ", "").replace("Gaia DR4 ", "").strip() for s in source_ids})
     ids = [i for i in ids if i.isdigit()]
     out: dict[str, dict[str, Any]] = {}
+    if gaia_dr4.is_dr4(cfg):
+        # DR4 numbers; positions come back at 2016.0 like every position the pipeline holds
+        d4_rows, _ = gaia_dr4.source_rows(ids, cfg, cache, chunk=chunk, sleep=sleep)
+        for d4_id, r in d4_rows.items():
+            if r.get("ra") is None or r.get("dec") is None:
+                continue
+            out[str(d4_id)] = {
+                "source_id": str(d4_id), "ra_deg": float(r["ra"]), "dec_deg": float(r["dec"]),
+                "pmra_mas_yr": float(r.get("pmra") or 0.0), "pmdec_mas_yr": float(r.get("pmdec") or 0.0),
+                "g_mag": _safe_float(r.get("phot_g_mean_mag")),
+            }
+        return out
     for start in range(0, len(ids), chunk):
         part = ids[start:start + chunk]
         query = ("SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag FROM gaiadr3.gaia_source "
@@ -1172,6 +1274,20 @@ def fetch_single_star_live(
 ) -> tuple[dict[str, Any], list[ManifestRecord]]:
     """Fetch a single real star from ESA Gaia + 2MASS + AllWISE (with mirror fallback) and enrich for vetting."""
     clean = source_id.replace("Gaia DR3 ", "").replace("Gaia DR4 ", "").strip()
+    if gaia_dr4.is_dr4(cfg):
+        mans = []
+        if source_id.strip().startswith("Gaia DR3 "):
+            # A star named by its DR3 number: its DR4 number is the source that names it as its probable match
+            links, mans = gaia_dr4.dr4_ids([clean], cfg, cache)
+            if int(clean) not in links:
+                raise ArchiveAccessError(f"Gaia DR3 {clean} is the probable match of no Gaia DR4 source", retryable=False)
+            clean = str(links[int(clean)])
+        rows, j_mans = gaia_dr4.joined_rows([clean], cfg, cache)
+        if not rows:
+            raise ArchiveAccessError(f"Gaia DR4 {clean} not found with a DR3 match and unique AllWISE+2MASS match", retryable=False)
+        star = _row_to_star_dict(rows[0], gaia_release=cfg.gaia.release)
+        enriched, extra_mans = enrich_star_live_for_vetting(star, cfg, cache)
+        return enriched, [*mans, *j_mans, *extra_mans]
     query = f"""
     SELECT TOP 1
       g.source_id, g.ra, g.dec, g.b, g.parallax, g.parallax_error, g.parallax_over_error,
@@ -1288,8 +1404,13 @@ def _enrich_optical_timeseries(out: dict[str, Any], cache: RawCache, cfg: Pipeli
                 f"SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag, phot_rp_mean_mag "
                 f"FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec / 3600.0:.6f}))"
             )
-            tn_rows, m_tn, _ = _tap_query_cached(urls=GAIA_TAP_URLS, query=q_tn, archive="gaia", release=cfg.gaia.release, cache=cache, timeout_s=25)
-            manifests.append(m_tn)
+            if gaia_dr4.is_dr4(cfg):
+                tn_rows, m_tns = gaia_dr4.cone_rows(ra, dec, radius_arcsec, ("phot_g_mean_mag", "phot_rp_mean_mag"), cfg, cache,
+                                                    pmra=pmra, pmdec=pmdec, timeout_s=25)
+                manifests.extend(m_tns)
+            else:
+                tn_rows, m_tn, _ = _tap_query_cached(urls=GAIA_TAP_URLS, query=q_tn, archive="gaia", release=cfg.gaia.release, cache=cache, timeout_s=25)
+                manifests.append(m_tn)
             t_rp = next((_safe_float(r.get("phot_rp_mean_mag")) for r in tn_rows if str(r.get("source_id")) == sid), None)
             if t_rp is None:
                 t_rp = _safe_float((out.get("mags") or {}).get("RP"))
@@ -1300,7 +1421,7 @@ def _enrich_optical_timeseries(out: dict[str, Any], cache: RawCache, cfg: Pipeli
                 if n_ra is None or n_dec is None:
                     continue
                 ratio = None if (rp is None or t_rp is None) else round(10 ** (-0.4 * (rp - t_rp)), 5)
-                neighbours.append({"id": f"Gaia DR3 {r['source_id']}", "ra_deg": n_ra, "dec_deg": n_dec,
+                neighbours.append({"id": f"Gaia {str(cfg.gaia.release).upper()} {r['source_id']}", "ra_deg": n_ra, "dec_deg": n_dec,
                                    "pmra": _safe_float(r.get("pmra")) or 0.0, "pmdec": _safe_float(r.get("pmdec")) or 0.0,
                                    "sep_arcsec": round(angular_separation_arcsec(ra, dec, n_ra, n_dec), 2),
                                    "g_mag": _safe_float(r.get("phot_g_mean_mag")), "rp_mag": rp, "flux_ratio": ratio})
@@ -1608,6 +1729,8 @@ def enrich_star_live_for_vetting(
     pmra = float(star.get("pmra_mas_yr", 0.0) or 0.0)
     pmdec = float(star.get("pmdec_mas_yr", 0.0) or 0.0)
     sid = str(star["source_id"])
+    # SIMBAD lists a star under its Gaia DR3 number; under DR4 that is the star's probable DR3 match
+    dr3_sid = str(star.get("gaia_dr3_source_id") or sid)
     manifests: list[ManifestRecord] = []
     out = json.loads(json.dumps(star))
     va: dict[str, Any] = out.setdefault("vetting_archive", {})
@@ -1625,15 +1748,20 @@ def enrich_star_live_for_vetting(
             f"SELECT source_id, ra, dec, phot_g_mean_mag, phot_rp_mean_mag "
             f"FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, 0.003333))"
         )
-        nbr_rows, m_nbr, _ = _tap_query_cached(urls=GAIA_TAP_URLS, query=q_nbr, archive="gaia", release=cfg.gaia.release, cache=cache, timeout_s=25)
-        manifests.append(m_nbr)
+        if gaia_dr4.is_dr4(cfg):
+            nbr_rows, m_nbrs = gaia_dr4.cone_rows(ra, dec, 0.003333 * 3600.0, ("phot_g_mean_mag", "phot_rp_mean_mag"), cfg, cache,
+                                                  pmra=pmra, pmdec=pmdec, timeout_s=25)
+            manifests.extend(m_nbrs)
+        else:
+            nbr_rows, m_nbr, _ = _tap_query_cached(urls=GAIA_TAP_URLS, query=q_nbr, archive="gaia", release=cfg.gaia.release, cache=cache, timeout_s=25)
+            manifests.append(m_nbr)
         nbs = []
         for nr in nbr_rows:
             if str(nr["source_id"]) == sid:
                 continue
             sep = angular_separation_arcsec(ra, dec, float(nr["ra"]), float(nr["dec"]))
             est = _neighbour_ir_flux_estimate(nr.get("phot_g_mean_mag"), nr.get("phot_rp_mean_mag"), flux.get("W3"), flux.get("W4"), vcfg)
-            nbs.append({"id": f"Gaia DR3 {nr['source_id']}", "sep_arcsec": round(sep, 2), "g_mag": nr.get("phot_g_mean_mag"),
+            nbs.append({"id": f"Gaia {str(cfg.gaia.release).upper()} {nr['source_id']}", "sep_arcsec": round(sep, 2), "g_mag": nr.get("phot_g_mean_mag"),
                         "rp_mag": nr.get("phot_rp_mean_mag"), **est})
         va["neighbours_in_w4_beam"] = nbs
         qs["gaia_neighbours"] = "ok"
@@ -1647,8 +1775,15 @@ def enrich_star_live_for_vetting(
             f"rv_chisq_pvalue, rv_amplitude_robust, phot_variable_flag "
             f"FROM gaiadr3.gaia_source WHERE source_id = {sid}"
         )
-        m_rows, m_meta, _ = _tap_query_cached(urls=GAIA_TAP_URLS, query=q_meta, archive="gaia", release=cfg.gaia.release, cache=cache, timeout_s=20)
-        manifests.append(m_meta)
+        if gaia_dr4.is_dr4(cfg):
+            # DR4 keeps these in three tables; gaia_dr4.meta_row gives them under the DR3 names read below, and
+            # the velocity amplitude only where DR3 gave one (method 1), so a faint star is "unconstrained" as before
+            d4_meta, m_metas = gaia_dr4.meta_row(sid, cfg, cache)
+            manifests.extend(m_metas)
+            m_rows = [d4_meta] if d4_meta is not None else []
+        else:
+            m_rows, m_meta, _ = _tap_query_cached(urls=GAIA_TAP_URLS, query=q_meta, archive="gaia", release=cfg.gaia.release, cache=cache, timeout_s=20)
+            manifests.append(m_meta)
         if not m_rows:
             qs["gaia_meta"] = "no_coverage"
         else:
@@ -1666,13 +1801,18 @@ def enrich_star_live_for_vetting(
             elif rv_err is not None and rv_n >= 2:
                 # radial_velocity_error is uncertainty on the median RV; scale to epoch scatter ~ sqrt(2N/pi)*err
                 va["rv_scatter_kms"] = rv_err * math.sqrt((2.0 * rv_n) / math.pi)
-                va["rv_faint_unconstrained"] = bool(rv_method == 2 and rv_p is None)
+                # DR3 gives no p-value for a method-2 (faint) star. DR4 gives one, from the same noisy velocities.
+                va["rv_faint_unconstrained"] = bool(rv_method == 2 and (rv_p is None or gaia_dr4.is_dr4(cfg)))
             elif rv_err is not None:
                 va["rv_scatter_kms"] = rv_err
             if rv_p is not None:
                 va["rv_chisq_pvalue"] = rv_p
             if mr.get("phot_variable_flag"):
                 va["gaia_phot_variable_flag"] = str(mr["phot_variable_flag"])
+            if mr.get("phot_variable_best_class"):
+                va["gaia_phot_variable_best_class"] = str(mr["phot_variable_best_class"])
+            if mr.get("rv_amplitude_robust_dr4") is not None:
+                va["rv_amplitude_robust_dr4_kms"] = _safe_float(mr["rv_amplitude_robust_dr4"])
             qs["gaia_meta"] = "ok"
     except Exception as exc:
         qs["gaia_meta"] = _failed(exc)
@@ -1694,7 +1834,7 @@ def enrich_star_live_for_vetting(
         manifests.append(m_sim)
         q_sim_id = (
             f"SELECT b.main_id, b.otype_txt FROM basic AS b "
-            f"JOIN ident AS i ON b.oid = i.oidref WHERE i.id = 'Gaia DR3 {sid}'"
+            f"JOIN ident AS i ON b.oid = i.oidref WHERE i.id = 'Gaia DR3 {dr3_sid}'"
         )
         id_rows, m_sim_id, _ = _tap_query_cached(urls=SIMBAD_TAP_URLS, fallback_urls=SIMBAD_TAP_FALLBACK_URLS, query=q_sim_id, archive="simbad", release="live", cache=cache, timeout_s=15)
         manifests.append(m_sim_id)
@@ -2170,7 +2310,7 @@ def enrich_star_live_for_vetting(
         q_mem = (
             f"SELECT p.main_id, p.otype, h.membership FROM h_link AS h "
             f"JOIN basic AS p ON h.parent = p.oid JOIN ident AS i ON i.oidref = h.child "
-            f"WHERE i.id = 'Gaia DR3 {sid}'"
+            f"WHERE i.id = 'Gaia DR3 {dr3_sid}'"
         )
         mem_rows, m_mem, _ = _tap_query_cached(urls=SIMBAD_TAP_URLS, fallback_urls=SIMBAD_TAP_FALLBACK_URLS, query=q_mem, archive="simbad", release="live_membership", cache=cache, timeout_s=15)
         manifests.append(m_mem)

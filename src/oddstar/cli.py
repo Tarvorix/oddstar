@@ -82,6 +82,15 @@ def _emit(resp: CLIResponse, as_json: bool) -> None:
             print(f"  next: {resp.next}")
 
 
+def _skip_searched(args: argparse.Namespace, cfg: PipelineConfig, root: Path) -> frozenset[str] | None:
+    """The DR3 numbers `--skip-searched` leaves out of a live Gaia DR4 sample; None when the option does not apply."""
+    if not getattr(args, "skip_searched", False) or str(cfg.gaia.release).lower() != "dr4":
+        return None
+    from oddstar.run_records import dr3_searched_ids
+
+    return dr3_searched_ids(root)
+
+
 def _cmd_doctor(args: argparse.Namespace, cfg: PipelineConfig, short_hash: str, root: Path) -> CLIResponse:
     lock_file = root / "requirements.lock"
     cache = RawCache(root / cfg.storage.raw_dir, max_cache_gb=cfg.storage.max_cache_gb)
@@ -169,6 +178,7 @@ def _cmd_sample_build(args: argparse.Namespace, cfg: PipelineConfig, short_hash:
             limit=n_lim,
             region=args.region,
             after_random_index=args.after_random_index,
+            exclude_dr3_ids=_skip_searched(args, cfg, root),
         )
         nside = cfg.storage.healpix_nside
         store = TableStore(root / cfg.storage.tables_dir, nside=nside)
@@ -283,6 +293,7 @@ def _cmd_search(args: argparse.Namespace, cfg: PipelineConfig, short_hash: str, 
             limit=n_stars,
             region=args.region,
             after_random_index=args.after_random_index,
+            exclude_dr3_ids=_skip_searched(args, cfg, root),
         )
         if extra_stars:
             by_id = {s["source_id"]: s for s in stars}
@@ -357,7 +368,9 @@ def _cmd_search(args: argparse.Namespace, cfg: PipelineConfig, short_hash: str, 
         cuts = [
             {
                 "cut_name": f"gaia_{args.region}_live",
-                "description": f"Live Gaia DR3 x AllWISE x 2MASS region='{args.region}' (n={n_fields}, after_random_index={args.after_random_index})",
+                "description": (f"Live Gaia {str(cfg.gaia.release).upper()} x AllWISE x 2MASS region='{args.region}' "
+                                f"(n={n_fields}, after_random_index={args.after_random_index})"
+                                + (", stars of a committed Gaia DR3 sample left out" if _skip_searched(args, cfg, root) else "")),
                 "count_before": n_fields,
                 "count_after": n_fields,
             }
@@ -1810,6 +1823,8 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument("--live", action="store_true", help="Query live public sky archives instead of offline fixtures")
     common.add_argument("--region", type=str, default="halo", choices=["halo", "bulge", "local"], help="Live sky region preset")
     common.add_argument("--after-random-index", type=int, default=None, help="Keyset pagination cursor for live Gaia random_index")
+    common.add_argument("--skip-searched", action="store_true",
+                        help="Gaia DR4 only: leave out of a live sample the stars whose DR3 number is in the committed sample of a DR3 run")
 
     parser = argparse.ArgumentParser(prog="oddstar", description="Reproducible multi-channel anomalous star search pipeline", parents=[common])
     sub = parser.add_subparsers(dest="command", required=True)
