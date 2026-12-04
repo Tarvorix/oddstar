@@ -7,7 +7,7 @@
 - **Linked Test**: `tests/test_neowise_scan_direction.py::test_offset_between_the_halves_of_the_year_fails`
 - **Additional Tests**: `tests/test_neowise_scan_direction.py::test_a_change_of_the_star_is_not_an_offset`, `tests/test_neowise_scan_direction.py::test_offset_on_top_of_a_change_of_the_star_passes`, `tests/test_neowise_scan_direction.py::test_small_offset_or_few_visits_is_not_judged`, `tests/test_neowise_scan_direction.py::test_vetting_rejects_the_star`
 - **Added to Impostors**: `False`
-- **Commit (introduced the lesson files)**: `not recorded yet (filled by `oddstar lessons record-sha` after the commit that adds this lesson)`
+- **Commit (introduced the lesson files)**: `eaffd93e51fd2b4bc9947d512698f125946afac2`
 
 ## What Happened
 DR4 halo batch 1 put Gaia DR4 5764277364604024960 (LP 606-59) at Tier B for a NEOWISE variation (reduced chi-square 15.71 in W1 and 14.36 in W2 over 21 visits) with all seven checks passed. The eleven spring visits average 4.381 mJy in W1 and 2.363 mJy in W2, the ten November visits 5.010 and 2.711 mJy, and within a half of the year the scatter is no larger than the quoted errors. Three review rounds found the same two levels in the archive rows; round 2 found the cause: HD 77353 (W1 = 2.15, saturated) lies 41.6 arcmin from the star along the scan, one frame step, and is in the frame taken just before the star's frame in 127 of 142 November exposures and in none of 147 spring exposures, so its afterimage lies on the star in November only. systematics_window passed because the ten comparison stars are steady; neighbour_signal passed because the positions follow the star's proper motion.
