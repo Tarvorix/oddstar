@@ -8,7 +8,10 @@ Year-scale mid-infrared brightening, fading, steps, or bursts (3.4–4.6 um) whi
 - Overlapping ZTF `g`/`r`, ASAS-SN, and TESS optical light curves.
 
 ## Algorithm
-1. Group NEOWISE exposures into semi-annual visit medians with MAD uncertainties.
+1. Group NEOWISE exposures into semi-annual visit medians with MAD uncertainties. The error of a visit is the scatter of its
+   exposures (1.4826 x MAD) over the square root of their number, and not less than 2 per cent of the visit flux or 0.05 mJy
+   (`oddstar.io.neowise_bulk`). The reduced chi-squares and the jump S/N below are on that scale: without the floor they are
+   several times larger for a star of 12th magnitude (review of 2026-12-04, findings `R2-STATS` and `R3-NOCOMPAT`).
 2. Compute reduced `chi2_w1`, `chi2_w2`, linear slope SNR, largest single-visit jump SNR, and `W1 - W2` color excursion.
 3. Require optical curve quietness (`optical_chi2 <= optical_flat_max_chi2`) during the baseline or early pre-eclipse window.
 
@@ -68,7 +71,23 @@ Fixtures set explicit `w1_w2_neighbour_blend` / `scan_systematic` flags (present
   bad visit when the ensemble moves the other way from the target (no positive correlation) and its large error keeps its
   reduced chi-square low. The case that led to the rule: Gaia DR3 3640829453104176256 (halo batch 9), slope S/N 4.32 from the
   last visit of the mission (2024.50, W2 0.23 mag fainter) where the ten comparison stars are at -1.39 +/- 0.77 mag; without
-  that visit the slope S/N is 2.68 and the star is not flagged.
+  that visit the slope S/N is 2.68 and the star is not flagged. Since config 1.20.0 the visits are also split by the time
+  of year. WISE looks 90 degrees from the Sun, sees a star twice a year, half a year apart, and scans it in opposite
+  directions; light of a neighbour, a diffraction spike or a latent then falls differently in the profile fit and the flux
+  alternates between two levels. The check fails ("scan direction, not the star") when the star varies by the channel's
+  thresholds, the visits of the two halves differ by at least `systematics_scan_direction_sigma` (5.0) in W1 or W2 (difference
+  of the means over the scatter within the halves, not below the quoted errors), and the star is not flagged once each half's
+  median is removed from both bands. A half needs `systematics_scan_min_visits_per_direction` (4) visits. The halves are laid
+  where the visits bunch in the year. The test does not read the comparison stars, so it runs without them, and its result is
+  in the metrics as `scan_direction` (`offset_w1_mag`, `offset_w1_sigma`, `offset_w2_mag`, `offset_w2_sigma`,
+  `variation_without_offset`, `follows_scan_direction`). A trend, a step, a fading and a change in one visit are in both
+  halves alike and are left by the test. It cannot tell the scan from a star that varies with a period of one year or of a
+  year divided by an odd number: such a star fails with this note. The case that led to the rule: Gaia DR4
+  5764277364604024960 (DR4 halo batch 1, Tier B with seven checks passed), 15 per cent brighter in every November visit than
+  in every April or May visit, in W1 and W2 alike; the ten comparison stars are steady, so the ensemble tests passed. The
+  review (`review/adversarial-2026-12-04.md`) found the cause: the afterimage of HD 77353 (W1 = 2.15), which lies one frame
+  step (41.6 arcmin) from the star along the scan and is exposed just before it in the November scans only. The pipeline
+  does not look for such a star and does not read the persistence flags of the exposures.
 - **`evolved`** (since config 1.7.0 also for this channel): M_G < `vetting.evolved_mg_bright_limit` with Teff <
   `vetting.evolved_teff_max_k` (8000 K) fails: a luminous giant varies in the infrared by tenths of a magnitude (long-period and
   semi-regular variables). No absolute magnitude, or a giant-bright star with a default temperature, is `not_evaluated`.

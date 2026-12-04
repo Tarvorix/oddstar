@@ -1,4 +1,4 @@
-version: "1.19.0"
+version: "1.20.0"
 
 storage:
   max_cache_gb: 10.0
@@ -75,6 +75,11 @@ channels:
     # is at least this share of the target's W2 amplitude; a variation that is gone without the disturbed visits
     # fails systematics_window
     systematics_ensemble_visit_frac: 0.5
+    # Vetting-only (since 1.20.0): WISE scans a star in opposite directions in the two halves of a year. A variation
+    # fails systematics_window when the visits of the two halves differ by at least this many sigma in W1 or W2 and
+    # the target is not flagged once each half's median is removed; a half needs this many visits to be compared
+    systematics_scan_direction_sigma: 5.0
+    systematics_scan_min_visits_per_direction: 4
     # Vetting-only (since 1.7.0): NEOWISE single exposures saturate brighter than these magnitudes (Explanatory
     # Supplement II.1.c.iv); a variation carried only by saturated bands fails systematics_window
     neowise_saturation_w1_mag: 8.0

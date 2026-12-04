@@ -2,6 +2,75 @@
 
 All threshold, sample-cut, and prompt changes must be logged here under Ground Rule R4 before running validation or search.
 
+## [1.20.0] - 2026-12-04
+
+### An infrared variation that follows the scan direction
+Gaia DR4 halo batch 1 (runs `v1190-halo-dr4-b1a-*`, config 1.19.0, fusion `v1190-halo-dr4-b1a-fusion`) put one star
+at Tier B: Gaia DR4 5764277364604024960 (LP 606-59; the same number in DR3), flagged by `ir_timedomain` with reduced
+chi-square 15.71 in W1 and 14.36 in W2 over 21 NEOWISE visits, all seven checks passed
+(`review/adversarial-2026-12-04.md`; lesson `L012_variation_follows_scan_direction`).
+
+- The eleven visits of April and May average 4.381 mJy in W1 and 2.363 mJy in W2. The ten visits of November average
+  5.010 and 2.711 mJy: 14.3 and 14.7 per cent more. Every visit of one half is below every visit of the other.
+- Within a half the visits scatter by 0.029 and 0.057 mJy in W1 (quoted error of a visit 0.089) and by 0.037 and
+  0.050 mJy in W2 (quoted error 0.050): no change of the star is left.
+- WISE looks 90 degrees from the Sun, so it sees a star twice a year, half a year apart, and scans it in opposite
+  directions. Three review rounds found the same two levels in the archive rows, and round 2 the cause: HD 77353
+  (AllWISE W1 = 2.15, saturated) lies 41.6 arcmin from the target along the scan, one frame step, and is in the
+  frame taken just before the target's frame in 127 of 142 November exposures and in none of 147 spring exposures.
+  Its afterimage on the detector lies on the target in November only.
+- `systematics_window` passed: the ten comparison stars are steady (ensemble W2 amplitude 0.048 mag against 0.204 mag,
+  r = 0.005), and no visit is disturbed. `neighbour_signal` passed: the measured positions follow the star's proper
+  motion.
+
+Measured before the rule was fixed, on the 118 distinct stars that the stored live `ir_timedomain` runs flagged and
+that have a visit light curve in the run's star records (23 runs under `runs/`, from `v111-neowise-speed100` to
+`v1190-halo-dr4-b1a-ir_timedomain`; a star in several runs is taken from the latest). The visits are split by the
+time of year, the two halves are compared in each band, and the channel's thresholds are applied with each half's
+median removed:
+
+| 118 flagged stars | Stars |
+| --- | --- |
+| the halves differ by 5 sigma or more in W1 or W2 | 2 (15.2 and 7.9 sigma) |
+| not flagged once each half's median is removed | 31 |
+| both | 1 (5764277364604024960) |
+| a half with fewer than 4 visits (not compared) | 1 |
+
+The largest offsets, in sigma (the larger of W1 and W2): 15.24, 7.89, 4.22, 4.17, 3.72, 3.66. The star at 7.89 is
+3640829453104176256 (halo batch 9), whose W1 alternation the 1.19.0 entry names; it is still flagged without the
+offset (its W2 trend) and fails on its disturbed visit as before. The 30 stars that are not flagged without the
+offset and stay under 5 sigma are marginal detections, at most 4.22 sigma: removing two medians takes a statistic
+that was just over its threshold just under it (18865184286930176: jump S/N 4.70 to 4.39 against a limit of 4.5,
+with the halves 1.2 sigma apart). 28 of them fail `systematics_window` already, one passes and one is
+`not_evaluated`; the limit of 5 sigma is what keeps the rule off them. With the rule, one verdict of the 118
+changes: 5764277364604024960, pass to fail. The other 117 keep theirs (104 fail, 12 pass, 1 `not_evaluated`).
+
+The rule, written before the star is registered with it. Two new values under `channels.ir_timedomain`:
+
+- **`systematics_scan_direction_sigma: 5.0`**: `systematics_window` fails ("scan direction, not the star") when the
+  star varies by the channel's thresholds, the visits of the two halves of the year differ by at least 5 sigma in W1
+  or W2, and the star is not flagged once each half's median is removed from both bands. The difference is that of
+  the two means over the scatter within the halves, which is not taken below the quoted errors. 5 is the value of
+  `second_survey_change_sigma` and of the event tests of `systematics_window`; the measured values leave a gap from
+  4.22 to 15.24 among the stars the rule can fail. The halves are laid where the visits bunch in the year, not at a
+  calendar date. The rule does not read the comparison stars, so it also applies when there are none.
+- **`systematics_scan_min_visits_per_direction: 4`**: a half with fewer visits is not compared.
+- **What the rule cannot fail**: a trend, a step, a fading over several visits and a change in a single visit are
+  in both halves alike and stay when the medians are removed (`tests/test_neowise_scan_direction.py`). An offset on
+  top of such a change leaves the star flagged and the rule silent.
+- **What the rule cannot tell apart**: a star that varies with a period of one year, or of a year divided by an odd
+  number, sampled every half year, gives the same two levels. Such a star fails with this note.
+- **Not changed**: the search and its thresholds and the other tests of `systematics_window`.
+- **Not built**: a test for the cause. The rule sees the two levels; it does not look for a saturated star one
+  frame step along the scan and does not read the persistence flags of the exposures (review findings `R2-LATENT`,
+  `R2-FLAGCUT` and `R3-LOCALEXCESS` stay open). November exposures without the flag are as bright as those with
+  it, so a cut on the flag would not have removed the offset.
+
+### Effect on the certificates
+`oddstar/vet/lc_checks.py` is part of the certificate fingerprint and the config hash changes with the two new
+values, so all certificates are reissued. The validation fixtures carry no NEOWISE light curve with an offset
+between the halves of the year, so no result of the benchmark and impostor suites changes.
+
 ## [1.19.0] - 2026-12-02
 
 ### Three checks from the three Tier C stars of halo batch 9 that are not plate sources

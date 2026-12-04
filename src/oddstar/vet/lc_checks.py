@@ -1033,6 +1033,53 @@ def _without_disturbed_visits(neo: dict[str, Any], ok: np.ndarray, e: np.ndarray
     return {"visits": visits, "limit_mag": round(lim, 4), "variation": _ir_variation(sub, cfg) if visits else None}
 
 
+def _scan_direction(neo: dict[str, Any], cfg: PipelineConfig) -> dict[str, Any] | None:
+    """The target's variation as an offset between the two halves of the year (config 1.20.0), or None when the
+    star does not vary or a half has too few visits.
+
+    WISE looks 90 degrees from the Sun, so it sees a star twice a year, half a year apart, and scans it in opposite
+    directions on the two occasions. Light of a neighbour, a diffraction spike or a latent then falls differently in
+    the profile fit, and the fitted flux alternates between two levels. The visits are split by the time of year
+    (the split is laid where the visits bunch, not at a calendar date), the two halves are compared in W1 and W2,
+    and the channel's own thresholds are applied to the target with each half's median removed.
+    `follows_scan_direction` is true when the halves differ by `systematics_scan_direction_sigma` in a band and the
+    target is not flagged once the offset is removed. A trend, a step, a fading and a change in one visit are in
+    both halves alike, so removing the offset leaves them.
+    """
+    var = _ir_variation(neo, cfg)
+    if not var.get("active"):
+        return None
+    mjd = np.asarray(neo.get("mjd", []) or [], dtype=float)
+    phase = 2.0 * math.pi * ((mjd / 365.25) % 1.0)
+    z = complex(np.mean(np.exp(2j * phase)))
+    half = np.cos(phase - math.atan2(z.imag, z.real) / 2.0) >= 0.0
+    n_a, n_b = int(half.sum()), int((~half).sum())
+    out: dict[str, Any] = {"n_visits": [n_a, n_b], "visits_first_half": [int(i) for i in np.where(half)[0]],
+                           "time_of_year_concentration": round(abs(z), 3)}
+    if min(n_a, n_b) < int(_it(cfg, "systematics_scan_min_visits_per_direction")):
+        return None
+    sub = {"mjd": mjd.tolist()}
+    for band in ("w1", "w2"):
+        f = np.asarray(neo[f"{band}_mjy"], dtype=float)
+        err = np.maximum(1e-3, np.asarray(neo.get(f"{band}_err_mjy") or np.ones(len(f)), dtype=float))
+        a, b = f[half], f[~half]
+        # The scatter within a half, not below the quoted errors of its visits
+        var_a = max(float(np.var(a, ddof=1)), float(np.mean(err[half] ** 2)))
+        var_b = max(float(np.var(b, ddof=1)), float(np.mean(err[~half] ** 2)))
+        out[f"offset_{band}_mag"] = round(-2.5 * math.log10(float(np.median(a)) / float(np.median(b))), 4)
+        out[f"offset_{band}_sigma"] = round(abs(float(np.mean(a) - np.mean(b))) / math.sqrt(var_a / n_a + var_b / n_b), 2)
+        flat = f.copy()
+        flat[half] += np.median(f) - np.median(a)
+        flat[~half] += np.median(f) - np.median(b)
+        sub[f"{band}_mjy"] = flat.tolist()
+        sub[f"{band}_err_mjy"] = err.tolist()
+    rest = _ir_variation(sub, cfg)
+    out["variation_without_offset"] = rest
+    sig = _it(cfg, "systematics_scan_direction_sigma")
+    out["follows_scan_direction"] = bool(max(out["offset_w1_sigma"], out["offset_w2_sigma"]) >= sig and not rest.get("active"))
+    return out
+
+
 def _neowise_systematics(neo: dict[str, Any], cfg: PipelineConfig) -> dict[str, Any]:
     comp = neo.get("comparison")
     if not neo.get("mjd"):
@@ -1043,6 +1090,15 @@ def _neowise_systematics(neo: dict[str, Any], cfg: PipelineConfig) -> dict[str, 
         return {"status": "fail", "saturation": sat,
                 "note": f"NEOWISE: saturated photometry: the variation is in {bands}; profile-fit fluxes of saturated stars carry a "
                         "brightness- and temperature-dependent bias that the quoted errors do not hold"}
+    scan = _scan_direction(neo, cfg)
+    if scan is not None and scan["follows_scan_direction"]:
+        v = scan["variation_without_offset"]
+        return {"status": "fail", "scan_direction": scan,
+                "note": f"NEOWISE: scan direction, not the star: the variation is an offset between the visits of the two halves of the "
+                        f"year, which WISE scans in opposite directions (W1 {scan['offset_w1_mag']:+.3f} mag, {scan['offset_w1_sigma']:.1f} "
+                        f"sigma; W2 {scan['offset_w2_mag']:+.3f} mag, {scan['offset_w2_sigma']:.1f} sigma; {scan['n_visits'][0]} and "
+                        f"{scan['n_visits'][1]} visits); with each half's median removed the target is not flagged (chi2 W1 {v['chi2_w1']}, "
+                        f"chi2 W2 {v['chi2_w2']}, slope S/N {v['slope_snr']}, jump S/N {v['jump_snr']})"}
     if not comp:
         return {"status": "not_evaluated", "note": "NEOWISE: no comparison-star ensemble fetched"}
     if comp.get("status") != "ok":
@@ -1073,7 +1129,7 @@ def _neowise_systematics(neo: dict[str, Any], cfg: PipelineConfig) -> dict[str, 
     var = _ir_variation(neo, cfg)
     metrics = {"n_comparison_stars": comp.get("n_stars"), "target_w2_amp_mag": round(amp_t, 4), "ensemble_w2_amp_mag": round(amp_e, 4),
                "ensemble_reduced_chi2": _r(ens_chi2, 2), "target_ensemble_pearson_r": _r(r, 3), "n_visits": n_ok,
-               "target_variation": var}
+               "target_variation": var, "scan_direction": scan}
     corr_thr = _it(cfg, "systematics_ensemble_corr")
     flag_corr = bool(r is not None and r >= corr_thr and amp_e >= _it(cfg, "systematics_ensemble_corr_min_amp_frac") * amp_t)
     flag_amp = bool(ens_sig and amp_e >= _it(cfg, "systematics_ensemble_amp_frac") * amp_t)
