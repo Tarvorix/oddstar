@@ -1,0 +1,82 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "saturation": {
+        "all_varying_bands_saturated": true,
+        "bands_varying": [
+          "w1",
+          "w2"
+        ],
+        "median_mag": {
+          "w1": 3.909,
+          "w2": 4.616
+        },
+        "saturated": {
+          "w1": true,
+          "w2": true
+        }
+      },
+      "status": "fail"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": null,
+    "search_dip_flagged": null,
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [],
+      "edge_blocked": false,
+      "events": [
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": -0.0002,
+          "bkg_excess_sigma": -0.46,
+          "bkg_flag": false,
+          "btjd": 1939.8807,
+          "centroid_jump_px": 0.0023,
+          "centroid_jump_sigma": 2.23,
+          "deepest_coincident": true,
+          "depth": 0.0027,
+          "edge_distance_days": 0.948,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 23
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 2.3e-05,
+          "bkg_excess_sigma": 0.02,
+          "bkg_flag": false,
+          "btjd": 2688.2923,
+          "centroid_jump_px": 0.0025,
+          "centroid_jump_sigma": 2.64,
+          "deepest_coincident": true,
+          "depth": 0.0044,
+          "edge_distance_days": 2.488,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 50
+        }
+      ],
+      "n_sectors": 2,
+      "status": "pass"
+    }
+  },
+  "note": "TESS: 0 event bin(s) above 0.030 in 2 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px) | NEOWISE: saturated photometry: the variation is in W1 3.91 (limit 8.0) and W2 4.62 (limit 7.0); profile-fit fluxes of saturated stars carry a brightness- and temperature-dependent bias that the quoted errors do not hold",
+  "source_evidence": {
+    "bytes": 2178,
+    "path": "runs/v1200-halo-dr4-b2a-ir_timedomain/vet_evidence/3738877096840903168/vet_systematics_window.json",
+    "sha256": "fb87b7146bfba9c15e2343118eea8b5e5270698ea15dc74401b05a6bd7176d96"
+  },
+  "status": "fail"
+}

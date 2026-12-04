@@ -1,0 +1,293 @@
+{
+  "check": "neighbour_signal",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "measured_pull_arcsec": 0.0183,
+        "measured_pull_err_arcsec": 0.0227,
+        "median_residual_arcsec": 0.0718,
+        "n_visits": 21,
+        "pm_arcsec_yr": 0.0278,
+        "residual_per_w2_frac_arcsec": [
+          0.1616,
+          -0.2055
+        ],
+        "residual_trend_arcsec_yr": [
+          -0.003,
+          0.0038
+        ],
+        "residual_w2_sigma": 1.13,
+        "scan_parity_offset_arcsec": [
+          0.0128,
+          -0.012
+        ],
+        "star_offset_from_2010_arcsec_at_peak": 0.113,
+        "stationary_source_pull_predicted_arcsec": 0.0077
+      },
+      "status": "pass"
+    },
+    "search_dip_gap": null,
+    "signals": [
+      "optical_dips"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [
+        {
+          "btjd": 3776.9504,
+          "depth_qlp_detrended": 0.0279,
+          "depth_qlp_vs_interior": 0.0323,
+          "depth_tesscut_detrended": 0.0278,
+          "depth_tesscut_vs_interior": 0.0323,
+          "edge_distance_days": 1.615,
+          "sector": 91
+        },
+        {
+          "btjd": 3777.2004,
+          "depth_qlp_detrended": 0.0337,
+          "depth_qlp_vs_interior": 0.0381,
+          "depth_tesscut_detrended": 0.0341,
+          "depth_tesscut_vs_interior": 0.0386,
+          "edge_distance_days": 1.865,
+          "sector": 91
+        },
+        {
+          "btjd": 3779.4609,
+          "depth_qlp_detrended": 0.0378,
+          "depth_qlp_vs_interior": 0.0388,
+          "depth_tesscut_detrended": 0.0358,
+          "depth_tesscut_vs_interior": 0.0374,
+          "edge_distance_days": 1.686,
+          "sector": 91
+        },
+        {
+          "btjd": 3779.7005,
+          "depth_qlp_detrended": 0.0423,
+          "depth_qlp_vs_interior": 0.0397,
+          "depth_tesscut_detrended": 0.04,
+          "depth_tesscut_vs_interior": 0.0375,
+          "edge_distance_days": 1.447,
+          "sector": 91
+        },
+        {
+          "btjd": 3779.9505,
+          "depth_qlp_detrended": 0.0344,
+          "depth_qlp_vs_interior": 0.0275,
+          "depth_tesscut_detrended": 0.0329,
+          "depth_tesscut_vs_interior": 0.0261,
+          "edge_distance_days": 1.197,
+          "sector": 91
+        },
+        {
+          "btjd": 3789.1485,
+          "depth_qlp_detrended": 0.0337,
+          "depth_qlp_vs_interior": 0.0267,
+          "depth_tesscut_detrended": 0.0278,
+          "depth_tesscut_vs_interior": 0.0181,
+          "edge_distance_days": 1.059,
+          "sector": 91
+        },
+        {
+          "btjd": 3789.7007,
+          "depth_qlp_detrended": 0.0294,
+          "depth_qlp_vs_interior": 0.0223,
+          "depth_tesscut_detrended": 0.031,
+          "depth_tesscut_vs_interior": 0.0214,
+          "edge_distance_days": 1.612,
+          "sector": 91
+        },
+        {
+          "btjd": 3799.1987,
+          "depth_qlp_detrended": 0.0058,
+          "depth_qlp_vs_interior": 0.0315,
+          "depth_tesscut_detrended": 0.0062,
+          "depth_tesscut_vs_interior": 0.0396,
+          "edge_distance_days": 0.276,
+          "sector": 91
+        }
+      ],
+      "edge_blocked": false,
+      "events": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 3777.2004,
+            "centroid_shift_px": [
+              0.00336,
+              0.0006
+            ],
+            "deficit_location_px": [
+              -0.145,
+              -0.054
+            ],
+            "deficit_offset_px": 0.155,
+            "deficit_offset_sigma": 3.03,
+            "depth_tesscut": 0.0341,
+            "flag": false,
+            "n_in": 12,
+            "n_out": 174,
+            "nearest_neighbour": {
+              "dist_px": 0.862,
+              "flux_ratio": 0.00821,
+              "id": "Gaia DR4 6284306640390007552"
+            },
+            "sector": 91
+          },
+          {
+            "btjd": 3779.4609,
+            "centroid_shift_px": [
+              0.00148,
+              0.00804
+            ],
+            "deficit_location_px": [
+              -0.093,
+              -0.211
+            ],
+            "deficit_offset_px": 0.231,
+            "deficit_offset_sigma": 3.66,
+            "depth_tesscut": 0.0358,
+            "flag": false,
+            "n_in": 11,
+            "n_out": 141,
+            "nearest_neighbour": {
+              "dist_px": 0.879,
+              "flux_ratio": 0.00228,
+              "id": "Gaia DR4 6284306571670529920"
+            },
+            "sector": 91
+          },
+          {
+            "btjd": 3779.7005,
+            "centroid_shift_px": [
+              0.00329,
+              0.00893
+            ],
+            "deficit_location_px": [
+              -0.133,
+              -0.207
+            ],
+            "deficit_offset_px": 0.246,
+            "deficit_offset_sigma": 6.26,
+            "depth_tesscut": 0.04,
+            "flag": false,
+            "n_in": 12,
+            "n_out": 130,
+            "nearest_neighbour": {
+              "dist_px": 0.857,
+              "flux_ratio": 0.00228,
+              "id": "Gaia DR4 6284306571670529920"
+            },
+            "sector": 91
+          }
+        ],
+        "length": 5,
+        "n_scalars": 75,
+        "sha256": "f643631d9fdffc4afa4bf84af1a19cc657381e17a059f8918e77f65b1f09b6bc",
+        "shape": [
+          5
+        ]
+      },
+      "n_sectors": 1,
+      "status": "fail"
+    },
+    "tess_gaia_neighbours": {
+      "query_log": [
+        "ok (7 sources)"
+      ],
+      "radius_arcsec": 42.0,
+      "sources": [
+        {
+          "dec_deg": -18.74013240063112,
+          "flux_ratio": 0.00821,
+          "g_mag": 19.640116,
+          "id": "Gaia DR4 6284306640390007552",
+          "pmdec": 8.758206800416822,
+          "pmra": -2.128622854423918,
+          "ra_deg": 216.03539500357243,
+          "rp_mag": 18.227757,
+          "sep_arcsec": 19.21
+        },
+        {
+          "dec_deg": -18.74296272585514,
+          "flux_ratio": 0.00708,
+          "g_mag": 19.12775,
+          "id": "Gaia DR4 6284306537310791936",
+          "pmdec": -2.901865072077616,
+          "pmra": -1.1839675060132664,
+          "ra_deg": 216.03651912628285,
+          "rp_mag": 18.389744,
+          "sep_arcsec": 22.15
+        },
+        {
+          "dec_deg": -18.743514878867938,
+          "flux_ratio": 0.00228,
+          "g_mag": 20.255173,
+          "id": "Gaia DR4 6284306571670529920",
+          "pmdec": -8.635039132576441,
+          "pmra": -8.152970871633007,
+          "ra_deg": 216.04433870248826,
+          "rp_mag": 19.619614,
+          "sep_arcsec": 22.83
+        },
+        {
+          "dec_deg": -18.739991696515474,
+          "flux_ratio": 0.001,
+          "g_mag": 21.052536,
+          "id": "Gaia DR4 6284306575965165568",
+          "pmdec": -4.530948300870099,
+          "pmra": 2.322333698940294,
+          "ra_deg": 216.04799810617268,
+          "rp_mag": 20.51245,
+          "sep_arcsec": 25.84
+        },
+        {
+          "dec_deg": -18.74808006205954,
+          "flux_ratio": 0.01343,
+          "g_mag": 18.888481,
+          "id": "Gaia DR4 6284306541605646208",
+          "pmdec": -0.8086255398658778,
+          "pmra": -14.020259604075477,
+          "ra_deg": 216.043099455729,
+          "rp_mag": 17.69397,
+          "sep_arcsec": 36.47
+        },
+        {
+          "dec_deg": -18.747753916517638,
+          "flux_ratio": 0.01778,
+          "g_mag": 18.351936,
+          "id": "Gaia DR4 6284306575965384704",
+          "pmdec": -7.678922007570713,
+          "pmra": 0.3778551355178509,
+          "ra_deg": 216.04432419741315,
+          "rp_mag": 17.388954,
+          "sep_arcsec": 36.54
+        },
+        {
+          "dec_deg": -18.727957852379628,
+          "flux_ratio": 0.00302,
+          "g_mag": 20.214424,
+          "id": "Gaia DR4 6284306640390008960",
+          "pmdec": -1.9491972000914828,
+          "pmra": -6.506792697455159,
+          "ra_deg": 216.04220862997852,
+          "rp_mag": 19.314339,
+          "sep_arcsec": 37.32
+        }
+      ],
+      "status": "ok"
+    }
+  },
+  "note": "TESS: flux deficit of sector 91 BTJD 3779.950 located 0.31 px from the target (5.3 sigma), nearest Gaia neighbour Gaia DR4 6284306571670529920 at 0.80 px; Gaia DR3 within 42.0\": 7 source(s), brightest flux ratio 0.018 | NEOWISE: 21 visits, median PM-track residual 0.072\"; along-track test not applicable (track 0.29\" < 0.30\"); residual-W2 dependence 1.1 sigma (0.018 +/- 0.023\" over the W2 range; a stationary source at the star's 2010.5 position carrying the variable flux would pull 0.008\")",
+  "source_evidence": {
+    "bytes": 9403,
+    "path": "runs/v1200-halo-dr4-b2a-optical_dips/vet_evidence/6284306575965385088/vet_neighbour_signal.json",
+    "sha256": "dbb320245905dbfa7771836f32db3b8dd7aaa0e5f1a6b89d5e5223dd42129e83"
+  },
+  "status": "fail"
+}

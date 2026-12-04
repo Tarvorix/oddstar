@@ -1,0 +1,22 @@
+{
+  "check": "evolved",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "abs_g_mag": 4.588454235465339,
+    "is_evolved": false,
+    "teff_k": 6101.654296875,
+    "teff_k_source": "gaia_dr4_ap_xp"
+  },
+  "note": "HR position M_G=4.59, Teff=6102 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+  "source_evidence": {
+    "bytes": 306,
+    "path": "runs/v1200-halo-dr4-b2a-generic_outlier/vet_evidence/1659241356453516032/vet_evolved.json",
+    "sha256": "d26fcb678362dd0327dc735262759c6a1190b23fdd500369b49044977ccf86ba"
+  },
+  "status": "pass"
+}

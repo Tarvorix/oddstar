@@ -1,0 +1,21 @@
+{
+  "check": "sso_crossing",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "detrend_edge_zone_candidates": [],
+    "events": [],
+    "n_sectors": 3
+  },
+  "note": "No dip event above threshold (0.030) in 3 TESS sector(s); no SSO-caused TESS event",
+  "source_evidence": {
+    "bytes": 242,
+    "path": "runs/v1200-halo-dr4-b2a-ir_timedomain/vet_evidence/3759491324954330112/vet_sso_crossing.json",
+    "sha256": "425ef10c812802e9cb400f3874c45787da7a19083aa8cd51c88b6c85dd2560ff"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,62 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "ir_timedomain": {
+        "bands": [],
+        "event_window_jyear": "2015.3-2024.4",
+        "event_window_mjd": [
+          57150.3,
+          60439.5
+        ],
+        "ir_variation": {
+          "active": true,
+          "chi2_w1": 0.38,
+          "chi2_w2": 1.4,
+          "jump_snr": 1.88,
+          "n_visits": 21,
+          "slope_snr": 4.03,
+          "usable": true
+        },
+        "note": "IR event window 2015.3-2024.4: no optical season overlaps it (ZTF zg: no season overlapping; ZTF zr: no season overlapping)",
+        "status": "not_evaluated"
+      }
+    },
+    "contexts_not_under_test": [
+      "optical_dips"
+    ],
+    "max_seasonal_range_mag": null,
+    "n_surveys": 1,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 0,
+        "query_log": [
+          "ValueError: invalid catalog"
+        ],
+        "status": "query_failed",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 36,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "ok",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "ir_timedomain: IR event window 2015.3-2024.4: no optical season overlaps it (ZTF zg: no season overlapping; ZTF zr: no season overlapping) (not usable: ['asassn'])",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

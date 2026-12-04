@@ -1,8 +1,8 @@
 # Gaia DR4
 
 Gaia DR4 opened on 2026-12-02. The pipeline can read it with `--release dr4`, also on a day when no Gaia query
-service answers. The default release in `configs/default.yaml` is still `dr3`: one halo batch has been searched on
-DR4, on validation certificates that are not from the DR4 catalogue (see "What is not done").
+service answers. The default release in `configs/default.yaml` is still `dr3`: two halo batches have been searched
+on DR4, on validation certificates that are not from the DR4 catalogue (see "What is not done").
 
 Code: `src/oddstar/io/gaia_dr4.py`, `src/oddstar/io/gaia_dr4_region.py`. Tests: `tests/test_gaia_dr4.py`,
 `tests/test_gaia_dr4_region.py`. Under `--release dr3` the pipeline does not enter that module, and every DR3 query
@@ -111,7 +111,7 @@ oddstar search optical_dips --live --region halo --release dr4 --skip-searched
 
 ## What is not done
 
-- **One batch has been searched on DR4**, and it ran on certificates from a stand-in (next point). Halo batch 1
+- **Two batches have been searched on DR4**, and they ran on certificates from a stand-in (see below). Halo batch 1
   (`v1190-halo-dr4-b1a-*`, 2026-12-03, config 1.19.0): the first 1,000 stars of the stored halo list, by DR4
   `random_index`, whose DR3 number is in no DR3 sample (15 of them have a new number in DR4). 183 flagged targets:
   1 Tier B, 63 Tier C, 6 Explained, 113 Rejected. All 63 Tier C are plate sources of the `vanishing` channel.
@@ -122,6 +122,24 @@ oddstar search optical_dips --live --region halo --release dr4 --skip-searched
   afterimage of HD 77353 (W1 = 2.15), which lies one frame step from the star along the scan and is exposed just
   before it in the November scans only. Config 1.20.0 adds a test for a variation that follows the scan direction
   (`configs/CHANGELOG.md`), and a one-star run on DR4 at that config registers the star as Rejected.
+- **Halo batch 2** (`v1200-halo-dr4-b2a-*`, 2026-12-04, config 1.20.0): the next 1,000 stars of the stored halo
+  list, after DR4 `random_index` 339473692, whose DR3 number is in no DR3 sample (6 of them have a new number in
+  DR4); none is in batch 1. The last star has `random_index` 677720264, where a third batch starts. Flagged per
+  channel: `underluminous` 0 of 1,000, `ir_excess` 1 of 1,000, `ir_timedomain` 23 of 997, `vanishing` 148 of 3,008
+  plate sources, `generic_outlier` 7 of 1,000, `spectral_lines` 0 of 94, `optical_dips` 22 of 724;
+  `radio_narrowband` searched no star (994 without a recording, 6 not downloaded). 199 flagged targets: 1 Tier B,
+  67 Tier C, 17 Explained, 114 Rejected. All 67 Tier C are plate sources of the `vanishing` channel.
+- **The Tier B of batch 2 is not reviewed, and the archive rows point to a blend.** 3759491324954330112
+  (AllWISE J105733.53-100141.2, `ir_timedomain`) passed all seven checks: over 20 NEOWISE visits it fades from
+  6.56 to 5.65 mJy in W1 and from 3.42 to 2.98 mJy in W2 (slope S/N 9.3), and ZTF g and r are flat. The
+  coordinator read the AllWISE and NEOWISE catalogue rows. AllWISE fits two sources there: the star (W1 = 12.21)
+  and Gaia DR4 3759491320659081472 (W1 = 12.42, G = 16.1), 5.5 arcsec east of it. The NEOWISE single exposures
+  fit one source (W1 = 11.70 falling to 11.85) that lies between the two, 2.2 arcsec east and 0.8 arcsec south of
+  the star, with a profile-fit chi-square of 33 rising to 55. The two stars move apart by 0.10 arcsec a year (5.3
+  arcsec in 2014, 6.4 in 2024), so a fit of one source to both holds less of their light each year.
+  `neighbour_signal` measured the 2.36 arcsec offset of the NEOWISE position from the star's track and passed: it
+  tests for a source that stands still, not for one that moves, and has no limit on the offset itself. No rule
+  was changed and no review round has run; the star stays Tier B in the run record.
 - **One-star mode** ran on DR4 with no Gaia service on 2026-12-03: 2416540641603369984 in two minutes, Tier C
   with the dip flagged and the five checks open that its DR3 record of halo batch 7 has (one-star mode also flags
   it in `generic_outlier`); not registered.

@@ -1,0 +1,208 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "ensemble_reduced_chi2": 57.05,
+        "ensemble_w2_amp_mag": 0.0615,
+        "n_comparison_stars": 6,
+        "n_visits": 22,
+        "scan_direction": null,
+        "target_ensemble_pearson_r": 0.428,
+        "target_variation": {
+          "active": false,
+          "chi2_w1": 0.74,
+          "chi2_w2": 0.42,
+          "jump_snr": 1.86,
+          "n_visits": 22,
+          "slope_snr": 0.17,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.057
+      },
+      "status": "pass"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": {
+      "bkg_excess_frac": 0.108487,
+      "bkg_excess_sigma": 2.19,
+      "excursion": false,
+      "growth": {
+        "depth_by_aperture": [
+          0.05623,
+          0.05034,
+          0.05302,
+          0.05146
+        ],
+        "depth_from_pixels": -0.00059,
+        "depth_star": 0.05385,
+        "err_pixel": 0.0284,
+        "err_star": 0.00202,
+        "flux_level": [
+          1802.93,
+          2369.15,
+          2907.14,
+          3093.72
+        ],
+        "n_px": [
+          4,
+          8,
+          19,
+          38
+        ],
+        "note": "depth by aperture (1, 1.6, 2.5, 3.5 px; 4, 8, 19, 38 pixels): 0.0562, 0.0503, 0.0530, 0.0515; the part that follows the star's light is 0.0538 +/- 0.0020, the part that follows the pixels is -0.0006 in the 1.6 px aperture (-0.176 +/- 0.028 per pixel)",
+        "pixel_deficit": -0.1759,
+        "radii_px": [
+          1.0,
+          1.6,
+          2.5,
+          3.5
+        ],
+        "required_star_depth": 0.01983,
+        "sigma": 3.0,
+        "verdict": "not_background_like"
+      },
+      "n_box": 95,
+      "n_reference": 319,
+      "note": "the dip the search flagged (sector 50, BTJD 2671.257, depth 0.040, 48 h box): the background under the aperture is +0.108 of the star's flux against the rest of its segment (+2.2 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 4, 8, 19, 38 pixels): 0.0562, 0.0503, 0.0530, 0.0515; the part that follows the star's light is 0.0538 +/- 0.0020, the part that follows the pixels is -0.0006 in the 1.6 px aperture (-0.176 +/- 0.028 per pixel)",
+      "search_dip": {
+        "btjd": 2671.25654,
+        "depth": 0.03966,
+        "duration_hours": 48.0,
+        "sector": 50,
+        "snr": 15.496
+      },
+      "sector": 50,
+      "verdict": "clear"
+    },
+    "search_dip_flagged": {
+      "flagged_frac": 0.0,
+      "flags": 0,
+      "limit_frac": 0.5,
+      "n_flagged_cadences": 0,
+      "note": "the dip the search flagged (sector 50, BTJD 2671.257, depth 0.040, 48 h box): 0% of the box lies in image cadences that carry a quality flag (limit 50%)",
+      "search_dip": {
+        "btjd": 2671.25654,
+        "depth": 0.03966,
+        "duration_hours": 48.0,
+        "sector": 50,
+        "snr": 15.496
+      },
+      "sector": 50,
+      "verdict": "not_flagged"
+    },
+    "search_dip_gap": null,
+    "signals": [
+      "optical_dips"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 1931.5657,
+            "depth_qlp_detrended": 0.0217,
+            "depth_qlp_vs_interior": 0.0332,
+            "depth_tesscut_detrended": 0.0201,
+            "depth_tesscut_vs_interior": 0.034,
+            "edge_distance_days": 2.427,
+            "sector": 23
+          },
+          {
+            "btjd": 1931.8157,
+            "depth_qlp_detrended": 0.0234,
+            "depth_qlp_vs_interior": 0.0342,
+            "depth_tesscut_detrended": 0.0214,
+            "depth_tesscut_vs_interior": 0.0348,
+            "edge_distance_days": 2.177,
+            "sector": 23
+          },
+          {
+            "btjd": 1932.0657,
+            "depth_qlp_detrended": 0.0221,
+            "depth_qlp_vs_interior": 0.033,
+            "depth_tesscut_detrended": 0.0201,
+            "depth_tesscut_vs_interior": 0.0336,
+            "edge_distance_days": 1.927,
+            "sector": 23
+          }
+        ],
+        "length": 11,
+        "n_scalars": 77,
+        "sha256": "d3fe9f76161e49c536794fb65a7c61cd19ead65aac205549eaa423a74f524a88",
+        "shape": [
+          11
+        ]
+      },
+      "edge_blocked": true,
+      "events": {
+        "_reduced": "array",
+        "head": [
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": 0.06336,
+            "bkg_excess_sigma": 1.18,
+            "bkg_flag": false,
+            "btjd": 1931.8157,
+            "centroid_jump_px": 0.0038,
+            "centroid_jump_sigma": 2.81,
+            "deepest_coincident": true,
+            "depth": 0.0214,
+            "edge_distance_days": 2.177,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 23
+          },
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": -0.135327,
+            "bkg_excess_sigma": -0.56,
+            "bkg_flag": false,
+            "btjd": 1980.5659,
+            "centroid_jump_px": 0.0081,
+            "centroid_jump_sigma": 3.98,
+            "deepest_coincident": true,
+            "depth": 0.0204,
+            "edge_distance_days": 1.698,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 24
+          },
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": 0.142754,
+            "bkg_excess_sigma": 1.67,
+            "bkg_flag": false,
+            "btjd": 2670.8023,
+            "centroid_jump_px": 0.0041,
+            "centroid_jump_sigma": 3.39,
+            "deepest_coincident": false,
+            "depth": 0.0386,
+            "edge_distance_days": 2.358,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 50
+          }
+        ],
+        "length": 12,
+        "n_scalars": 156,
+        "sha256": "8686a70247819719ca41accdf28dceb203d30353ececc113ef2f41ec02405a9f",
+        "shape": [
+          12
+        ]
+      },
+      "n_sectors": 4,
+      "status": "not_evaluated"
+    }
+  },
+  "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: 9 event bin(s) above 0.030 in 4 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 11 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 51 BTJD 2703.654, 1.00 d from the edge (QLP/TESScut depth vs interior 0.0391/0.0359, detrended 0.027/0.028); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it | NEOWISE: 6 comparison stars on the target visit grid, ensemble W2 amplitude 0.061 mag (reduced chi2 57.05) vs target 0.057 mag, r=0.428; target W2 shows no significant variation to attribute",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

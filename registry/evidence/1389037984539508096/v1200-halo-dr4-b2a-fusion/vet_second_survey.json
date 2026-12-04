@@ -1,0 +1,103 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "optical_dips": {
+        "detrend_edge_zone_candidates": {
+          "_reduced": "array",
+          "head": [
+            {
+              "btjd": 1931.5657,
+              "depth_qlp_detrended": 0.0217,
+              "depth_qlp_vs_interior": 0.0332,
+              "depth_tesscut_detrended": 0.0201,
+              "depth_tesscut_vs_interior": 0.034,
+              "edge_distance_days": 2.427,
+              "sector": 23
+            },
+            {
+              "btjd": 1931.8157,
+              "depth_qlp_detrended": 0.0234,
+              "depth_qlp_vs_interior": 0.0342,
+              "depth_tesscut_detrended": 0.0214,
+              "depth_tesscut_vs_interior": 0.0348,
+              "edge_distance_days": 2.177,
+              "sector": 23
+            },
+            {
+              "btjd": 1932.0657,
+              "depth_qlp_detrended": 0.0221,
+              "depth_qlp_vs_interior": 0.033,
+              "depth_tesscut_detrended": 0.0201,
+              "depth_tesscut_vs_interior": 0.0336,
+              "edge_distance_days": 1.927,
+              "sector": 23
+            }
+          ],
+          "length": 11,
+          "n_scalars": 77,
+          "sha256": "d3fe9f76161e49c536794fb65a7c61cd19ead65aac205549eaa423a74f524a88",
+          "shape": [
+            11
+          ]
+        },
+        "independent_dimming": [],
+        "note": "TESS events s50 BTJD 2671.31 (depth 0.048): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip",
+        "search_dip_gap": null,
+        "simultaneous": [],
+        "status": "not_evaluated",
+        "tess_events": [
+          {
+            "btjd": 2671.3149,
+            "btjd_end": 2671.444,
+            "btjd_start": 2671.194,
+            "coincident_exceeds_min_depth": true,
+            "depth_coincident": 0.0478,
+            "depth_qlp": 0.0504,
+            "depth_tesscut": 0.0478,
+            "edge_distance_days": 2.871,
+            "in_detrend_edge_zone": false,
+            "n_cadences": 30,
+            "qlp_exceeds_min_depth": true,
+            "sector": 50,
+            "tesscut_exceeds_min_depth": true
+          }
+        ]
+      }
+    },
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0897,
+    "n_surveys": 1,
+    "signals": [
+      "optical_dips"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 0,
+        "query_log": [
+          "ValueError: invalid catalog"
+        ],
+        "status": "query_failed",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 59,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "ok",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "optical_dips: TESS events s50 BTJD 2671.31 (depth 0.048): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip (not usable: ['asassn'])",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

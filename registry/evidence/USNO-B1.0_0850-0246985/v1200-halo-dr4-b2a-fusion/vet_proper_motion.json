@@ -1,0 +1,98 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "n_gaia_in_cone": 0,
+      "n_ps1_in_cone": 1,
+      "note": "No Gaia star was, and no Pan-STARRS object is, within 3.0\" of the place where 1 first-epoch plate image(s) (1952) show the source",
+      "place": {
+        "east_arcsec": -0.31,
+        "epoch": 1952.4,
+        "n_images": 1,
+        "north_arcsec": 0.64,
+        "of_position": [
+          203.633942,
+          -4.947559
+        ]
+      },
+      "verdict": false
+    },
+    "input_values": {
+      "dec_deg": -4.947559,
+      "nearest_gaia_track": {
+        "epoch": 2002.0,
+        "g_mag": 13.142648,
+        "n_gaia_stars": 33,
+        "plate_epoch": 1962.7,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 7.59,
+        "source_id": "3633598338789547136"
+      },
+      "plate_neighbours": [
+        {
+          "dmag": -6.1,
+          "first_epoch_images": 2,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 64,
+          "objID": "102062036330585554",
+          "r_mag": 13.003000259399414,
+          "sep_arcsec": 6.95,
+          "track": null
+        }
+      ],
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 203.633942,
+      "usno_dec_deg": -4.947559,
+      "usno_epoch": 1962.7,
+      "usno_ra_deg": 203.633942
+    },
+    "match_radius_arcsec": 3.0,
+    "moved_star_test": {
+      "missing": [],
+      "n_objects_in_radius": 1,
+      "neighbours": [
+        {
+          "dmag": -6.1,
+          "first_epoch_images": 2,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 64,
+          "objID": "102062036330585554",
+          "r_mag": 13.003000259399414,
+          "sep_arcsec": 6.95,
+          "track": null
+        }
+      ],
+      "note": "Of 1 Pan-STARRS object(s) between 3.0\" and 10.0\" none is the source, moved: 102062036330585554 at 6.95\" other_brightness",
+      "plate_moved_max_dmag": 1.5,
+      "source_first_epoch_images": 2,
+      "source_first_epoch_seen": 1,
+      "verdict": false
+    },
+    "n_gaia_stars": 33,
+    "nearest_track_sep_arcsec": 7.59
+  },
+  "note": "No Gaia counterpart; paths of 33 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 7.59\" (Gaia DR3 3633598338789547136, at 2002.0) (match radius 3.0\"). No Gaia star was, and no Pan-STARRS object is, within 3.0\" of the place where 1 first-epoch plate image(s) (1952) show the source. Of 1 Pan-STARRS object(s) between 3.0\" and 10.0\" none is the source, moved: 102062036330585554 at 6.95\" other_brightness",
+  "source_evidence": {
+    "bytes": 2797,
+    "path": "runs/v1200-halo-dr4-b2a-vanishing/vet_evidence/USNO-B1.0 0850-0246985/vet_proper_motion.json",
+    "sha256": "c87081420eb18add049b35a4a9b4b5610c96fbca786ecaa74a1e65b96a952cf7"
+  },
+  "status": "pass"
+}

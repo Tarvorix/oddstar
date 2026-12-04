@@ -1,0 +1,39 @@
+{
+  "check": "centroid_offset",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "bands": {
+      "W3": {
+        "beam_fraction": 1.9400979278338975,
+        "k_sigma_arcsec": 2.0009829390922302,
+        "limit_arcsec": 2.275,
+        "offset_arcsec": 12.610636530920333,
+        "offset_sigma_arcsec": 0.6669943130307434,
+        "verdict": "fail"
+      },
+      "W4": {
+        "beam_fraction": 0.6441676986687214,
+        "k_sigma_arcsec": 13.742181120995664,
+        "limit_arcsec": 4.199999999999999,
+        "offset_arcsec": 7.730012384024656,
+        "offset_sigma_arcsec": 4.580727040331888,
+        "verdict": "non_constraining"
+      }
+    },
+    "catalogue_offset_arcsec": 0.20187082307830162,
+    "limit_fraction": 0.35,
+    "source": "W3/W4 Atlas image centroids"
+  },
+  "note": "Image centroid offset beyond 0.35 beam in ['W3']: W3 offset=12.61\"+/-0.67\" (limit 2.27\", fail); W4 offset=7.73\"+/-4.58\" (limit 4.20\", non_constraining)",
+  "source_evidence": {
+    "bytes": 944,
+    "path": "runs/v1200-halo-dr4-b2a-generic_outlier/vet_evidence/5091471150003570944/vet_centroid_offset.json",
+    "sha256": "bdca95890f6ccf70565233497c972ef9d7f2f0a5234482c2d119b2853e6a59ec"
+  },
+  "status": "fail"
+}

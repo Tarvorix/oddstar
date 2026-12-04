@@ -1,0 +1,139 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "optical_dips": {
+        "detrend_edge_zone_candidates": [
+          {
+            "btjd": 3776.9504,
+            "depth_qlp_detrended": 0.0279,
+            "depth_qlp_vs_interior": 0.0323,
+            "depth_tesscut_detrended": 0.0278,
+            "depth_tesscut_vs_interior": 0.0323,
+            "edge_distance_days": 1.615,
+            "sector": 91
+          },
+          {
+            "btjd": 3777.2004,
+            "depth_qlp_detrended": 0.0337,
+            "depth_qlp_vs_interior": 0.0381,
+            "depth_tesscut_detrended": 0.0341,
+            "depth_tesscut_vs_interior": 0.0386,
+            "edge_distance_days": 1.865,
+            "sector": 91
+          },
+          {
+            "btjd": 3779.4609,
+            "depth_qlp_detrended": 0.0378,
+            "depth_qlp_vs_interior": 0.0388,
+            "depth_tesscut_detrended": 0.0358,
+            "depth_tesscut_vs_interior": 0.0374,
+            "edge_distance_days": 1.686,
+            "sector": 91
+          },
+          {
+            "btjd": 3779.7005,
+            "depth_qlp_detrended": 0.0423,
+            "depth_qlp_vs_interior": 0.0397,
+            "depth_tesscut_detrended": 0.04,
+            "depth_tesscut_vs_interior": 0.0375,
+            "edge_distance_days": 1.447,
+            "sector": 91
+          },
+          {
+            "btjd": 3779.9505,
+            "depth_qlp_detrended": 0.0344,
+            "depth_qlp_vs_interior": 0.0275,
+            "depth_tesscut_detrended": 0.0329,
+            "depth_tesscut_vs_interior": 0.0261,
+            "edge_distance_days": 1.197,
+            "sector": 91
+          },
+          {
+            "btjd": 3789.1485,
+            "depth_qlp_detrended": 0.0337,
+            "depth_qlp_vs_interior": 0.0267,
+            "depth_tesscut_detrended": 0.0278,
+            "depth_tesscut_vs_interior": 0.0181,
+            "edge_distance_days": 1.059,
+            "sector": 91
+          },
+          {
+            "btjd": 3789.7007,
+            "depth_qlp_detrended": 0.0294,
+            "depth_qlp_vs_interior": 0.0223,
+            "depth_tesscut_detrended": 0.031,
+            "depth_tesscut_vs_interior": 0.0214,
+            "edge_distance_days": 1.612,
+            "sector": 91
+          },
+          {
+            "btjd": 3799.1987,
+            "depth_qlp_detrended": 0.0058,
+            "depth_qlp_vs_interior": 0.0315,
+            "depth_tesscut_detrended": 0.0062,
+            "depth_tesscut_vs_interior": 0.0396,
+            "edge_distance_days": 0.276,
+            "sector": 91
+          }
+        ],
+        "independent_dimming": [],
+        "note": "TESS events s91 BTJD 3779.70 (depth 0.040): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip",
+        "search_dip_gap": null,
+        "simultaneous": [],
+        "status": "not_evaluated",
+        "tess_events": [
+          {
+            "btjd": 3779.7005,
+            "btjd_end": 3779.8358,
+            "btjd_start": 3779.5858,
+            "coincident_exceeds_min_depth": true,
+            "depth_coincident": 0.04,
+            "depth_qlp": 0.0423,
+            "depth_tesscut": 0.04,
+            "edge_distance_days": 1.447,
+            "in_detrend_edge_zone": true,
+            "n_cadences": 108,
+            "qlp_exceeds_min_depth": true,
+            "sector": 91,
+            "tesscut_exceeds_min_depth": true
+          }
+        ]
+      }
+    },
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0381,
+    "n_surveys": 1,
+    "signals": [
+      "optical_dips"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 0,
+        "query_log": [
+          "ValueError: invalid catalog"
+        ],
+        "status": "query_failed",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 470,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "ok",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "optical_dips: TESS events s91 BTJD 3779.70 (depth 0.040): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip (not usable: ['asassn'])",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

@@ -1,0 +1,196 @@
+{
+  "check": "second_survey",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "contexts": {
+      "ir_timedomain": {
+        "bands": {
+          "_reduced": "array",
+          "head": [
+            {
+              "band": "zg",
+              "correlation_tested": true,
+              "covered_from_jyear": 2021.37,
+              "covered_to_jyear": 2024.38,
+              "event_window_coverage_frac": 0.886,
+              "n_overlap_w2": 7,
+              "n_seasons": 8,
+              "pearson_r": 0.872,
+              "range_mag": 0.0052,
+              "range_sigma": 0.67,
+              "response": "none",
+              "seasons": [
+                [
+                  2018,
+                  13.8083,
+                  0.0079
+                ],
+                [
+                  2019,
+                  13.8077,
+                  0.0061
+                ],
+                [
+                  2020,
+                  13.8093,
+                  0.0056
+                ],
+                [
+                  2021,
+                  13.8104,
+                  0.0053
+                ],
+                [
+                  2022,
+                  13.8124,
+                  0.0054
+                ],
+                [
+                  2023,
+                  13.8124,
+                  0.0063
+                ],
+                [
+                  2024,
+                  13.8128,
+                  0.0056
+                ],
+                [
+                  2025,
+                  13.8076,
+                  0.0055
+                ]
+              ],
+              "significant_change": false,
+              "slope_dopt_dw2": 0.04,
+              "slope_err": 0.0556,
+              "survey": "ZTF",
+              "w2_range_mag_at_seasons": 0.11
+            },
+            {
+              "band": "zr",
+              "correlation_tested": true,
+              "covered_from_jyear": 2021.37,
+              "covered_to_jyear": 2024.38,
+              "event_window_coverage_frac": 0.894,
+              "n_overlap_w2": 6,
+              "n_seasons": 8,
+              "pearson_r": -0.131,
+              "range_mag": 0.0115,
+              "range_sigma": 1.39,
+              "response": "none",
+              "seasons": [
+                [
+                  2018,
+                  13.5059,
+                  0.0061
+                ],
+                [
+                  2019,
+                  13.4999,
+                  0.006
+                ],
+                [
+                  2020,
+                  13.4944,
+                  0.0056
+                ],
+                [
+                  2021,
+                  13.4971,
+                  0.0052
+                ],
+                [
+                  2022,
+                  13.4979,
+                  0.0055
+                ],
+                [
+                  2023,
+                  13.4992,
+                  0.0055
+                ],
+                [
+                  2024,
+                  13.4992,
+                  0.0054
+                ],
+                [
+                  2025,
+                  13.4992,
+                  0.0052
+                ]
+              ],
+              "significant_change": false,
+              "slope_dopt_dw2": -0.0101,
+              "slope_err": 0.0736,
+              "survey": "ZTF",
+              "w2_range_mag_at_seasons": 0.0879
+            }
+          ],
+          "length": 2,
+          "n_scalars": 80,
+          "sha256": "26cfe469bed12a1f9352779c2086c8169ab4dfbe6af6c33e1bc0858048210ebe",
+          "shape": [
+            2
+          ]
+        },
+        "event_window_jyear": "2021.4-2024.4",
+        "event_window_mjd": [
+          59351.5,
+          60449.9
+        ],
+        "ir_variation": {
+          "active": true,
+          "chi2_w1": 3.2,
+          "chi2_w2": 5.36,
+          "jump_snr": 1.93,
+          "n_visits": 20,
+          "slope_snr": 9.28,
+          "usable": true
+        },
+        "note": "IR event window 2021.4-2024.4 (ZTF zg covers 2021.4-2024.4 (89%); ZTF zr covers 2021.4-2024.4 (89%)): optical_response=none - no seasonal optical change at >= 5 sigma: ZTF zg range 0.005 mag (0.7 sigma), r=+0.87 vs W2, dOpt/dW2=+0.040+/-0.056 [none]; ZTF zr range 0.011 mag (1.4 sigma), r=-0.13 vs W2, dOpt/dW2=-0.010+/-0.074 [none]",
+        "optical_response": "none",
+        "status": "pass"
+      }
+    },
+    "contexts_not_under_test": [],
+    "max_seasonal_range_mag": 0.0115,
+    "n_surveys": 1,
+    "optical_response": "none",
+    "signals": [
+      "ir_timedomain"
+    ],
+    "survey_status": {
+      "asassn": {
+        "n_epochs": 0,
+        "query_log": [
+          "ValueError: invalid catalog"
+        ],
+        "status": "query_failed",
+        "survey": "ASAS-SN"
+      },
+      "ztf": {
+        "n_epochs": 495,
+        "query_log": [
+          "g: full-range 3.0\" ok",
+          "r: full-range 3.0\" ok"
+        ],
+        "status": "ok",
+        "survey": "ZTF"
+      }
+    }
+  },
+  "note": "ir_timedomain: IR event window 2021.4-2024.4 (ZTF zg covers 2021.4-2024.4 (89%); ZTF zr covers 2021.4-2024.4 (89%)): optical_response=none - no seasonal optical change at >= 5 sigma: ZTF zg range 0.005 mag (0.7 sigma), r=+0.87 vs W2, dOpt/dW2=+0.040+/-0.056 [none]; ZTF zr range 0.011 mag (1.4 sigma), r=-0.13 vs W2, dOpt/dW2=-0.010+/-0.074 [none] (not usable: ['asassn'])",
+  "source_evidence": {
+    "bytes": 4815,
+    "path": "runs/v1200-halo-dr4-b2a-ir_timedomain/vet_evidence/3759491324954330112/vet_second_survey.json",
+    "sha256": "d03281be9f62e8c32cc586815a0bfd9f3c4f3bba2a5085901f6380dfadbac7ae"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,34 @@
+{
+  "record_version": 1,
+  "run_id": "v1200-halo-dr4-b2a-underluminous",
+  "searches": [
+    {
+      "certificate": "validation/certificates/underluminous-dr4-354450a970b1.json",
+      "channel": "underluminous",
+      "config_hash": "354450a970b1",
+      "cuts": [
+        {
+          "count_after": 1000,
+          "count_before": 1000,
+          "cut_name": "gaia_halo_live",
+          "description": "Live Gaia DR4 x AllWISE x 2MASS region='halo' (n=1000, after_random_index=339473692), stars of a committed Gaia DR3 sample left out"
+        }
+      ],
+      "flagged": [],
+      "gaia_release": "dr4",
+      "git_commit": "5c675d909ebd7678e883f6c602c57dd542856890",
+      "n_flagged": 0,
+      "n_searched": 1000,
+      "sample": {
+        "file": "samples/76adbef38f3abdcc.json",
+        "n": 1000,
+        "source_ids_sha256": "76adbef38f3abdcc0ea320a5ac70cd3dbc47a1ef19645b5baa7c30ea32f67e2f"
+      },
+      "search_payload_sha256": "a703d0e7cc3482203c557bf327f69edf1f2575b100fba7a05fe3d874ad04ea62",
+      "seed": 20261116,
+      "vetting": {},
+      "vetting_payload_sha256": "52cefbcf55574418be10ece2513c8a3325227147d6b796b7a226618993de55c2"
+    }
+  ],
+  "timestamp_utc": "2026-12-04T04:37:48.861982+00:00"
+}

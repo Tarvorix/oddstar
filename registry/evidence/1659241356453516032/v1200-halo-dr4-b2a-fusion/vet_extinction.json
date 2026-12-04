@@ -1,0 +1,29 @@
+{
+  "check": "extinction",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "ebv_3d": null,
+    "ebv_3d_err": null,
+    "ebv_los": 0.0092,
+    "ebv_los_source": "vetting_archive.dust.ebv_sf11_los",
+    "ebv_planck": null,
+    "ebv_sfd": null,
+    "ebv_star": 1.9519847767953653,
+    "ebv_star_source": "gaia_dr4_ap_xp",
+    "heavy_dust": true,
+    "heavy_dust_threshold": 0.3,
+    "tolerance": 0.2
+  },
+  "note": "applied E(B-V)=1.952 [gaia_dr4_ap_xp], line-of-sight=0.009, 3D at distance=n/a: heavy dust (max estimate 1.952 > 0.30); applied exceeds the whole line-of-sight column by 1.943",
+  "source_evidence": {
+    "bytes": 582,
+    "path": "runs/v1200-halo-dr4-b2a-generic_outlier/vet_evidence/1659241356453516032/vet_extinction.json",
+    "sha256": "82f83afd8a937920a3dc384d6d1ab2b453e49c567f4c566e57d635879f3a3dbf"
+  },
+  "status": "fail"
+}

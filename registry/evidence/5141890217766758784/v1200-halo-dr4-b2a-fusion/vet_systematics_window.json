@@ -1,0 +1,194 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "status": "not_evaluated"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": {
+      "bkg_excess_frac": -4.4e-05,
+      "bkg_excess_sigma": -0.15,
+      "excursion": false,
+      "growth": {
+        "depth_by_aperture": [
+          0.05821,
+          0.04628,
+          0.04322,
+          0.04236
+        ],
+        "depth_from_pixels": -0.00525,
+        "depth_star": 0.0547,
+        "err_pixel": 1.3545,
+        "err_star": 0.02011,
+        "flux_level": [
+          14902.98,
+          29424.56,
+          35826.34,
+          38022.41
+        ],
+        "n_px": [
+          2,
+          8,
+          19,
+          39
+        ],
+        "note": "depth by aperture (1, 1.6, 2.5, 3.5 px; 2, 8, 19, 39 pixels): 0.0582, 0.0463, 0.0432, 0.0424; the part that follows the star's light is 0.0547 +/- 0.0201, the part that follows the pixels is -0.0053 in the 1.6 px aperture (-19.292 +/- 1.355 per pixel)",
+        "pixel_deficit": -19.2918,
+        "radii_px": [
+          1.0,
+          1.6,
+          2.5,
+          3.5
+        ],
+        "required_star_depth": 0.04387,
+        "sigma": 3.0,
+        "verdict": "not_background_like"
+      },
+      "n_box": 97,
+      "n_reference": 204,
+      "note": "the dip the search flagged (sector 97, BTJD 3987.196, depth 0.088, 48 h box): the background under the aperture is -0.000 of the star's flux against the rest of its segment (-0.2 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 2, 8, 19, 39 pixels): 0.0582, 0.0463, 0.0432, 0.0424; the part that follows the star's light is 0.0547 +/- 0.0201, the part that follows the pixels is -0.0053 in the 1.6 px aperture (-19.292 +/- 1.355 per pixel)",
+      "search_dip": {
+        "btjd": 3987.19598,
+        "depth": 0.08775,
+        "duration_hours": 48.0,
+        "sector": 97,
+        "snr": 6.668
+      },
+      "sector": 97,
+      "verdict": "clear"
+    },
+    "search_dip_flagged": {
+      "flagged_frac": 0.028,
+      "flags": 128,
+      "limit_frac": 0.5,
+      "n_flagged_cadences": 24,
+      "note": "the dip the search flagged (sector 97, BTJD 3987.196, depth 0.088, 48 h box): 3% of the box lies in image cadences that carry a quality flag (limit 50%)",
+      "search_dip": {
+        "btjd": 3987.19598,
+        "depth": 0.08775,
+        "duration_hours": 48.0,
+        "sector": 97,
+        "snr": 6.668
+      },
+      "sector": 97,
+      "verdict": "not_flagged"
+    },
+    "search_dip_gap": null,
+    "signals": [
+      "optical_dips"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": {
+        "_reduced": "array",
+        "head": [
+          {
+            "btjd": 1384.4585,
+            "depth_qlp_detrended": 0.1797,
+            "depth_qlp_vs_interior": 0.1347,
+            "depth_tesscut_detrended": 0.189,
+            "depth_tesscut_vs_interior": 0.1476,
+            "edge_distance_days": 0.63,
+            "sector": 3
+          },
+          {
+            "btjd": 1385.1867,
+            "depth_qlp_detrended": 0.1616,
+            "depth_qlp_vs_interior": 0.1156,
+            "depth_tesscut_detrended": 0.1765,
+            "depth_tesscut_vs_interior": 0.1344,
+            "edge_distance_days": 1.358,
+            "sector": 3
+          },
+          {
+            "btjd": 1385.4401,
+            "depth_qlp_detrended": 0.0719,
+            "depth_qlp_vs_interior": 0.021,
+            "depth_tesscut_detrended": 0.0832,
+            "depth_tesscut_vs_interior": 0.0364,
+            "edge_distance_days": 1.612,
+            "sector": 3
+          }
+        ],
+        "length": 88,
+        "n_scalars": 616,
+        "sha256": "4c95533c489ace7670d92959993c15221f284e7a17f9d6ed96106695e0bf085a",
+        "shape": [
+          88
+        ]
+      },
+      "edge_blocked": false,
+      "events": {
+        "_reduced": "array",
+        "head": [
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": -0.00076,
+            "bkg_excess_sigma": -1.23,
+            "bkg_flag": false,
+            "btjd": 1384.4585,
+            "centroid_jump_px": 0.0264,
+            "centroid_jump_sigma": 35.96,
+            "deepest_coincident": true,
+            "depth": 0.189,
+            "edge_distance_days": 0.63,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 3
+          },
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": -0.000573,
+            "bkg_excess_sigma": -0.92,
+            "bkg_flag": false,
+            "btjd": 1385.1867,
+            "centroid_jump_px": 0.0179,
+            "centroid_jump_sigma": 23.91,
+            "deepest_coincident": false,
+            "depth": 0.1765,
+            "edge_distance_days": 1.358,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 3
+          },
+          {
+            "above_min_depth": true,
+            "bkg_excess_frac": 0.000342,
+            "bkg_excess_sigma": 0.55,
+            "bkg_flag": false,
+            "btjd": 1385.4401,
+            "centroid_jump_px": 0.0179,
+            "centroid_jump_sigma": 23.91,
+            "deepest_coincident": false,
+            "depth": 0.0832,
+            "edge_distance_days": 1.612,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 3
+          }
+        ],
+        "length": 122,
+        "n_scalars": 1586,
+        "sha256": "6f59ec3b7af5c38177c3e43cc4cfefbe8efcb77ea9b8c6cdc1f8f4ba8c1d7080",
+        "shape": [
+          122
+        ]
+      },
+      "n_sectors": 3,
+      "status": "fail"
+    }
+  },
+  "note": "TESS: 14 event bin(s) above 0.030 coincide with systematics, e.g. sector 3 BTJD 1397.443 (depth 0.134): within 0.50 d of a segment edge | NEOWISE: comparison ensemble too_few_comparison_stars (0 stars) - Gator neowiser_p1bs_psd 600\" cone, w1mpro between 6.97 and 9.47: 416 rows",
+  "source_evidence": {
+    "bytes": 83790,
+    "path": "runs/v1200-halo-dr4-b2a-optical_dips/vet_evidence/5141890217766758784/vet_systematics_window.json",
+    "sha256": "fbbd5db2d05fe5dd782f7ec90063bb822a36f22749f70254346d35020d329331"
+  },
+  "status": "fail"
+}

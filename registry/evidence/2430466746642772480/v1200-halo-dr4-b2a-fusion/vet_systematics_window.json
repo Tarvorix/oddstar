@@ -1,0 +1,186 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "disturbed_limit_mag": 0.0588,
+        "disturbed_visits": [
+          {
+            "ensemble_dw2_err_mag": 0.0185,
+            "ensemble_dw2_mag": 0.0675,
+            "jyear": 2024.48,
+            "mjd": 60485.2,
+            "visit": 20
+          }
+        ],
+        "ensemble_reduced_chi2": 11.48,
+        "ensemble_w2_amp_mag": 0.099,
+        "n_comparison_stars": 10,
+        "n_visits": 21,
+        "scan_direction": {
+          "follows_scan_direction": false,
+          "n_visits": [
+            11,
+            10
+          ],
+          "offset_w1_mag": -0.002,
+          "offset_w1_sigma": 0.59,
+          "offset_w2_mag": -0.0192,
+          "offset_w2_sigma": 1.68,
+          "time_of_year_concentration": 0.948,
+          "variation_without_offset": {
+            "active": true,
+            "chi2_w1": 0.38,
+            "chi2_w2": 1.45,
+            "jump_snr": 1.1,
+            "n_visits": 21,
+            "slope_snr": 4.01,
+            "usable": true
+          },
+          "visits_first_half": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            11,
+            13,
+            15,
+            17,
+            19
+          ]
+        },
+        "target_ensemble_pearson_r": 0.722,
+        "target_variation": {
+          "active": true,
+          "chi2_w1": 0.39,
+          "chi2_w2": 1.42,
+          "jump_snr": 1.5,
+          "n_visits": 21,
+          "slope_snr": 4.17,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.1176,
+        "variation_without_disturbed": {
+          "active": false,
+          "chi2_w1": 0.29,
+          "chi2_w2": 1.24,
+          "jump_snr": 1.38,
+          "n_visits": 20,
+          "slope_snr": 3.62,
+          "usable": true
+        }
+      },
+      "status": "fail"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": null,
+    "search_dip_flagged": null,
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [
+        {
+          "btjd": 2116.0966,
+          "depth_qlp_detrended": 0.0029,
+          "depth_qlp_vs_interior": -0.0028,
+          "depth_tesscut_detrended": -0.0,
+          "depth_tesscut_vs_interior": 0.0363,
+          "edge_distance_days": 0.118,
+          "sector": 30
+        },
+        {
+          "btjd": 2116.3416,
+          "depth_qlp_detrended": 0.0038,
+          "depth_qlp_vs_interior": -0.0013,
+          "depth_tesscut_detrended": 0.0,
+          "depth_tesscut_vs_interior": 0.0319,
+          "edge_distance_days": 0.363,
+          "sector": 30
+        }
+      ],
+      "edge_blocked": true,
+      "events": [
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.000232,
+          "bkg_excess_sigma": 0.01,
+          "bkg_flag": false,
+          "btjd": 1384.4594,
+          "centroid_jump_px": 0.0165,
+          "centroid_jump_sigma": 9.5,
+          "deepest_coincident": true,
+          "depth": 0.0034,
+          "edge_distance_days": 0.63,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 3
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.006365,
+          "bkg_excess_sigma": 0.16,
+          "bkg_flag": false,
+          "btjd": 2118.0956,
+          "centroid_jump_px": 0.018,
+          "centroid_jump_sigma": 8.81,
+          "deepest_coincident": true,
+          "depth": 0.0013,
+          "edge_distance_days": 2.117,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 30
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": -0.002199,
+          "bkg_excess_sigma": -0.09,
+          "bkg_flag": false,
+          "btjd": 2464.8423,
+          "centroid_jump_px": 0.0106,
+          "centroid_jump_sigma": 3.57,
+          "deepest_coincident": true,
+          "depth": 0.0013,
+          "edge_distance_days": 3.583,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 42
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.089042,
+          "bkg_excess_sigma": 3.68,
+          "bkg_flag": false,
+          "btjd": 3218.1003,
+          "centroid_jump_px": 0.0072,
+          "centroid_jump_sigma": 2.56,
+          "deepest_coincident": true,
+          "depth": 0.0032,
+          "edge_distance_days": 0.168,
+          "edge_flag": true,
+          "jump_flag": false,
+          "sector": 70
+        }
+      ],
+      "n_sectors": 4,
+      "status": "not_evaluated"
+    }
+  },
+  "note": "TESS: 0 event bin(s) above 0.030 in 4 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event); 2 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 30 BTJD 2116.097, 0.12 d from the edge (QLP/TESScut depth vs interior -0.0028/0.0363, detrended 0.003/-0.000); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluated for it | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.099 mag (reduced chi2 11.48) vs target 0.118 mag, r=0.722; scan/zero-point systematic: target variation correlates with the field ensemble (r >= 0.70) and ensemble varies by >= 0.50 x the target amplitude",
+  "source_evidence": {
+    "bytes": 5658,
+    "path": "runs/v1200-halo-dr4-b2a-ir_timedomain/vet_evidence/2430466746642772480/vet_systematics_window.json",
+    "sha256": "2fd70b98f7b11de8efd13543f82af8d61fd3a876ff5e64d87bbc5e12972552ce"
+  },
+  "status": "fail"
+}

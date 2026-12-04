@@ -1,0 +1,27 @@
+{
+  "check": "known_variable",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "gaia_phot_variable_flag": "NON_VARIABLE",
+    "periodic_eb_detected": false,
+    "rotation": {
+      "n_sectors_searched": 0,
+      "note": "no TESS sectors loaded (status=no_coverage; TIC lookup returned no rows)"
+    },
+    "simbad_entry": true,
+    "simbad_query_status": "ok",
+    "simbad_type": "PM*"
+  },
+  "note": "SIMBAD type=PM*, periodic_EB_detected=False; Gaia phot_variable_flag=NON_VARIABLE",
+  "source_evidence": {
+    "bytes": 477,
+    "path": "runs/v1200-halo-dr4-b2a-generic_outlier/vet_evidence/1659241356453516032/vet_known_variable.json",
+    "sha256": "e0f52a1fa4ca70404522fc1a001b281e7ba0534c99e275ad1ccbdf805f468679"
+  },
+  "status": "pass"
+}

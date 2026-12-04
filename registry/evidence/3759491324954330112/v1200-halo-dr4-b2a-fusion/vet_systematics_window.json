@@ -1,0 +1,134 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "metrics": {
+        "disturbed_limit_mag": 0.0988,
+        "disturbed_visits": [],
+        "ensemble_reduced_chi2": 14.16,
+        "ensemble_w2_amp_mag": 0.0657,
+        "n_comparison_stars": 10,
+        "n_visits": 20,
+        "scan_direction": {
+          "follows_scan_direction": false,
+          "n_visits": [
+            9,
+            11
+          ],
+          "offset_w1_mag": -0.0195,
+          "offset_w1_sigma": 0.94,
+          "offset_w2_mag": 0.0045,
+          "offset_w2_sigma": 0.62,
+          "time_of_year_concentration": 0.923,
+          "variation_without_offset": {
+            "active": true,
+            "chi2_w1": 3.12,
+            "chi2_w2": 5.39,
+            "jump_snr": 2.03,
+            "n_visits": 20,
+            "slope_snr": 9.32,
+            "usable": true
+          },
+          "visits_first_half": [
+            0,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            18
+          ]
+        },
+        "target_ensemble_pearson_r": 0.688,
+        "target_variation": {
+          "active": true,
+          "chi2_w1": 3.2,
+          "chi2_w2": 5.36,
+          "jump_snr": 1.93,
+          "n_visits": 20,
+          "slope_snr": 9.28,
+          "usable": true
+        },
+        "target_w2_amp_mag": 0.1975,
+        "variation_without_disturbed": null
+      },
+      "status": "pass"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": null,
+    "search_dip_flagged": null,
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [],
+      "edge_blocked": false,
+      "events": [
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": -0.025852,
+          "bkg_excess_sigma": -3.43,
+          "bkg_flag": false,
+          "btjd": 1567.6726,
+          "centroid_jump_px": 0.0073,
+          "centroid_jump_sigma": 1.93,
+          "deepest_coincident": true,
+          "depth": 0.0019,
+          "edge_distance_days": 0.76,
+          "edge_flag": false,
+          "jump_flag": false,
+          "sector": 9
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.008515,
+          "bkg_excess_sigma": 0.29,
+          "bkg_flag": false,
+          "btjd": 2296.0681,
+          "centroid_jump_px": 0.0088,
+          "centroid_jump_sigma": 2.5,
+          "deepest_coincident": true,
+          "depth": 0.0032,
+          "edge_distance_days": 0.358,
+          "edge_flag": true,
+          "jump_flag": false,
+          "sector": 36
+        },
+        {
+          "above_min_depth": false,
+          "bkg_excess_frac": 0.405582,
+          "bkg_excess_sigma": 12.03,
+          "bkg_flag": true,
+          "btjd": 3718.6142,
+          "centroid_jump_px": 0.0077,
+          "centroid_jump_sigma": 2.02,
+          "deepest_coincident": true,
+          "depth": 0.0027,
+          "edge_distance_days": 0.115,
+          "edge_flag": true,
+          "jump_flag": false,
+          "sector": 89
+        }
+      ],
+      "n_sectors": 3,
+      "status": "pass"
+    }
+  },
+  "note": "TESS: 0 event bin(s) above 0.030 in 3 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 2 sub-threshold deepest bin(s) coincide with a systematic (not a flagged event) | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.066 mag (reduced chi2 14.16) vs target 0.198 mag, r=0.688; target W2 variation is not shared by field stars in the same frames",
+  "source_evidence": {
+    "bytes": 3760,
+    "path": "runs/v1200-halo-dr4-b2a-ir_timedomain/vet_evidence/3759491324954330112/vet_systematics_window.json",
+    "sha256": "c8090ae4030dd867cc5147402325fa3280b542881a760204064ea042b6292063"
+  },
+  "status": "pass"
+}

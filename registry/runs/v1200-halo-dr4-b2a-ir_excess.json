@@ -1,0 +1,130 @@
+{
+  "record_version": 1,
+  "run_id": "v1200-halo-dr4-b2a-ir_excess",
+  "searches": [
+    {
+      "certificate": "validation/certificates/ir_excess-dr4-354450a970b1.json",
+      "channel": "ir_excess",
+      "config_hash": "354450a970b1",
+      "cuts": [
+        {
+          "count_after": 1000,
+          "count_before": 1000,
+          "cut_name": "gaia_halo_live",
+          "description": "Live Gaia DR4 x AllWISE x 2MASS region='halo' (n=1000, after_random_index=339473692), stars of a committed Gaia DR3 sample left out"
+        }
+      ],
+      "flagged": [
+        {
+          "false_alarm_prob": 8.151774840388302e-07,
+          "rank_score": 9.918930983390396,
+          "raw_statistic": 6.332611807410969,
+          "source_id": "3630555513374927872",
+          "summary": "W4_obs/W4_phot=0.29 (chi_emp_w4=-6.38, model chi_w4=2.22, f_dust=0.0000, T_dust=0K [0-0]; photosphere=sample_locus, N_locus=999)"
+        }
+      ],
+      "gaia_release": "dr4",
+      "git_commit": "5c675d909ebd7678e883f6c602c57dd542856890",
+      "n_flagged": 1,
+      "n_searched": 1000,
+      "sample": {
+        "file": "samples/76adbef38f3abdcc.json",
+        "n": 1000,
+        "source_ids_sha256": "76adbef38f3abdcc0ea320a5ac70cd3dbc47a1ef19645b5baa7c30ea32f67e2f"
+      },
+      "search_payload_sha256": "182ab75c07a1dfc435cc108dccaf8801a07ea6a84d62354291e1dc7fc9f1af79",
+      "seed": 20261116,
+      "vetting": {
+        "3630555513374927872": [
+          {
+            "check": "xmatch_integrity",
+            "note": "Gaia-to-WISE propagated sep=0.204 arcsec, neighbours=1",
+            "status": "pass"
+          },
+          {
+            "check": "wise_quality",
+            "note": "cc_flags=0000, ext_flg=0, ph_qual=AAAC, w4rchi2=1.08, w4m=22, w4nm=0/22",
+            "status": "fail"
+          },
+          {
+            "check": "centroid_offset",
+            "note": "Image centroid offset beyond 0.35 beam in ['W3']: W3 offset=3.06\"+/-0.10\" (limit 2.27\", fail); W4 offset=5.74\"+/-1.60\" (limit 4.20\", non_constraining)",
+            "status": "fail"
+          },
+          {
+            "check": "neighbours",
+            "note": "2 catalogued neighbours inside W4 beam contributing 23.28% of the target W3/W4 flux (flux basis: RP with assumed M-dwarf colours)",
+            "status": "pass"
+          },
+          {
+            "check": "radio_counterpart",
+            "note": "No radio continuum counterparts within 10.0 arcsec (remember <10% of dusty galaxies are radio-loud)",
+            "status": "pass"
+          },
+          {
+            "check": "deep_imaging",
+            "note": "No sub-arcsec imaging assessed; seeing-limited screen (PS1 DR2 mean catalogue (MAST)) found no contaminant (0 extended neighbour(s) recorded without comparable mid-IR flux, 2 faint point source(s) 1.8-8\" recorded) but cannot clear the beam (L001) [queries: deep_optical_ps1=ok; deep_optical_ls_dr10=failed: ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (rea\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "chance_alignment",
+            "note": "Measured AllWISE density: W3: 9 src >= 0.54 mJy in 282036 arcsec2 (n=3.19e-05/arcsec2), r=2.27\" -> P=0.0005; W4: 2 src >= 0.90 mJy in 282036 arcsec2 (n=7.09e-06/arcsec2), r=6.00\" -> P=0.0008 (limit P <= 0.01)",
+            "status": "pass"
+          },
+          {
+            "check": "extragalactic_colours",
+            "note": "WISE colors W1-W2=-0.01, W2-W3=0.57; photosphere-subtracted excess colours W1-W2=+0.67, W2-W3=+2.81, W3-W4=+2.00 (reported only: hot circumstellar dust occupies the same colour region as AGN, so excess colours alone do not discriminate)",
+            "status": "pass"
+          },
+          {
+            "check": "cirrus",
+            "note": "line-of-sight SFD E(B-V)=0.0337 (S&F 0.0289, I100=1.6885 MJy/sr); Atlas background rms W3=0.05, W4=0.29 mJy/beam within limits (E(B-V) <= 0.25, rms <= 5.0 mJy)",
+            "status": "pass"
+          },
+          {
+            "check": "single_frames",
+            "note": "2/24 single frames consistent (8.33%), max/median=7816.14",
+            "status": "fail"
+          },
+          {
+            "check": "moving_object",
+            "note": "Known Solar System body 2003 UQ419 (MB>Middle, V=22.5) at 11.51\" at frame MJD 55388.8926 (1 frame match(es))",
+            "status": "fail"
+          },
+          {
+            "check": "second_instrument",
+            "note": "No archival Spitzer, AKARI, IRAS or Herschel photometry near 22 micron at this position (SPHEREx ends at 5 micron: see spherex_colours) [queries: second_instrument=ok]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "spherex_colours",
+            "note": "No SPHEREx comparison is stored for this star (`oddstar spherex verdict` measures it and its comparison stars) [queries: spherex_colours=not_measured]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "youth",
+            "note": "Youth indicator present: UV: young (NUV excess +1.98+/-0.50 mag); X-ray: non_constraining (rosat_2rxs Lx<4.1e+30, erass1 Lx<2.0e+30 vs 1e+29 erg/s); association: young; kinematics: not_young (tangential velocity 379.4 km/s, old-population limit 85)",
+            "status": "fail"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=3.30, Teff=6250 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          },
+          {
+            "check": "binary",
+            "note": "RUWE=1.38, NSS=0, RV scatter=3.78 km/s",
+            "status": "pass"
+          },
+          {
+            "check": "vision_rubric",
+            "note": "Real-pixel rubric: W3 centroid offset 3.06\" > 0.35 beam and > 3 sigma (0.10\"); W4 centroid offset 5.74\" > 0.35 beam and > 3 sigma (1.60\")",
+            "status": "fail"
+          }
+        ]
+      },
+      "vetting_payload_sha256": "6cf69d419c97bbab032cc9f7860b8c41a096293d28f5ef51b28e2bdf1d95a4a1"
+    }
+  ],
+  "timestamp_utc": "2026-12-04T04:44:34.317495+00:00"
+}

@@ -1,0 +1,60 @@
+{
+  "check": "sso_crossing",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "detrend_edge_zone_candidates": {
+      "_reduced": "array",
+      "head": [
+        {
+          "btjd": 1931.5657,
+          "depth_qlp_detrended": 0.0217,
+          "depth_qlp_vs_interior": 0.0332,
+          "depth_tesscut_detrended": 0.0201,
+          "depth_tesscut_vs_interior": 0.034,
+          "edge_distance_days": 2.427,
+          "sector": 23
+        },
+        {
+          "btjd": 1931.8157,
+          "depth_qlp_detrended": 0.0234,
+          "depth_qlp_vs_interior": 0.0342,
+          "depth_tesscut_detrended": 0.0214,
+          "depth_tesscut_vs_interior": 0.0348,
+          "edge_distance_days": 2.177,
+          "sector": 23
+        },
+        {
+          "btjd": 1932.0657,
+          "depth_qlp_detrended": 0.0221,
+          "depth_qlp_vs_interior": 0.033,
+          "depth_tesscut_detrended": 0.0201,
+          "depth_tesscut_vs_interior": 0.0336,
+          "edge_distance_days": 1.927,
+          "sector": 23
+        }
+      ],
+      "length": 11,
+      "n_scalars": 77,
+      "sha256": "d3fe9f76161e49c536794fb65a7c61cd19ead65aac205549eaa423a74f524a88",
+      "shape": [
+        11
+      ]
+    },
+    "events": [],
+    "missing": [],
+    "observer": "C57",
+    "query_failed": [
+      "s50 BTJD 2671.315: query_failed (JD 2459671.1940: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\n# Ticket: 188363881731234102\\nSkyBoT asteroid conesearch -> numIntAstromJ2000_p)"
+    ],
+    "radius_arcsec": 42.0,
+    "search_dip_gap": null
+  },
+  "note": "SkyBoT query failed for s50 BTJD 2671.315: query_failed (JD 2459671.1940: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\n# Ticket: 188363881731234102\\nSkyBoT asteroid conesearch -> numIntAstromJ2000_p)",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

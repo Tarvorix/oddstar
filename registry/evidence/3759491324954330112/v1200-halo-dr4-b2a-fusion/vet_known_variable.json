@@ -1,0 +1,72 @@
+{
+  "check": "known_variable",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "gaia_phot_variable_flag": "NON_VARIABLE",
+    "periodic_eb_detected": false,
+    "rotation": {
+      "best_fap": 2.501e-07,
+      "fap_max": 0.001,
+      "n_sectors_consistent": 1,
+      "n_sectors_detected": 1,
+      "n_sectors_searched": 3,
+      "period_days": 2.0441
+    },
+    "simbad_entry": false,
+    "simbad_query_status": "ok",
+    "simbad_type": null,
+    "tess_period_search": [
+      {
+        "amplitude_5_95_frac": 0.00745,
+        "bls_depth": 0.0019,
+        "bls_n_eclipses": 5,
+        "bls_n_predicted": 6,
+        "bls_period_days": 3.3327,
+        "bls_snr": 3.89,
+        "ls_fap": 0.01539,
+        "ls_period_days": 1.6186,
+        "ls_power": 0.0264,
+        "periodic_eb": false,
+        "sector": 9
+      },
+      {
+        "amplitude_5_95_frac": 0.00838,
+        "bls_depth": 0.0038,
+        "bls_n_eclipses": 2,
+        "bls_n_predicted": 2,
+        "bls_period_days": 6.9146,
+        "bls_snr": 3.78,
+        "ls_fap": 0.1048,
+        "ls_period_days": 7.3655,
+        "ls_power": 0.0201,
+        "periodic_eb": false,
+        "sector": 36
+      },
+      {
+        "amplitude_5_95_frac": 0.00806,
+        "bls_depth": 0.0021,
+        "bls_n_eclipses": 6,
+        "bls_n_predicted": 6,
+        "bls_period_days": 4.4543,
+        "bls_snr": 4.51,
+        "ls_fap": 2.501e-07,
+        "ls_period_days": 2.0441,
+        "ls_power": 0.0381,
+        "periodic_eb": false,
+        "sector": 89
+      }
+    ]
+  },
+  "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=2.044 d (best FAP 2.5e-07, 1/3 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+  "source_evidence": {
+    "bytes": 1714,
+    "path": "runs/v1200-halo-dr4-b2a-ir_timedomain/vet_evidence/3759491324954330112/vet_known_variable.json",
+    "sha256": "281e3574aa12a8306e45b4089129c793250dfa1c1fc4818d835603696239d173"
+  },
+  "status": "pass"
+}

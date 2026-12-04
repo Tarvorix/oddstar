@@ -1,0 +1,105 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "saturation": {
+        "all_varying_bands_saturated": true,
+        "bands_varying": [
+          "w1"
+        ],
+        "median_mag": {
+          "w1": 6.664,
+          "w2": 7.031
+        },
+        "saturated": {
+          "w1": true,
+          "w2": false
+        }
+      },
+      "status": "fail"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": null,
+    "search_dip_flagged": null,
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "detrend_edge_zone_candidates": [],
+      "edge_blocked": false,
+      "events": {
+        "_reduced": "array",
+        "head": [
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": 0.005387,
+            "bkg_excess_sigma": 4.02,
+            "bkg_flag": false,
+            "btjd": 1366.0062,
+            "centroid_jump_px": 0.002,
+            "centroid_jump_sigma": 1.58,
+            "deepest_coincident": true,
+            "depth": 0.0016,
+            "edge_distance_days": 1.052,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 2
+          },
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": -0.000966,
+            "bkg_excess_sigma": -0.59,
+            "bkg_flag": false,
+            "btjd": 2095.3541,
+            "centroid_jump_px": 0.003,
+            "centroid_jump_sigma": 2.92,
+            "deepest_coincident": true,
+            "depth": 0.0024,
+            "edge_distance_days": 1.169,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 29
+          },
+          {
+            "above_min_depth": false,
+            "bkg_excess_frac": 0.00094,
+            "bkg_excess_sigma": 0.87,
+            "bkg_flag": false,
+            "btjd": 2466.8138,
+            "centroid_jump_px": 0.0047,
+            "centroid_jump_sigma": 2.59,
+            "deepest_coincident": true,
+            "depth": 0.0013,
+            "edge_distance_days": 3.522,
+            "edge_flag": false,
+            "jump_flag": false,
+            "sector": 42
+          }
+        ],
+        "length": 6,
+        "n_scalars": 78,
+        "sha256": "d47f5dfc8c6e9f0cc21dec3eb2b5eb865e1439e9e7c070e6315dbbd89bf5f4b4",
+        "shape": [
+          6
+        ]
+      },
+      "n_sectors": 6,
+      "status": "pass"
+    }
+  },
+  "note": "TESS: 0 event bin(s) above 0.030 in 6 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px) | NEOWISE: saturated photometry: the variation is in W1 6.66 (limit 8.0); profile-fit fluxes of saturated stars carry a brightness- and temperature-dependent bias that the quoted errors do not hold",
+  "source_evidence": {
+    "bytes": 3952,
+    "path": "runs/v1200-halo-dr4-b2a-ir_timedomain/vet_evidence/2434552085174840192/vet_systematics_window.json",
+    "sha256": "0b7eff92bbd135a6f2e532801fb0f3a7bbffc42d79b358da22a5e9d0384e30d3"
+  },
+  "status": "fail"
+}

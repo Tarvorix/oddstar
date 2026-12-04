@@ -1,0 +1,153 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "note": "No first-epoch plate image shows the source, so there is no measured place to compare at",
+      "place": null,
+      "verdict": false
+    },
+    "input_values": {
+      "dec_deg": 38.164789,
+      "nearest_gaia_track": {
+        "epoch": 2002.0,
+        "g_mag": 21.70987,
+        "n_gaia_stars": 18,
+        "plate_epoch": 1965.8,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 15.2,
+        "source_id": "775889797687712128"
+      },
+      "plate_neighbours": [
+        {
+          "dmag": 4.77,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 6,
+          "objID": "153791625493568571",
+          "r_mag": 20.792600631713867,
+          "sep_arcsec": 4.82,
+          "track": null
+        },
+        {
+          "dmag": 2.09,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 2,
+          "objID": "153801625506800160",
+          "r_mag": 18.11009979248047,
+          "sep_arcsec": 5.28,
+          "track": null
+        },
+        {
+          "dmag": 4.42,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 12,
+          "objID": "153801625470381046",
+          "r_mag": 20.442699432373047,
+          "sep_arcsec": 6.49,
+          "track": null
+        },
+        {
+          "dmag": 4.7,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 6,
+          "objID": "153801625471221380",
+          "r_mag": 20.71940040588379,
+          "sep_arcsec": 6.68,
+          "track": null
+        }
+      ],
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 162.552856,
+      "usno_dec_deg": 38.164789,
+      "usno_epoch": 2000.0,
+      "usno_ra_deg": 162.552856
+    },
+    "match_radius_arcsec": 3.0,
+    "moved_star_test": {
+      "missing": [],
+      "n_objects_in_radius": 4,
+      "neighbours": [
+        {
+          "dmag": 4.77,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 6,
+          "objID": "153791625493568571",
+          "r_mag": 20.792600631713867,
+          "sep_arcsec": 4.82,
+          "track": null
+        },
+        {
+          "dmag": 2.09,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 2,
+          "objID": "153801625506800160",
+          "r_mag": 18.11009979248047,
+          "sep_arcsec": 5.28,
+          "track": null
+        },
+        {
+          "dmag": 4.42,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 12,
+          "objID": "153801625470381046",
+          "r_mag": 20.442699432373047,
+          "sep_arcsec": 6.49,
+          "track": null
+        },
+        {
+          "dmag": 4.7,
+          "first_epoch_images": 1,
+          "first_epoch_seen": 0,
+          "kind": "other_brightness",
+          "n_detections": 6,
+          "objID": "153801625471221380",
+          "r_mag": 20.71940040588379,
+          "sep_arcsec": 6.68,
+          "track": null
+        }
+      ],
+      "note": "Of 4 Pan-STARRS object(s) between 3.0\" and 10.0\" none is the source, moved: 153791625493568571 at 4.82\" other_brightness; 153801625506800160 at 5.28\" other_brightness; 153801625470381046 at 6.49\" other_brightness; 153801625471221380 at 6.68\" other_brightness",
+      "plate_moved_max_dmag": 1.5,
+      "source_first_epoch_images": 0,
+      "source_first_epoch_seen": 0,
+      "verdict": false
+    },
+    "n_gaia_stars": 18,
+    "nearest_track_sep_arcsec": 15.2
+  },
+  "note": "No Gaia counterpart; paths of 18 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 15.20\" (Gaia DR3 775889797687712128, at 2002.0) (match radius 3.0\"). No first-epoch plate image shows the source, so there is no measured place to compare at. Of 4 Pan-STARRS object(s) between 3.0\" and 10.0\" none is the source, moved: 153791625493568571 at 4.82\" other_brightness; 153801625506800160 at 5.28\" other_brightness; 153801625470381046 at 6.49\" other_brightness; 153801625471221380 at 6.68\" other_brightness",
+  "source_evidence": {
+    "bytes": 4628,
+    "path": "runs/v1200-halo-dr4-b2a-vanishing/vet_evidence/USNO-B1.0 1281-0227462/vet_proper_motion.json",
+    "sha256": "9faca8a1392892be829addce9dff93b1763ab57882b8c06851afd04e58a45f16"
+  },
+  "status": "pass"
+}
