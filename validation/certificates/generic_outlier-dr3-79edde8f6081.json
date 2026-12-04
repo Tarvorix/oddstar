@@ -1,156 +1,170 @@
 {
-  "channel": "spectral_lines",
-  "gaia_release": "dr4",
+  "channel": "generic_outlier",
+  "gaia_release": "dr3",
   "split": "all",
-  "config_hash": "e1222e02852f",
-  "git_commit": "10b34ddddf2b36fd0bef2689c8d891f94aa2d5b6",
-  "timestamp_utc": "2026-12-02T14:59:21.801044+00:00",
+  "config_hash": "79edde8f6081",
+  "git_commit": "ff37e8e310e037696729226f9bb2bb9615a4411a",
+  "timestamp_utc": "2026-12-04T04:03:01.265609+00:00",
   "passed": true,
   "blind_recovery_rate": 1.0,
-  "blind_total": 2,
-  "blind_recovered": 2,
+  "blind_total": 6,
+  "blind_recovered": 6,
   "impostor_pass": true,
   "impostor_max_tier": "Explained",
-  "impostors_evaluated": 3,
+  "impostors_evaluated": 4,
   "injection_completeness_design_point": 1.0,
   "completeness_grid": [
     {
-      "wavelength_a": 6530.0,
-      "injected_snr": 5.0,
-      "completeness": 0.4,
-      "n_trials": 20
-    },
-    {
-      "wavelength_a": 6530.0,
-      "injected_snr": 12.0,
+      "injected_z": 2.5,
       "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6530.0,
-      "injected_snr": 22.0,
+      "injected_z": 4.5,
       "completeness": 1.0,
       "n_trials": 20
     },
     {
-      "wavelength_a": 6615.0,
-      "injected_snr": 5.0,
-      "completeness": 0.2,
-      "n_trials": 20
-    },
-    {
-      "wavelength_a": 6615.0,
-      "injected_snr": 12.0,
-      "completeness": 1.0,
-      "n_trials": 20
-    },
-    {
-      "wavelength_a": 6615.0,
-      "injected_snr": 22.0,
+      "injected_z": 7.0,
       "completeness": 1.0,
       "n_trials": 20
     }
   ],
   "false_alarm_rate": 0.0,
   "false_alarm_ci_low": 0.0,
-  "false_alarm_ci_high": 0.02497113914571871,
-  "expected_false_positives": 6.666666666666666,
+  "false_alarm_ci_high": 0.012643429997735661,
+  "expected_false_positives": 3.333333333333333,
   "calibration_curve": [
     {
-      "stat": 1.7253925609002918,
+      "stat": 0.0,
       "fap": 0.5
     },
     {
-      "stat": 1.9383246856444898,
+      "stat": 0.0001,
       "fap": 0.25
     },
     {
-      "stat": 2.1807180588899646,
+      "stat": 0.0002,
       "fap": 0.09999999999999998
     },
     {
-      "stat": 2.326452818814245,
+      "stat": 2.3874951909987283,
       "fap": 0.050000000000000044
     },
     {
-      "stat": 2.6221888921896976,
+      "stat": 3.6188280859131505,
       "fap": 0.010000000000000009
     },
     {
-      "stat": 4.165364097079937,
+      "stat": 5.382041664512865,
       "fap": 0.0001
     },
     {
-      "stat": 5.665364097079937,
+      "stat": 6.882041664512865,
       "fap": 1e-6
     },
     {
-      "stat": 8.665364097079937,
+      "stat": 9.882041664512865,
       "fap": 1e-9
     },
     {
-      "stat": 14.665364097079937,
+      "stat": 15.882041664512865,
       "fap": 1e-12
     }
   ],
   "details": {
     "blind_recovery": [
       {
-        "source_id": "744400000000000002",
+        "source_id": "2081900940499099136",
         "flagged": true,
-        "raw_stat": 46.61355098908592
+        "raw_stat": 124.9562188358518
       },
       {
-        "source_id": "744400000000000001",
+        "source_id": "755500000000000003",
         "flagged": true,
-        "raw_stat": 50.83023870509853
+        "raw_stat": 18.454964125260766
+      },
+      {
+        "source_id": "5548511859528971520",
+        "flagged": true,
+        "raw_stat": 171.80721636950057
+      },
+      {
+        "source_id": "1638028353993041792",
+        "flagged": true,
+        "raw_stat": 17.143757041630096
+      },
+      {
+        "source_id": "6049824505359595776",
+        "flagged": true,
+        "raw_stat": 352.7529843704053
+      },
+      {
+        "source_id": "115725517896200320",
+        "flagged": true,
+        "raw_stat": 17.74780402436225
       }
     ],
     "impostor_rejection": [
       {
-        "source_id": "744400000000000001",
-        "tier": "Explained",
+        "source_id": "4418120359123456128",
+        "tier": "Rejected",
         "failed_checks": [
-          "stellar_emission"
+          "centroid_offset",
+          "deep_imaging",
+          "radio_counterpart",
+          "vision_rubric"
         ],
         "expected_failed": [
-          "stellar_emission"
+          "radio_counterpart"
         ],
-        "reason": "Not flagged above channel thresholds",
+        "reason": "Failed integrity/artifact check 'centroid_offset': WISE W4 centroid offset=4.90 arcsec (0.408 of 12.0\" beam) [synthetic fixture value]",
+        "passed": true
+      },
+      {
+        "source_id": "722200000000000001",
+        "tier": "Explained",
+        "failed_checks": [
+          "known_variable"
+        ],
+        "expected_failed": [
+          "known_variable"
+        ],
+        "reason": "Explained by 'known_variable': SIMBAD type=EB*, periodic_EB_detected=True",
         "passed": true
       },
       {
         "source_id": "744400000000000003",
-        "tier": "Explained",
+        "tier": "Rejected",
         "failed_checks": [
           "cosmic_ray",
           "repeat"
         ],
         "expected_failed": [
-          "cosmic_ray",
-          "repeat"
+          "cosmic_ray"
         ],
-        "reason": "Not flagged above channel thresholds",
+        "reason": "Failed integrity/artifact check 'cosmic_ray': Single-exposure spike: |exp1 - exp2| reaches 67.8 x MAD (> 8.0)",
         "passed": true
       },
       {
-        "source_id": "744400000000000004",
-        "tier": "Explained",
+        "source_id": "755500000000000006",
+        "tier": "Rejected",
         "failed_checks": [
-          "sky_line"
+          "plate_defect"
         ],
         "expected_failed": [
-          "sky_line"
+          "plate_defect"
         ],
-        "reason": "Not flagged above channel thresholds",
+        "reason": "Failed integrity/artifact check 'plate_defect': Early-epoch detections on 1 independent plates/bands (min 2)",
         "passed": true
       }
     ],
     "code_fingerprint_files": {
       "oddstar/__init__.py": "2af7d8f7316e5196abd067dcdd82791314113df68b496c3611136877b193be1e",
       "oddstar/channels/__init__.py": "af613ea2e399e30d14d7eca150d9a3f4fa5e409e0976b773c95c9f752789212e",
-      "oddstar/channels/spectral_lines/__init__.py": "4380e080ee02a361b9e75f562858e145a7a88221e5380218bc7e4c4a5eebb917",
-      "oddstar/channels/spectral_lines/channel.py": "4ac37a9f5ec24696ab103ef4cd8f09c2e38e0e0a4b809e69c1879e29d268c87e",
+      "oddstar/channels/generic_outlier/__init__.py": "e249ba22b84b5bcc0745003c64d012ed7201bcb9e372b539c23e6ec485655fba",
+      "oddstar/channels/generic_outlier/channel.py": "ad4fdf8f4e3bf43bc1eb68777098c247be8fdac9d22e1d0b882a3bb7589264ba",
+      "oddstar/channels/underluminous/channel.py": "c461f30402ccb2a3a59fbd58ef31111c9bebcfb190a7bb23ffab3acbbe28d1d6",
       "oddstar/config.py": "46af545c91b0db22ac5d71dcec4529e1d1cebfe3b62cb3be2b5268481ef3df0c",
       "oddstar/dossier/plots.py": "d13bd23ecfd0e93f449a3cf3f6a4d5669acb632be6c0ec5c1008b0156d7e7b3c",
       "oddstar/errors.py": "6e2757f307284892a5d69bf8967ee111d49bcd4c4100bf82316d02d7fb09ed30",
@@ -170,12 +184,12 @@
       "oddstar/vet/common.py": "8fe9626356519ddc6d32cef3cca48248c2afa5a9373cd8f43f1c15287c261348",
       "oddstar/vet/engine.py": "3320bd44bd0661cb1eab75fd2c18931c671de4cf1f464ecda89b0682aa06aa2c",
       "oddstar/vet/ir_checks.py": "f062bcf3027e304768c0e5fee60d952a36bba395f0696f32f17b7e29c96deaa5",
-      "oddstar/vet/lc_checks.py": "0d5fddbf94abb069c05819c75e2a19deb85ab070b410b5e315e948a48c6b57ed",
+      "oddstar/vet/lc_checks.py": "a230232ece0049e629c208f2ce4f15241b6130744c1018c2d8616bab05e80a01",
       "oddstar/vet/radio_checks.py": "8dbecf8d1861939d73263fc893ea2e0405b78c1e20705bc8fbd4a002ba6d3793",
       "oddstar/vet/spectral_checks.py": "f9d6171de7e05d89db987dedb1bd0521ebce4fe1cce2989aba078ea1a7a69c15",
       "oddstar/vet/underluminous_checks.py": "50f9093f9d224f15068f8b456ca535032df7e3f835bd2e5a6ab5d680f6ed74a0",
       "oddstar/vet/vanishing_checks.py": "1ad95fbc05f1e38f5f704e9422daf76b0ecb8f890ae0dbbd4ac84e5be71d6104"
     }
   },
-  "code_fingerprint": "32a867d73a4619ea0e6a42441b83dffa477276ab95fee6731620d5f462a6116e"
+  "code_fingerprint": "6ee5949319197f48c36ad4002183ccda5d7b8ae542e44b3bc711e7c3c6dd96f3"
 }
