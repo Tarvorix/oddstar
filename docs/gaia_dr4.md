@@ -115,12 +115,13 @@ oddstar search optical_dips --live --region halo --release dr4 --skip-searched
   (`v1190-halo-dr4-b1a-*`, 2026-12-03, config 1.19.0): the first 1,000 stars of the stored halo list, by DR4
   `random_index`, whose DR3 number is in no DR3 sample (15 of them have a new number in DR4). 183 flagged targets:
   1 Tier B, 63 Tier C, 6 Explained, 113 Rejected. All 63 Tier C are plate sources of the `vanishing` channel.
-- **The Tier B of that batch is not reviewed.** 5764277364604024960 (LP 606-59, `ir_timedomain`) passes all seven
-  checks. Its 21 NEOWISE visits alternate: the eleven spring visits average 2.36 mJy in W2 and the ten autumn
+- **The Tier B of that batch is Rejected.** 5764277364604024960 (LP 606-59, `ir_timedomain`) passed all seven
+  checks. Its 21 NEOWISE visits alternate: the eleven spring visits average 2.36 mJy in W2 and the ten November
   visits 2.71 mJy, 15% more, and W1 does the same (4.38 and 5.01 mJy). Within each half the scatter is no larger
-  than the measurement error. WISE scans a star in opposite directions in the two halves of a year, and a star
-  of G = 15.5 lies 21.9 arcsec away. No check tests for a change that follows the scan direction; none was added
-  with these results.
+  than the measurement error. Three review rounds (`review/adversarial-2026-12-04.md`) found the cause: the
+  afterimage of HD 77353 (W1 = 2.15), which lies one frame step from the star along the scan and is exposed just
+  before it in the November scans only. Config 1.20.0 adds a test for a variation that follows the scan direction
+  (`configs/CHANGELOG.md`), and a one-star run on DR4 at that config registers the star as Rejected.
 - **One-star mode** ran on DR4 with no Gaia service on 2026-12-03: 2416540641603369984 in two minutes, Tier C
   with the dip flagged and the five checks open that its DR3 record of halo batch 7 has (one-star mode also flags
   it in `generic_outlier`); not registered.
