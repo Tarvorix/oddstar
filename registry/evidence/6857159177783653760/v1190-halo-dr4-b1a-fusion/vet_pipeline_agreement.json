@@ -1,0 +1,154 @@
+{
+  "check": "pipeline_agreement",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "bin_hours": 6.0,
+    "deepest_coincident": {
+      "btjd": 3808.5249,
+      "btjd_end": 3808.6506,
+      "btjd_start": 3808.4006,
+      "coincident_exceeds_min_depth": false,
+      "depth_coincident": 0.0264,
+      "depth_qlp": 0.0934,
+      "depth_tesscut": 0.0264,
+      "edge_distance_days": 5.088,
+      "in_detrend_edge_zone": false,
+      "n_cadences": 108,
+      "qlp_exceeds_min_depth": true,
+      "sector": 92,
+      "tesscut_exceeds_min_depth": false
+    },
+    "detrend_edge_zone_candidates": [
+      {
+        "btjd": 3819.0259,
+        "depth_qlp_detrended": 0.044,
+        "depth_qlp_vs_interior": 0.0422,
+        "depth_tesscut_detrended": 0.0132,
+        "depth_tesscut_vs_interior": 0.0153,
+        "edge_distance_days": 2.297,
+        "sector": 92
+      }
+    ],
+    "detrend_edge_zone_days": 2.5,
+    "detrend_window_days": 5.0,
+    "qlp_max_depth": 0.0934,
+    "search_dip_box": {
+      "depth_qlp": 0.12433,
+      "depth_tesscut": 0.03899,
+      "err_qlp": 0.03577,
+      "err_tesscut": 0.00984,
+      "n_box": 11,
+      "n_reference": 415,
+      "note": "the dip the search flagged (sector 92, BTJD 3824.516, depth 0.091, 6 h box) measured without the running median, against the rest of its segment (11 samples in the box, 415 outside): TESScut depth 0.0390 +/- 0.0098, QLP depth 0.1243 +/- 0.0358",
+      "required_depth": 0.04568,
+      "search_dip": {
+        "btjd": 3824.51598,
+        "depth": 0.09136,
+        "duration_hours": 6.0,
+        "sector": 92,
+        "snr": 72.376
+      },
+      "sector": 92,
+      "segment_btjd": [
+        3816.729,
+        3828.475
+      ],
+      "sigma": 3.0,
+      "verdict": "not_absent"
+    },
+    "search_dip_gap": null,
+    "sectors": [
+      {
+        "agree": false,
+        "binned_pearson_r": 0.952,
+        "correlation_used": true,
+        "deepest_coincident": {
+          "btjd": 3808.5249,
+          "btjd_end": 3808.6506,
+          "btjd_start": 3808.4006,
+          "coincident_exceeds_min_depth": false,
+          "depth_coincident": 0.0264,
+          "depth_qlp": 0.0934,
+          "depth_tesscut": 0.0264,
+          "edge_distance_days": 5.088,
+          "in_detrend_edge_zone": false,
+          "n_cadences": 108,
+          "qlp_exceeds_min_depth": true,
+          "tesscut_exceeds_min_depth": false
+        },
+        "deepest_qlp": {
+          "btjd": 3808.5249,
+          "btjd_end": 3808.6506,
+          "btjd_start": 3808.4006,
+          "coincident_exceeds_min_depth": false,
+          "depth_coincident": 0.0264,
+          "depth_qlp": 0.0934,
+          "depth_tesscut": 0.0264,
+          "edge_distance_days": 5.088,
+          "in_detrend_edge_zone": false,
+          "n_cadences": 108,
+          "qlp_exceeds_min_depth": true,
+          "tesscut_exceeds_min_depth": false
+        },
+        "deepest_tesscut": {
+          "btjd": 3808.5249,
+          "btjd_end": 3808.6506,
+          "btjd_start": 3808.4006,
+          "coincident_exceeds_min_depth": false,
+          "depth_coincident": 0.0264,
+          "depth_qlp": 0.0934,
+          "depth_tesscut": 0.0264,
+          "edge_distance_days": 5.088,
+          "in_detrend_edge_zone": false,
+          "n_cadences": 108,
+          "qlp_exceeds_min_depth": true,
+          "tesscut_exceeds_min_depth": false
+        },
+        "detrend_edge_zone": {
+          "candidates": [
+            {
+              "btjd": 3819.0259,
+              "depth_qlp_detrended": 0.044,
+              "depth_qlp_vs_interior": 0.0422,
+              "depth_tesscut_detrended": 0.0132,
+              "depth_tesscut_vs_interior": 0.0153,
+              "edge_distance_days": 2.297
+            }
+          ],
+          "max_depth_vs_interior": 0.0422,
+          "n_edge_zone_bins": 39,
+          "zone_days": 2.5
+        },
+        "disagreement": [
+          "deepest QLP bin BTJD 3808.525 (QLP 0.093) not matched by TESScut (0.026)"
+        ],
+        "expected_cadences_per_bin": 108.0,
+        "legacy_arrays": false,
+        "n_bins_above_min_depth": 4,
+        "n_bins_dropped_underfilled": 4,
+        "n_bins_kept": 86,
+        "n_bins_total": 90,
+        "qlp_robust_sigma": 0.0027,
+        "sector": 92,
+        "tesscut_robust_sigma": 0.0015
+      }
+    ],
+    "sectors_skipped": [],
+    "shared_pixels_caveat": true,
+    "source": "tess_sectors",
+    "tesscut_max_depth": 0.0264,
+    "tic_id": "76858839"
+  },
+  "note": "Deepest coincident feature: sector 92 at BTJD 3808.525 (QLP depth 0.093, TESScut depth 0.026, 108 cadences, 5.09 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 1 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.952); disagreement in sector(s) [92]: s92: deepest QLP bin BTJD 3808.525 (QLP 0.093) not matched by TESScut (0.026). Both extractions use the same TESS FFI pixels and both subtract a background estimated around the star, so agreement validates the light-curve extraction, not the background (systematics_window tests it) and not the astrophysical origin of the signal",
+  "source_evidence": {
+    "bytes": 5191,
+    "path": "runs/v1190-halo-dr4-b1a-optical_dips/vet_evidence/6857159177783653760/vet_pipeline_agreement.json",
+    "sha256": "d5c815d18420033f797e1cb76e12187427c1e8d843d4a3145c4b32dc16719cad"
+  },
+  "status": "fail"
+}

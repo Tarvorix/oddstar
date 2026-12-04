@@ -1,0 +1,72 @@
+{
+  "config_hash": "e1222e02852f",
+  "config_hash_full": "e1222e02852fb4b56c41c26cb189970130f4d08bab9a39063b517779432fcb27",
+  "files": [
+    {
+      "bytes": 7009,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement.json",
+      "sha256": "49774aebce55aa8fcef0b6a3cc7eeeadba83b004e9a3ed745dfacb871a891331"
+    },
+    {
+      "bytes": 8199,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement_2.json",
+      "sha256": "d5323b7553d281efa26ded99c02ee6cef1486a289f963c5152eb462e12f75819"
+    },
+    {
+      "bytes": 4838,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "f2ce65af73d27b33940bcf9896b4d12cac34c800500eae6a97f6b08829d6f282"
+    },
+    {
+      "bytes": 7140,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window_2.json",
+      "sha256": "ed93ef3a341faf75cb6541859734707c08a7522b2607e96e9d9fed9f8d160590"
+    }
+  ],
+  "flagged_channels": [
+    "ir_timedomain",
+    "optical_dips"
+  ],
+  "git_commit": "1ba91107641ab38a216af0f206a596cfc8c499c2",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1190-halo-dr4-b1a-fusion",
+  "scope": "rejection_only",
+  "source_id": "3655027824710568320",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-12-04T02:18:45.466085+00:00",
+  "vetting": [
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement.json",
+      "status": "fail"
+    },
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement_2.json",
+      "status": "fail"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "fail"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window_2.json",
+      "status": "fail"
+    }
+  ]
+}

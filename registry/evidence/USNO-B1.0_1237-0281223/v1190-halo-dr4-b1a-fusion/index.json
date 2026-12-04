@@ -1,0 +1,105 @@
+{
+  "config_hash": "e1222e02852f",
+  "config_hash_full": "e1222e02852fb4b56c41c26cb189970130f4d08bab9a39063b517779432fcb27",
+  "files": [
+    {
+      "bytes": 1065,
+      "channel": "vanishing",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_vanishing.json",
+      "sha256": "eaf1aa22cb0595994a4d0aff6b08be965526c66a547c25833df3c675d6599039"
+    },
+    {
+      "bytes": 557,
+      "channel": null,
+      "check": "blend_split",
+      "kind": "vetting",
+      "path": "vet_blend_split.json",
+      "sha256": "09c0e380835019718da5693dd8827cdcc0cdd75f3326c932f832817d843b7203"
+    },
+    {
+      "bytes": 686,
+      "channel": null,
+      "check": "depth",
+      "kind": "vetting",
+      "path": "vet_depth.json",
+      "sha256": "f2a0afddb66db7f2c7e2ccf517982866d95363840f7f43b065ec5837b3be32a9"
+    },
+    {
+      "bytes": 777,
+      "channel": null,
+      "check": "known_variable",
+      "kind": "vetting",
+      "path": "vet_known_variable.json",
+      "sha256": "44c450d2a1dcf6b3827ebd6978a65a20cc6578372919f28ea31cb42745e1e3dd"
+    },
+    {
+      "bytes": 2993,
+      "channel": null,
+      "check": "plate_defect",
+      "kind": "vetting",
+      "path": "vet_plate_defect.json",
+      "sha256": "3e75aa6492641212707c81dc775638a5b9d03a0cb60f30730ec5e7510e215825"
+    },
+    {
+      "bytes": 2343,
+      "channel": null,
+      "check": "proper_motion",
+      "kind": "vetting",
+      "path": "vet_proper_motion.json",
+      "sha256": "f13c6836d4dbc92ec661c3b56d169f3b2ad0fc0e5c052571bda24d7375c18061"
+    },
+    {
+      "bytes": 537,
+      "channel": null,
+      "check": "sso_plate",
+      "kind": "vetting",
+      "path": "vet_sso_plate.json",
+      "sha256": "bd8f20e6aa96e64a98606e817e96c17f8d3c00f5efe348776010003319b77426"
+    }
+  ],
+  "flagged_channels": [
+    "vanishing"
+  ],
+  "git_commit": "1ba91107641ab38a216af0f206a596cfc8c499c2",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1190-halo-dr4-b1a-fusion",
+  "scope": "full",
+  "source_id": "USNO-B1.0 1237-0281223",
+  "tier": "Explained",
+  "timestamp_utc": "2026-12-04T02:18:44.204258+00:00",
+  "vetting": [
+    {
+      "check": "blend_split",
+      "evidence": "vet_blend_split.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "depth",
+      "evidence": "vet_depth.json",
+      "status": "pass"
+    },
+    {
+      "check": "known_variable",
+      "evidence": "vet_known_variable.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "plate_defect",
+      "evidence": "vet_plate_defect.json",
+      "status": "not_evaluated"
+    },
+    {
+      "check": "proper_motion",
+      "evidence": "vet_proper_motion.json",
+      "status": "fail"
+    },
+    {
+      "check": "sso_plate",
+      "evidence": "vet_sso_plate.json",
+      "status": "not_evaluated"
+    }
+  ]
+}

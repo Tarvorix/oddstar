@@ -1,0 +1,1402 @@
+{
+  "record_version": 1,
+  "run_id": "v1190-halo-dr4-b1a-optical_dips",
+  "searches": [
+    {
+      "certificate": "validation/certificates/optical_dips-dr4-e1222e02852f.json",
+      "channel": "optical_dips",
+      "config_hash": "e1222e02852f",
+      "coverage": {
+        "n_failed": 0,
+        "n_input": 1000,
+        "n_insufficient_visits": null,
+        "n_near_bright_star": null,
+        "n_no_comparison": null,
+        "n_no_coverage": 281,
+        "n_no_light_curve": 0,
+        "n_no_plate_record": null,
+        "n_no_spectrum": null,
+        "n_not_downloaded": null,
+        "n_not_fetched": 0,
+        "n_not_searched": 281,
+        "n_searched": 719,
+        "n_single_epoch": null,
+        "n_too_faint": null
+      },
+      "cuts": [
+        {
+          "count_after": 1000,
+          "count_before": 1000,
+          "cut_name": "gaia_halo_live",
+          "description": "Live Gaia DR4 x AllWISE x 2MASS region='halo' (n=1000, after_random_index=None), stars of a committed Gaia DR3 sample left out"
+        }
+      ],
+      "flagged": [
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 27.1852700952026,
+          "source_id": "1232699598712674432",
+          "summary": "Optical dip depth=0.051, SNR=27.19, asym=0.93, BLS_SNR=3.19"
+        },
+        {
+          "false_alarm_prob": 0.043673214585019875,
+          "rank_score": 10.632919630614264,
+          "raw_statistic": 6.581506729599496,
+          "source_id": "1384578163514741760",
+          "summary": "Optical dip depth=0.060, SNR=6.58, asym=0.14, BLS_SNR=6.58"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 46.892920368703365,
+          "source_id": "1727187051882678272",
+          "summary": "Optical dip depth=0.378, SNR=46.89, asym=0.11, BLS_SNR=7.83"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 298.0455758795664,
+          "source_id": "2113008224690542336",
+          "summary": "Optical dip depth=0.620, SNR=298.05, asym=0.00, BLS_SNR=5.22"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 22.253336812978006,
+          "source_id": "2154937069823737728",
+          "summary": "Optical dip depth=0.086, SNR=22.25, asym=0.50, BLS_SNR=2.56"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 154.64449224656548,
+          "source_id": "2351397738753397248",
+          "summary": "Optical dip depth=0.031, SNR=154.64, asym=0.25, BLS_SNR=4.87"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 45.368887136300536,
+          "source_id": "2359529039557997440",
+          "summary": "Optical dip depth=0.031, SNR=45.37, asym=0.17, BLS_SNR=4.35"
+        },
+        {
+          "false_alarm_prob": 2.2160307963350668e-10,
+          "rank_score": 12.0,
+          "raw_statistic": 18.113084541769606,
+          "source_id": "2570647160559821952",
+          "summary": "Optical dip depth=0.695, SNR=18.11, asym=0.56, BLS_SNR=2.58"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 116.03502854569483,
+          "source_id": "2733534654254361600",
+          "summary": "Optical dip depth=0.166, SNR=116.04, asym=0.75, BLS_SNR=3.09"
+        },
+        {
+          "false_alarm_prob": 5.721671880321795e-07,
+          "rank_score": 12.0,
+          "raw_statistic": 11.722811182114452,
+          "source_id": "3655027824710568320",
+          "summary": "Optical dip depth=0.038, SNR=11.72, asym=0.00, BLS_SNR=2.10"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 74.49666413062565,
+          "source_id": "3694190779625424384",
+          "summary": "Optical dip depth=0.066, SNR=74.50, asym=0.16, BLS_SNR=3.52"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 121.51799787462444,
+          "source_id": "3902267685824276224",
+          "summary": "Optical dip depth=0.066, SNR=121.52, asym=0.47, BLS_SNR=3.21"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 148.73864090977048,
+          "source_id": "4778126622603380736",
+          "summary": "Optical dip depth=0.054, SNR=148.74, asym=0.73, BLS_SNR=5.27"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 246.96347314955935,
+          "source_id": "4989515945020199680",
+          "summary": "Optical dip depth=0.105, SNR=246.96, asym=0.84, BLS_SNR=3.20"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 189.67032018713073,
+          "source_id": "5127178546029141888",
+          "summary": "Optical dip depth=0.049, SNR=189.67, asym=0.79, BLS_SNR=2.80"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 50.88350587871312,
+          "source_id": "5286260183304588288",
+          "summary": "Optical dip depth=0.032, SNR=50.88, asym=0.20, BLS_SNR=3.77"
+        },
+        {
+          "false_alarm_prob": 0.008785312463053186,
+          "rank_score": 12.0,
+          "raw_statistic": 7.208584545557252,
+          "source_id": "5292100170595867904",
+          "summary": "Optical dip depth=0.061, SNR=7.21, asym=0.00, BLS_SNR=4.67"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 494.4102136688528,
+          "source_id": "6395636491965553408",
+          "summary": "Optical dip depth=0.097, SNR=494.41, asym=0.11, BLS_SNR=2.35"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 70.15096521788962,
+          "source_id": "6459745682085847168",
+          "summary": "Optical dip depth=0.086, SNR=70.15, asym=0.41, BLS_SNR=2.79"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 328.6463752914789,
+          "source_id": "6502689376451281664",
+          "summary": "Optical dip depth=0.163, SNR=328.65, asym=0.14, BLS_SNR=4.88"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 178.1309987991823,
+          "source_id": "6650298571965899264",
+          "summary": "Optical dip depth=0.066, SNR=178.13, asym=0.69, BLS_SNR=2.54"
+        },
+        {
+          "false_alarm_prob": 1.980947742564495e-10,
+          "rank_score": 12.0,
+          "raw_statistic": 18.254275565055234,
+          "source_id": "6789553609405358976",
+          "summary": "Optical dip depth=0.113, SNR=18.25, asym=0.14, BLS_SNR=7.57"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 97.86740512682331,
+          "source_id": "6794569272215361920",
+          "summary": "Optical dip depth=0.052, SNR=97.87, asym=0.00, BLS_SNR=1.98"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 36.02115308521203,
+          "source_id": "6845672854687065984",
+          "summary": "Optical dip depth=0.057, SNR=36.02, asym=0.83, BLS_SNR=3.42"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 72.37556608821343,
+          "source_id": "6857159177783653760",
+          "summary": "Optical dip depth=0.091, SNR=72.38, asym=0.43, BLS_SNR=7.71"
+        },
+        {
+          "false_alarm_prob": 3.568681463380564e-05,
+          "rank_score": 12.0,
+          "raw_statistic": 9.912470165509964,
+          "source_id": "715399272133540480",
+          "summary": "Optical dip depth=0.048, SNR=9.91, asym=0.20, BLS_SNR=6.93"
+        },
+        {
+          "false_alarm_prob": 1e-12,
+          "rank_score": 12.0,
+          "raw_statistic": 27.140659928395458,
+          "source_id": "857152262556231040",
+          "summary": "Optical dip depth=0.364, SNR=27.14, asym=0.00, BLS_SNR=1.59"
+        }
+      ],
+      "gaia_release": "dr4",
+      "git_commit": "1ba91107641ab38a216af0f206a596cfc8c499c2",
+      "n_flagged": 27,
+      "n_searched": 719,
+      "not_searched_ids": [
+        "1028922813770209920",
+        "103148522992029440",
+        "1045656281233178240",
+        "1067223820287288576",
+        "1080363323541030016",
+        "1083815549534079616",
+        "1096702036266838912",
+        "1153612959982613248",
+        "1154704023409597440",
+        "1170906044504305536",
+        "1176901032870052480",
+        "1195555553306497920",
+        "1211715213138684800",
+        "1215646585683219712",
+        "1219281742924432640",
+        "1228913018105589376",
+        "1234184008129666944",
+        "1268673076553388288",
+        "1277155877481974784",
+        "1291698842904366720",
+        "1294549842195249664",
+        "1295404059650525568",
+        "1296651970988464512",
+        "1298520006885269760",
+        "1319946808450703488",
+        "1322780284275057280",
+        "1324920895975182720",
+        "1337027549789230720",
+        "1350791339425244672",
+        "1352166794111440640",
+        "1362433690094462208",
+        "1371982536264436224",
+        "1374051885867290752",
+        "1382383813184198400",
+        "1401418146167480832",
+        "1422493619407928448",
+        "1427113217512066432",
+        "1457732760923360000",
+        "1461348539267962752",
+        "1475949091611856640",
+        "1477602099968606336",
+        "1480016150763880960",
+        "1485163995485357696",
+        "1493243447444888320",
+        "1495212982007240960",
+        "1499640131217083392",
+        "1511680711254030336",
+        "1513640453290819072",
+        "1516100335682014208",
+        "1524602412421911808",
+        "1527205987236503936",
+        "1539933487162798464",
+        "1552205548757985792",
+        "1553018431448193920",
+        "1563886657212013952",
+        "1582064848593554304",
+        "1654842931985660544",
+        "1664518531230553216",
+        "1709524359654464384",
+        "1780617471540145024",
+        "1786713752416402560",
+        "1795306470147322496",
+        "1884233458774508928",
+        "2108191607847572736",
+        "2115515764036399104",
+        "2119432533693047808",
+        "2124774098618710144",
+        "2145483090891094016",
+        "2147794298692334720",
+        "2152490106694788992",
+        "2153808764735239808",
+        "2259951253593289728",
+        "2293071464398909952",
+        "2306836319185811200",
+        "2311465675455900160",
+        "2324165820734864768",
+        "2408578528150408448",
+        "2412492102350489728",
+        "2418847657516207360",
+        "2422140694841503360",
+        "2435124552775944064",
+        "2439162715387348096",
+        "2463597849486367616",
+        "2466281551211329024",
+        "2470802021470152960",
+        "2489089545539805312",
+        "2494595075137849472",
+        "2499459348939016960",
+        "2520727477232951552",
+        "2552155436565065088",
+        "2572623738869131392",
+        "2584786124178805632",
+        "2592222636713485696",
+        "2601354871056014336",
+        "2615957416265170304",
+        "2639582175934815232",
+        "2644186518315021824",
+        "2667673181900244480",
+        "2725090263218279552",
+        "2733163534720203904",
+        "2777140426418227072",
+        "2888451891239450752",
+        "2979397102178468480",
+        "302068284038788096",
+        "3096769418686396416",
+        "3182357568457103872",
+        "3293306194438529280",
+        "3493130475597281536",
+        "3500764865865806720",
+        "3515373939424423296",
+        "3527106003370443008",
+        "3529098318440049536",
+        "3529658657053371264",
+        "3591759967143669248",
+        "3592718088448410496",
+        "360511106626307072",
+        "3608411074313784192",
+        "3651180461726389888",
+        "3661414475439416064",
+        "3682031486691800576",
+        "3685437327037800704",
+        "3731252773976381952",
+        "3782152190882635520",
+        "3799903187638257920",
+        "3817965105666070016",
+        "381925676125911424",
+        "3824190299984125440",
+        "3871875603884538368",
+        "3885305554302153088",
+        "3894083608462040960",
+        "3913664879760620672",
+        "3931313793733241088",
+        "3966446896796615424",
+        "4029890852318475392",
+        "4220497790070361856",
+        "4226341660006343936",
+        "42611371273079424",
+        "4354977373632065920",
+        "4357734467757548288",
+        "4358287831343719424",
+        "4375237043605662336",
+        "4382077620838534656",
+        "4382292055666199040",
+        "4382559791047076480",
+        "4385667178407774848",
+        "4389851683444103552",
+        "4404615581984177536",
+        "4407690263169327744",
+        "4429239247963649024",
+        "4433503532014896512",
+        "4434692585120398336",
+        "4437499019832555520",
+        "4439423474420159104",
+        "4440446153372208640",
+        "4442149335540646528",
+        "4445785661011440512",
+        "4448967063548504704",
+        "4449403019908847488",
+        "4449641270335206912",
+        "4490100240219942912",
+        "4491875298663688704",
+        "4493284838212074240",
+        "4541032608115602816",
+        "4541110948318496896",
+        "4544025753644300544",
+        "4544264622544877312",
+        "4561983183708252160",
+        "4572269767820190976",
+        "4572500699621135872",
+        "4594307760412558336",
+        "4600922525443303424",
+        "4612656204296753152",
+        "4660953695676289664",
+        "4662270120347291904",
+        "4702332269578732928",
+        "4713004541754290944",
+        "4713208088844121728",
+        "4721129795244715776",
+        "4725179434008790144",
+        "4732347219030017408",
+        "4736502307831135616",
+        "4758363450850833792",
+        "4766518872190659328",
+        "4823632969335806848",
+        "4833887701970636672",
+        "4842127029792554880",
+        "4849032134613629568",
+        "4869705942512878336",
+        "4877638506590844288",
+        "4920153803738160896",
+        "4935380631033464576",
+        "4936099849077048960",
+        "4941554182665193344",
+        "4943157236259224704",
+        "4984343464367141248",
+        "4986888490187159424",
+        "4999924471844242048",
+        "5011380008616518656",
+        "5034596643313468416",
+        "5036357786062918528",
+        "5037224373024559360",
+        "5038791417612479872",
+        "5050836601855182464",
+        "5073476955020061312",
+        "5103411193445251200",
+        "5110188102084162944",
+        "5116509125710974848",
+        "5118214227727488512",
+        "5118791814929377024",
+        "5128220298936165760",
+        "5179009489802246528",
+        "5194768377647928320",
+        "5278542642474497152",
+        "5284772750231989248",
+        "5454640218615659392",
+        "5497535156512044544",
+        "5553547852243319680",
+        "5758238949823561344",
+        "5774709084254230656",
+        "598844992274598784",
+        "605920933714850560",
+        "6124026123123765248",
+        "6178650071246398976",
+        "6187681872073570944",
+        "6192955709659960192",
+        "6202533559750352000",
+        "621469398225725696",
+        "6254278329299725568",
+        "6254337737287227648",
+        "6295743627197860352",
+        "6308986729358757504",
+        "6314697730192588032",
+        "6317347072181284608",
+        "6326680448429980160",
+        "6329415719826351872",
+        "6333212406492111872",
+        "6346032471555180288",
+        "6370811718433414656",
+        "6377705759417946880",
+        "6380683649223128960",
+        "6426347054321549824",
+        "6452270411766539520",
+        "6463322118533112064",
+        "6476610266310930048",
+        "648192031906663808",
+        "6496681644918078848",
+        "6502210951455388160",
+        "6533263388910051584",
+        "6540376546246498432",
+        "6564625416200049408",
+        "6593980345140383744",
+        "6594058895797859072",
+        "6603578394456104704",
+        "6614280804418537472",
+        "6625743625454560512",
+        "6628499242112094720",
+        "6632919278858969984",
+        "6668841698126350336",
+        "6800374006415648768",
+        "6813150194088684032",
+        "6823836343303824000",
+        "6832916148981189760",
+        "6843137002914500864",
+        "6846611975056673920",
+        "6874316472624312704",
+        "6875613690182674816",
+        "6891257915282311424",
+        "6894066656391165440",
+        "709348762725898624",
+        "725446948689095296",
+        "729353242920092800",
+        "731569171166980736",
+        "785891402131057152",
+        "797874292168427264",
+        "800458522451327360",
+        "820780280470244608",
+        "822779604927146240",
+        "833723044157372032",
+        "838161222843226240",
+        "94356518778552576",
+        "990254089333816960"
+      ],
+      "sample": {
+        "file": "samples/085ccda9b6e386bf.json",
+        "n": 1000,
+        "source_ids_sha256": "085ccda9b6e386bf30a4c41afb1c77e905ea4b03ab6f8ba97bbc2fb15e678757"
+      },
+      "search_payload_sha256": "ba5b16c63a6ec76cb7dab6c78987e474b79f698480da1b26887fdbb62ae75eb0",
+      "seed": 20261116,
+      "tess_fetch": {
+        "elapsed_s": 3507.1,
+        "failed_ids": [],
+        "max_sectors_per_star": 8,
+        "n_failed": 0,
+        "n_input": 1000,
+        "n_no_coverage": 281,
+        "n_not_fetched": 0,
+        "n_ok": 719,
+        "n_requested": 1000,
+        "n_sectors_used": 2517,
+        "workers": 4
+      },
+      "vetting": {
+        "1232699598712674432": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 2 source(s), brightest flux ratio 0.004; 25 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 23\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: 4 event bin(s) above 0.030 in 2 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 25 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 23, BTJD 1930.890, depth 0.051, 24 h box) measured without the running median, against the rest of its segment (46 samples in the box, 196 outside): TESScut depth 0.0078 +/- 0.0008, QLP depth 0.1191 +/- 0.0048; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 23 at\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 2 TESS sector(s), but 25 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 23 BTJD 1930.629, 1.11 d from the edge (QLP/TESScut depth vs interior 0.1404/0.0115, detrended 0.054/-0.001); the matched running median can erase or distort a dip there, so the detrend\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=4.803 d (best FAP 1.5e-54, 0/2 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 25 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 23 BTJD 1930.629, 1.11 d from the edge (QLP/TESScut depth vs interior 0.1404/0.0115, detrended 0.054/-0.001); the matched running median can erase or distort a dip there, so the detrend-based test is not evalua\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "1384578163514741760": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: flux deficit of sector 24 BTJD 1969.545 located 0.86 px from the target (47.6 sigma); Gaia DR3 within 42.0\": 0 source(s), brightest flux ratio 0.000 | NEOWISE: 22 visits, median PM-track residual 0.049\"; along-track test not applicable (track 0.26\" < 0.30\"); residual-W2 dependence 1.7 sigma (0.034 +/- 0.029\" over the W2 range; a stationary source at the star's 2010.5 position carrying the v\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 10 event bin(s) above 0.030 coincide with systematics, e.g. sector 24 BTJD 1969.545 (depth 0.064): within 0.50 d of a segment edge | NEOWISE: 8 comparison stars on the target visit grid, ensemble W2 amplitude 0.072 mag (reduced chi2 53.6) vs target 0.091 mag, r=0.892; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 51 at BTJD 2696.651 (QLP depth 0.100, TESScut depth 0.096, 31 cadences, 0.12 d from segment edge; exceeds min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 3 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.9\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "SkyBoT query failed for s50 BTJD 2682.367: query_failed (JD 2459682.1934: ok (0 bodies); JD 2459682.3665: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\n# Ticket: 188360792521581002\\nSkyBoT asteroid c)",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=RR*, periodic_EB_detected=False; rotation/spot modulation candidate P=0.318 d (best FAP 0.0e+00, 3/3 sectors consistent; reported, not a veto); Gaia phot_variable_flag=VARIABLE",
+            "status": "fail"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          }
+        ],
+        "1727187051882678272": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: flux deficit of sector 41 BTJD 2446.179 located 0.41 px from the target (8.5 sigma), nearest Gaia neighbour Gaia DR4 1727186978866914944 at 1.19 px; Gaia DR3 within 42.0\": 3 source(s), brightest flux ratio 0.026 | NEOWISE: 21 visits, median PM-track residual 0.113\"; along-track test not applicable (track 0.19\" < 0.30\"); residual-W2 dependence 3.6 sigma (0.049 +/- 0.020\" over the W2 range; a\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 74 event bin(s) above 0.030 coincide with systematics, e.g. sector 19 BTJD 1817.223 (depth 0.284): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.174 mag (reduced chi2 1.19) vs target 0.074 mag, r=0.041; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 20 at BTJD 1863.948 (QLP depth 0.388, TESScut depth 0.360, 11 cadences, 4.02 d from segment edge; exceeds min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 8 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 1.0\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "SkyBoT query failed for s21 BTJD 1890.946: query_failed (JD 2458890.8043: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\n# Ticket: 188360778184899202\\nSkyBoT asteroid conesearch -> numIntAstromJ2000_p)",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=EB*, periodic_EB_detected=True; rotation/spot modulation candidate P=1.227 d (best FAP 4.0e-121, 8/8 sectors consistent; reported, not a veto); Gaia phot_variable_flag=VARIABLE",
+            "status": "fail"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: TESS events s14 BTJD 1694.57 (depth 0.356), s19 BTJD 1822.24 (depth 0.265), s20 BTJD 1863.95 (depth 0.360), s21 BTJD 1890.95 (depth 0.309), s25 BTJD 2001.45 (depth 0.349), s40 BTJD 2416.35 (depth 0.353), s41 BTJD 2440.93 (depth 0.346), s47 BTJD 2585.79 (depth 0.331): simultaneous ZTF zr shows depth -0.020 (+/- 0.028) < 0.50 x TESS depth 0.349; the dip is not on the sky (not usable: \u2026",
+            "status": "fail"
+          }
+        ],
+        "2113008224690542336": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 6 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 6 source(s), brightest flux ratio 0.832; 21 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 81\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 6 event bin(s) above 0.030 coincide with systematics, e.g. sector 81 BTJD 3516.216 (depth 0.064): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.030 mag (reduced chi2 10.73) vs target 0.052 mag, r=0.75; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 81, BTJD 3516.726, depth 0.620, 6 h box) measured without the running median, against the rest of its segment (11 samples in the box, 245 outside): TESScut depth 0.2140 +/- 0.0043, QLP depth 0.9729 +/- 0.0294; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 81 at \u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 6 TESS sector(s), but 21 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 81 BTJD 3516.701, 0.71 d from the edge (QLP/TESScut depth vs interior 0.977/0.2411, detrended 0.566/0.009); the matched running median can erase or distort a dip there, so the detrend-b\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=6.009 d (best FAP 7.1e-218, 0/6 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: query_failed (g: full-range 3.0\" failed (GET https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves failed after 3 attempt(s): ReadTimeout; ReadTimeout; ReadTimeout); tim))",
+            "status": "not_evaluated"
+          }
+        ],
+        "2154937069823737728": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 8 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 6 source(s), brightest flux ratio 0.217; 16 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 14\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 1 event bin(s) above 0.030 coincide with systematics, e.g. sector 14 BTJD 1709.771 (depth 0.140): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.042 mag (reduced chi2 18.91) vs target 0.051 mag, r=0.741; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 14, BTJD 1688.531, depth 0.086, 48 h box) measured without the running median, against the rest of its segment (91 samples in the box, 411 outside): TESScut depth -0.0076 +/- 0.0009, QLP depth 0.0964 +/- 0.0031; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 14 a\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 8 TESS sector(s), but 16 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 14 BTJD 1709.771, 0.34 d from the edge (QLP/TESScut depth vs interior 0.2614/-0.0146, detrended 0.140/0.000); the matched running median can erase or distort a dip there, so the detrend\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=9.435 d (best FAP 4.0e-112, 0/8 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 16 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 14 BTJD 1709.771, 0.34 d from the edge (QLP/TESScut depth vs interior 0.2614/-0.0146, detrended 0.140/0.000); the matched running median can erase or distort a dip there, so the detrend-based test is not evalua\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "2351397738753397248": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 3 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 0 source(s), brightest flux ratio 0.000; 26 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 97\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "Sky background, not the star: the dip the search flagged (sector 97, BTJD 3949.946, depth 0.031, 12 h box): the background under the aperture is +2.450 of the star's flux against the rest of its segment (+114.3 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 4, 8, 20, 37 pixels): 0.0107, 0.0051, 0.0238, 0.0285; the part that follows the star's li\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 97, BTJD 3949.946, depth 0.031, 12 h box) measured without the running median, against the rest of its segment (25 samples in the box, 246 outside): TESScut depth 0.0051 +/- 0.0005, QLP depth 0.1116 +/- 0.0026; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 97 at\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 3 TESS sector(s), but 26 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 97 BTJD 3978.083, 0.82 d from the edge (QLP/TESScut depth vs interior 0.1656/0.0018, detrended 0.045/0.002); the matched running median can erase or distort a dip there, so the detrend-\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=13.000 d (best FAP 1.1e-138, 1/3 sectors consistent; reported, not a veto); Gaia phot_variable_flag=VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 26 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 97 BTJD 3978.083, 0.82 d from the edge (QLP/TESScut depth vs interior 0.1656/0.0018, detrended 0.045/0.002); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluat\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "2359529039557997440": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 3 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 3 source(s), brightest flux ratio 0.009; 24 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 97\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "Sky background, not the star: the dip the search flagged (sector 97, BTJD 3963.988, depth 0.031, 6 h box): the background under the aperture is +7.772 of the star's flux against the rest of its segment (+1091.2 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 3, 8, 20, 39 pixels): -0.0045, 0.0156, 0.0517, 0.1042; the part that follows the star's l\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 97 at BTJD 3963.832 (QLP depth 0.013, TESScut depth 0.021, 108 cadences, 0.76 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 3 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.78\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 3 TESS sector(s), but 24 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 97 BTJD 3963.135, 0.06 d from the edge (QLP/TESScut depth vs interior 0.2268/-0.0119, detrended -0.000/-0.009); the matched running median can erase or distort a dip there, so the detre\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=PM*, periodic_EB_detected=False; rotation/spot modulation candidate P=13.000 d (best FAP 3.3e-128, 1/3 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 24 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 97 BTJD 3963.135, 0.06 d from the edge (QLP/TESScut depth vs interior 0.2268/-0.0119, detrended -0.000/-0.009); the matched running median can erase or distort a dip there, so the detrend-based test is not eval\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "2570647160559821952": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: flux deficit of sector 71 BTJD 3242.744 located 2.97 px from the target (89.5 sigma), nearest Gaia neighbour Gaia DR4 2570647156264283136 at 2.23 px; Gaia DR3 within 42.0\": 1 source(s), brightest flux ratio 0.037 | NEOWISE: 22 visits, median PM-track residual 0.048\"; along-track residual trend implies a stationary flux share 0.051 +/- 0.033 over a 0.77\" track; residual-W2 dependence 0.2 sig\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 17 event bin(s) above 0.030 coincide with systematics, e.g. sector 71 BTJD 3241.240 (depth 0.045): centroid jump | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.095 mag (reduced chi2 8.88) vs target 0.093 mag, r=0.629; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 71, BTJD 3251.758, depth 0.695, 24 h box) measured without the running median, against the rest of its segment (38 samples in the box, 340 outside): TESScut depth 0.0680 +/- 0.0063, QLP depth 0.6853 +/- 0.0288; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 71 at\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "SkyBoT query failed for s71 BTJD 3251.978: query_failed (JD 2460251.8603: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\n# Ticket: 188360901249036202\\nSkyBoT asteroid conesearch -> numIntAstromJ2000_p)",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=7.535 d (best FAP 8.9e-17, 3/4 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: TESS events s71 BTJD 3251.98 (depth 0.085): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip (not usable: ['asassn'])",
+            "status": "not_evaluated"
+          }
+        ],
+        "2733534654254361600": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 3 source(s), brightest flux ratio 0.010; 32 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 56\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 2 event bin(s) above 0.030 coincide with systematics, e.g. sector 56 BTJD 2837.731 (depth 0.061): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.081 mag (reduced chi2 12.3) vs target 0.081 mag, r=0.754; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 83, BTJD 3572.458, depth 0.166, 24 h box) measured without the running median, against the rest of its segment (49 samples in the box, 461 outside): TESScut depth 0.0058 +/- 0.0023, QLP depth 0.1788 +/- 0.0078; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 56 at\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 2 TESS sector(s), but 32 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 56 BTJD 2838.230, 1.71 d from the edge (QLP/TESScut depth vs interior 0.1292/0.0881, detrended 0.144/0.000); the matched running median can erase or distort a dip there, so the detrend-\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=10.384 d (best FAP 3.8e-117, 0/2 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 32 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 56 BTJD 2838.230, 1.71 d from the edge (QLP/TESScut depth vs interior 0.1292/0.0881, detrended 0.144/0.000); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluat\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "3655027824710568320": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 1 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 4 source(s), brightest flux ratio 0.019; 13 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 51\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 1 event bin(s) above 0.030 coincide with systematics, e.g. sector 51 BTJD 2717.026 (depth 0.047): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.075 mag (reduced chi2 6.65) vs target 0.106 mag, r=0.757; scan/zero-point systematic: target variation correlates with the field ensemble (r >= 0.70) and ensemble varies by >= 0.50 x\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 51, BTJD 2716.662, depth 0.038, 24 h box) measured without the running median, against the rest of its segment (46 samples in the box, 62 outside): TESScut depth 0.0006 +/- 0.0006, QLP depth 0.0654 +/- 0.0060; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 51 at \u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 1 TESS sector(s), but 13 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 51 BTJD 2703.320, 1.19 d from the edge (QLP/TESScut depth vs interior 0.1089/0.0194, detrended 0.007/0.004); the matched running median can erase or distort a dip there, so the detrend-\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=2.688 d (best FAP 1.1e-41, 1/1 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "ir_timedomain: IR event window 2018.5-2024.5 (ZTF zg covers 2018.5-2024.5 (61%); ZTF zr covers 2018.5-2024.5 (85%)): optical_response=none - no seasonal optical change at >= 5 sigma: ZTF zg range 0.009 mag (1.1 sigma), r=-0.61 vs W2, dOpt/dW2=-0.139+/-0.171 [none]; ZTF zr range 0.011 mag (1.4 sigma), r=-0.69 vs W2, dOpt/dW2=-0.233+/-0.168 [none] | optical_dips: No TESS dip event found by the detr\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "3694190779625424384": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 2 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 3 source(s), brightest flux ratio 0.801; 4 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 91 \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "Sky background, not the star: the dip the search flagged (sector 91, BTJD 3787.995, depth 0.066, 12 h box): the background under the aperture is +11.016 of the star's flux against the rest of its segment (+1682.6 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 3, 9, 21, 37 pixels): 0.0117, 0.0169, 0.0337, 0.0447; the part that follows the star's \u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 91, BTJD 3787.995, depth 0.066, 12 h box) measured without the running median, against the rest of its segment (25 samples in the box, 282 outside): TESScut depth 0.0169 +/- 0.0024, QLP depth 0.0468 +/- 0.0044; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 91 at\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 2 TESS sector(s), but 4 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 91 BTJD 3788.069, 1.42 d from the edge (QLP/TESScut depth vs interior 0.0573/0.0087, detrended 0.075/0.010); the matched running median can erase or distort a dip there, so the detrend-b\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=Pe*, periodic_EB_detected=False; rotation/spot modulation candidate P=5.851 d (best FAP 1.5e-37, 0/2 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 4 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 91 BTJD 3788.069, 1.42 d from the edge (QLP/TESScut depth vs interior 0.0573/0.0087, detrended 0.075/0.010); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluate\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "3902267685824276224": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 4 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 2 source(s), brightest flux ratio 0.100; 5 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 91 \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 5 event bin(s) above 0.030 coincide with systematics, e.g. sector 91 BTJD 3787.818 (depth 0.031): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.058 mag (reduced chi2 5.56) vs target 0.096 mag, r=0.601; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 91, BTJD 3788.307, depth 0.066, 24 h box) measured without the running median, against the rest of its segment (49 samples in the box, 288 outside): TESScut depth -0.0220 +/- 0.0056, QLP depth 0.0680 +/- 0.0042; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 91 a\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 4 TESS sector(s), but 5 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 91 BTJD 3788.318, 1.68 d from the edge (QLP/TESScut depth vs interior 0.0846/-0.0228, detrended 0.081/-0.023); the matched running median can erase or distort a dip there, so the detrend\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=7.066 d (best FAP 2.8e-38, 2/4 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: query_failed (g: full-range 3.0\" failed (GET https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves failed after 3 attempt(s): ReadTimeout; ReadTimeout; ReadTimeout); tim))",
+            "status": "not_evaluated"
+          }
+        ],
+        "4778126622603380736": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 8 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 1 source(s), brightest flux ratio 4.903; 24 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 4 \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: 20 event bin(s) above 0.030 in 8 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 3 sub-threshold deepest bin(s) coincide with a systematic (not a flagge\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 97, BTJD 3955.316, depth 0.054, 48 h box) measured without the running median, against the rest of its segment (96 samples in the box, 344 outside): TESScut depth 0.0158 +/- 0.0011, QLP depth 0.0820 +/- 0.0031; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 97 at\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 8 TESS sector(s), but 24 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 4 BTJD 1411.119, 0.11 d from the edge (QLP/TESScut depth vs interior 0.0084/0.0774, detrended 0.004/0.000); the matched running median can erase or distort a dip there, so the detrend-b\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=7.171 d (best FAP 2.1e-274, 4/8 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          }
+        ],
+        "4989515945020199680": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 4 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 2 source(s), brightest flux ratio 0.021; 4 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 3 B\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 3 event bin(s) above 0.030 coincide with systematics, e.g. sector 3 BTJD 1393.921 (depth 0.070): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.078 mag (reduced chi2 11.17) vs target 0.095 mag, r=0.664; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 69 at BTJD 3191.735 (QLP depth 0.002, TESScut depth 0.002, 108 cadences, 1.69 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 4 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.04\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 4 TESS sector(s), but 4 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 3 BTJD 1394.421, 0.12 d from the edge (QLP/TESScut depth vs interior 0.1235/0.2653, detrended 0.140/-0.000); the matched running median can erase or distort a dip there, so the detrend-b\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=11.080 d (best FAP 2.9e-43, 2/4 sectors consistent; reported, not a veto); Gaia phot_variable_flag=VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          }
+        ],
+        "5127178546029141888": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 3 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 2 source(s), brightest flux ratio 0.032; 9 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 97 \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "Sky background, not the star: the dip the search flagged (sector 97, BTJD 3963.215, depth 0.049, 24 h box): the background under the aperture is +2.672 of the star's flux against the rest of its segment (+901.6 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 3, 8, 20, 39 pixels): -0.0029, 0.0004, 0.0023, 0.0077; the part that follows the star's l\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 97, BTJD 3963.215, depth 0.049, 24 h box) measured without the running median, against the rest of its segment (48 samples in the box, 228 outside): TESScut depth 0.0004 +/- 0.0005, QLP depth 0.0412 +/- 0.0059; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 97 at\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 3 TESS sector(s), but 9 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 97 BTJD 3962.892, 0.21 d from the edge (QLP/TESScut depth vs interior 0.0944/0.0022, detrended 0.109/0.014); the matched running median can erase or distort a dip there, so the detrend-b\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=5.119 d (best FAP 1.2e-63, 0/3 sectors consistent; reported, not a veto); Gaia phot_variable_flag=VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 9 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 97 BTJD 3962.892, 0.21 d from the edge (QLP/TESScut depth vs interior 0.0944/0.0022, detrended 0.109/0.014); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluate\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "5286260183304588288": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 8 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 6 source(s), brightest flux ratio 0.054; 9 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 2 B\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 1 event bin(s) above 0.030 coincide with systematics, e.g. sector 2 BTJD 1379.828 (depth 0.032): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.053 mag (reduced chi2 36.35) vs target 0.075 mag, r=0.803; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 2, BTJD 1379.906, depth 0.032, 12 h box) measured without the running median, against the rest of its segment (16 samples in the box, 214 outside): TESScut depth -0.0003 +/- 0.0007, QLP depth 0.0561 +/- 0.0026; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 5 at \u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 8 TESS sector(s), but 9 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 2 BTJD 1379.828, 1.62 d from the edge (QLP/TESScut depth vs interior 0.058/-0.0002, detrended 0.032/0.002); the matched running median can erase or distort a dip there, so the detrend-ba\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=PM*, periodic_EB_detected=False; rotation/spot modulation candidate P=12.146 d (best FAP 2.1e-70, 2/8 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          }
+        ],
+        "5292100170595867904": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: flux deficit of sector 5 BTJD 1451.792 located 2.84 px from the target (7.7 sigma), nearest Gaia neighbour Gaia DR4 5292100136236131456 at 1.89 px; Gaia DR3 within 42.0\": 5 source(s), brightest flux ratio 0.014 | NEOWISE: 21 visits, median PM-track residual 0.025\"; along-track residual trend implies a stationary flux share 0.012 +/- 0.010 over a 1.39\" track; residual-W2 dependence 3.0 sigma\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 45 event bin(s) above 0.030 coincide with systematics, e.g. sector 1 BTJD 1352.791 (depth 0.039): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.036 mag (reduced chi2 13.76) vs target 0.052 mag, r=0.691; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 4, BTJD 1411.573, depth 0.061, 24 h box) measured without the running median, against the rest of its segment (46 samples in the box, 34 outside): TESScut depth 0.0084 +/- 0.0056, QLP depth 0.0310 +/- 0.0204; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 5 at BT\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "SkyBoT (TESS, C57) found no relevant body at 1 event(s), but 120 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 2 BTJD 1380.037, 1.41 d from the edge (QLP/TESScut depth vs interior 0.0372/0.0157, detrended 0.090/0.020); the matched running median can erase or distort a dip there, so the detrend-based test is not eval\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=PM*, periodic_EB_detected=False; rotation/spot modulation candidate P=0.224 d (best FAP 0.0e+00, 8/8 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          }
+        ],
+        "6395636491965553408": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 6 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 2 source(s), brightest flux ratio 0.029; 12 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 95\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "Sky background, not the star: the dip the search flagged (sector 95, BTJD 3883.204, depth 0.097, 24 h box): the background under the aperture is +1.536 of the star's flux against the rest of its segment (+728.7 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 3, 8, 20, 39 pixels): 0.0206, 0.0162, 0.0407, 0.0609; the part that follows the star's li\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 95, BTJD 3883.204, depth 0.097, 24 h box) measured without the running median, against the rest of its segment (48 samples in the box, 231 outside): TESScut depth 0.0162 +/- 0.0051, QLP depth 0.1592 +/- 0.0349; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 13 at\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 6 TESS sector(s), but 12 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 95 BTJD 3895.879, 0.06 d from the edge (QLP/TESScut depth vs interior 0.4764/0.0853, detrended 0.057/0.000); the matched running median can erase or distort a dip there, so the detrend-\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=12.070 d (best FAP 2.5e-90, 3/6 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          }
+        ],
+        "6459745682085847168": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 5 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 5 source(s), brightest flux ratio 0.228; 71 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 95\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 4 event bin(s) above 0.030 coincide with systematics, e.g. sector 94 BTJD 3870.408 (depth 0.056): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.042 mag (reduced chi2 26.08) vs target 0.060 mag, r=0.801; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 94 at BTJD 3870.908 (QLP depth 0.105, TESScut depth 0.019, 107 cadences, 1.36 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 5 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: -0.0\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 5 TESS sector(s), but 71 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 95 BTJD 3882.832, 0.13 d from the edge (QLP/TESScut depth vs interior 0.2839/0.0228, detrended 0.005/0.003); the matched running median can erase or distort a dip there, so the detrend-\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=Pe*, periodic_EB_detected=False; rotation/spot modulation candidate P=9.584 d (best FAP 1.8e-109, 1/5 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          }
+        ],
+        "6502689376451281664": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 4 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 3 source(s), brightest flux ratio 0.010; 14 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 28\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "Sky background, not the star: the dip the search flagged (sector 28, BTJD 2073.119, depth 0.163, 12 h box): the background under the aperture is +2.425 of the star's flux against the rest of its segment (+5.9 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 4, 8, 19, 38 pixels): 0.0009, 0.0028, 0.0070, 0.0190; the part that follows the star's ligh\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 28, BTJD 2073.119, depth 0.163, 12 h box) measured without the running median, against the rest of its segment (24 samples in the box, 253 outside): TESScut depth 0.0028 +/- 0.0007, QLP depth 0.1041 +/- 0.0183; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 96 at\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 4 TESS sector(s), but 14 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 28 BTJD 2086.762, 0.06 d from the edge (QLP/TESScut depth vs interior 0.2373/0.0052, detrended -0.009/0.003); the matched running median can erase or distort a dip there, so the detrend\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=12.384 d (best FAP 2.6e-47, 2/4 sectors consistent; reported, not a veto); Gaia phot_variable_flag=VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          }
+        ],
+        "6650298571965899264": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 5 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 21 source(s), brightest flux ratio 5.706; 59 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 9\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 2 event bin(s) above 0.030 coincide with systematics, e.g. sector 94 BTJD 3867.840 (depth 0.087): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.059 mag (reduced chi2 5.45) vs target 0.069 mag, r=0.276; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 94 at BTJD 3868.075 (QLP depth 0.090, TESScut depth 0.018, 83 cadences, 0.31 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 5 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.099\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 5 TESS sector(s), but 59 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 94 BTJD 3868.075, 0.31 d from the edge (QLP/TESScut depth vs interior 0.2006/0.0853, detrended 0.090/0.018); the matched running median can erase or distort a dip there, so the detrend-\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=PM* (nearby SIMBAD object Gaia DR3 6650298571964331776, type PM*, 4.2\" away, is another star), periodic_EB_detected=False; rotation/spot modulation candidate P=7.280 d (best FAP 5.0e-168, 2/5 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "No ZTF/ASAS-SN optical coverage at target position (ASAS-SN: query_failed (ValueError: invalid catalog); ZTF: no_coverage (g: full-range 3.0\" ok; r: full-range 3.0\" ok))",
+            "status": "not_evaluated"
+          }
+        ],
+        "6789553609405358976": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: flux deficit of sector 68 BTJD 3154.894 located 0.78 px from the target (18.3 sigma), nearest Gaia neighbour Gaia DR4 6789553609405111552 at 1.05 px; Gaia DR3 within 42.0\": 5 source(s), brightest flux ratio 0.024 | NEOWISE: 21 visits, median PM-track residual 0.093\"; along-track residual trend implies a stationary flux share 0.089 +/- 0.029 over a 0.57\" track; residual-W2 dependence 0.7 sig\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 20 event bin(s) above 0.030 coincide with systematics, e.g. sector 1 BTJD 1328.319 (depth 0.135): within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.042 mag (reduced chi2 5.38) vs target 0.092 mag, r=0.05; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 1 at BTJD 1340.319 (QLP depth 0.144, TESScut depth 0.152, 12 cadences, 0.53 d from segment edge; exceeds min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 4 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.99\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "SkyBoT query failed for s1 BTJD 1340.319: query_failed (JD 2458340.2041: ok (0 bodies); JD 2458340.3188: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\n# Ticket: 188360665616389402\\nSkyBoT asteroid c); s68 BTJD 3165.394: query_failed (JD 2460165.2798: ok (0 bodies); JD 2460165.3944: ok (0 bodies); JD 2460165.5298: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\n# \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=EB*, periodic_EB_detected=True; rotation/spot modulation candidate P=0.857 d (best FAP 5.2e-152, 4/4 sectors consistent; reported, not a veto); Gaia phot_variable_flag=VARIABLE",
+            "status": "fail"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: TESS events s1 BTJD 1340.32 (depth 0.144), s28 BTJD 2084.05 (depth 0.139), s68 BTJD 3165.39 (depth 0.118), s95 BTJD 3896.98 (depth 0.127): no simultaneous survey night, but an independent survey confirms dimming episodes: ZTF zg (2 consecutive nights >= 0.03 fainter); but 68 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d wi\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "6794569272215361920": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 4 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 8 source(s), brightest flux ratio 0.226; 7 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 95 \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 3 event bin(s) above 0.030 coincide with systematics, e.g. sector 1 BTJD 1343.090 (depth 0.074): background excursion | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.054 mag (reduced chi2 4.66) vs target 0.101 mag, r=0.607; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 1, BTJD 1343.079, depth 0.052, 24 h box) measured without the running median, against the rest of its segment (46 samples in the box, 262 outside): TESScut depth 0.0121 +/- 0.0037, QLP depth 0.0659 +/- 0.0111; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 1 at B\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 4 TESS sector(s), but 7 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 95 BTJD 3883.842, 0.12 d from the edge (QLP/TESScut depth vs interior -0.0032/0.0399, detrended 0.001/0.003); the matched running median can erase or distort a dip there, so the detrend-\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=7.975 d (best FAP 1.3e-50, 0/4 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 7 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 95 BTJD 3883.842, 0.12 d from the edge (QLP/TESScut depth vs interior -0.0032/0.0399, detrended 0.001/0.003); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluat\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "6845672854687065984": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 4 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 7 source(s), brightest flux ratio 0.016; 66 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 67\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: 13 event bin(s) above 0.030 in 4 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 66 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Not in the second extraction: the dip the search flagged (sector 67, BTJD 3133.840, depth 0.057, 24 h box) measured without the running median, against the rest of its segment (48 samples in the box, 331 outside): TESScut depth -0.0029 +/- 0.0007, QLP depth 0.0604 +/- 0.0020; the second extraction does not show it (below 0.50 x the search depth at 3 sigma). Deepest coincident feature: sector 67 a\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 4 TESS sector(s), but 66 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 67 BTJD 3126.809, 0.12 d from the edge (QLP/TESScut depth vs interior 0.2373/-0.0634, detrended -0.002/-0.000); the matched running median can erase or distort a dip there, so the detre\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=PM*, periodic_EB_detected=False; rotation/spot modulation candidate P=7.608 d (best FAP 1.0e-186, 2/4 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 66 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 67 BTJD 3126.809, 0.12 d from the edge (QLP/TESScut depth vs interior 0.2373/-0.0634, detrended -0.002/-0.000); the matched running median can erase or distort a dip there, so the detrend-based test is not eval\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "6857159177783653760": [
+          {
+            "check": "neighbour_signal",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: no dip event above 0.030 in 1 sector(s) with centroid series, so no dip to attribute to a neighbour; Gaia DR3 within 42.0\": 9 source(s), brightest flux ratio 1.262; 1 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 92 \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "systematics_window",
+            "note": "A TESS dip candidate inside the detrend edge zone is not evaluated, so the check cannot pass | TESS: 4 event bin(s) above 0.030 in 1 sector(s) with background/centroid series; none coincides with a background excursion (>= 5 sigma and >= 0.25 x depth), a segment edge (< 0.50 d) or a centroid jump (>= 5 sigma and >= 0.05 px); 1 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 92 at BTJD 3808.525 (QLP depth 0.093, TESScut depth 0.026, 108 cadences, 5.09 d from segment edge; below min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 1 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.95\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "No dip event above threshold (0.030) found by the detrend in 1 TESS sector(s), but 1 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 92 BTJD 3819.026, 2.30 d from the edge (QLP/TESScut depth vs interior 0.0422/0.0153, detrended 0.044/0.013); the matched running median can erase or distort a dip there, so the detrend-b\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=5.889 d (best FAP 2.6e-16, 1/1 sectors consistent; reported, not a veto); Gaia phot_variable_flag=POSSIBLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: No TESS dip event found by the detrend, but 1 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 92 BTJD 3819.026, 2.30 d from the edge (QLP/TESScut depth vs interior 0.0422/0.0153, detrended 0.044/0.013); the matched running median can erase or distort a dip there, so the detrend-based test is not evaluate\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "715399272133540480": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: flux deficit of sector 21 BTJD 1874.985 located 0.61 px from the target (3.2 sigma), nearest Gaia neighbour Gaia DR4 715399237773909632 at 0.42 px; Gaia DR3 within 42.0\": 4 source(s), brightest flux ratio 0.083 | NEOWISE: 21 visits, median PM-track residual 0.114\"; along-track test not applicable (track 0.24\" < 0.30\"); residual-W2 dependence 2.4 sigma (0.055 +/- 0.029\" over the W2 range; a \u2026",
+            "status": "fail"
+          },
+          {
+            "check": "systematics_window",
+            "note": "TESS: 9 event bin(s) above 0.030 coincide with systematics, e.g. sector 21 BTJD 1871.732 (depth 0.082): background excursion, within 0.50 d of a segment edge | NEOWISE: 10 comparison stars on the target visit grid, ensemble W2 amplitude 0.045 mag (reduced chi2 5.09) vs target 0.171 mag, r=-0.136; target W2 shows no significant variation to attribute",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 21 at BTJD 1890.776 (QLP depth 0.163, TESScut depth 0.136, 8 cadences, 0.07 d from segment edge; exceeds min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 1 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.99\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "SkyBoT query failed for s21 BTJD 1890.776: query_failed (JD 2458890.6203: ok (0 bodies); JD 2458890.7765: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\n# Ticket: 188360690702646502\\nSkyBoT asteroid c)",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD type=EB*, periodic_EB_detected=True; rotation/spot modulation candidate P=0.278 d (best FAP 3.1e-222, 1/1 sectors consistent; reported, not a veto); Gaia phot_variable_flag=VARIABLE",
+            "status": "fail"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: TESS events s21 BTJD 1890.78 (depth 0.136): simultaneous ZTF zg depth 0.081 is consistent with TESS 0.136; but 40 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 21 BTJD 1890.776, 0.07 d from the edge (QLP/TESScut depth vs interior 0.1171/0.1004, detrended 0.163/0.136); the matched running median can era\u2026",
+            "status": "not_evaluated"
+          }
+        ],
+        "857152262556231040": [
+          {
+            "check": "neighbour_signal",
+            "note": "TESS: flux deficit of sector 15 BTJD 1720.776 located 0.53 px from the target (7.3 sigma), nearest Gaia neighbour Gaia DR4 857152262556383744 at 0.67 px; Gaia DR3 within 42.0\": 2 source(s), brightest flux ratio 0.009 | NEOWISE: 21 visits, median PM-track residual 0.032\"; along-track residual trend implies a stationary flux share -0.033 +/- 0.022 over a 0.87\" track; residual-W2 dependence 1.9 sigm\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "systematics_window",
+            "note": "Sky background, not the star: the dip the search flagged (sector 15, BTJD 1722.033, depth 0.364, 6 h box): the background under the aperture is +51.831 of the star's flux against the rest of its segment (+5.2 sigma of that reference; limits 5 sigma and 0.25 x depth); depth by aperture (1, 1.6, 2.5, 3.5 px; 2, 8, 19, 39 pixels): 0.1963, 0.3696, 1.3036, 2.3391; the part that follows the star's ligh\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "pipeline_agreement",
+            "note": "Deepest coincident feature: sector 15 at BTJD 1722.027 (QLP depth 0.357, TESScut depth 0.398, 11 cadences, 1.80 d from segment edge; exceeds min_dip_depth_frac=0.030). Matched detrending (5.0 d running median, 6 h bins with >= 50% of expected cadences) over 3 sector(s), deepest bins compared at the same time in both series; binned r required >= 0.50 only when a feature exceeds 0.02 (sector r: 0.2\u2026",
+            "status": "fail"
+          },
+          {
+            "check": "sso_crossing",
+            "note": "SkyBoT (TESS, C57) found no relevant body at 1 event(s), but 23 dip candidate bin(s) lie within 2.50 d of a segment edge or data gap (detrend edge zone = 0.50 x the 5.0 d window), e.g. sector 15 BTJD 1722.027, 1.80 d from the edge (QLP/TESScut depth vs interior 0.374/0.4096, detrended 0.357/0.398); the matched running median can erase or distort a dip there, so the detrend-based test is not evalu\u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "known_variable",
+            "note": "SIMBAD: no entry, periodic_EB_detected=False; rotation/spot modulation candidate P=7.715 d (best FAP 2.1e-40, 0/3 sectors consistent; reported, not a veto); Gaia phot_variable_flag=NON_VARIABLE",
+            "status": "pass"
+          },
+          {
+            "check": "second_survey",
+            "note": "optical_dips: TESS events s15 BTJD 1722.03 (depth 0.357): no survey night within the event bins and no independent dimming episode, so ground surveys do not constrain the dip (not usable: ['asassn'])",
+            "status": "not_evaluated"
+          }
+        ]
+      },
+      "vetting_payload_sha256": "e18420793805be1ee18e1b7c04cd0d39eb7b3c5bd424d2e1827c75eeb40f2e45"
+    }
+  ],
+  "timestamp_utc": "2026-12-04T01:06:43.905599+00:00"
+}

@@ -1,0 +1,43 @@
+{
+  "caveats": [
+    "Historical plate mismatches are overwhelmingly artifacts/high-PM stars without deep multi-plate vetting."
+  ],
+  "channel": "vanishing",
+  "epochs": [
+    "USNO-B1.0 (1955.2)",
+    "Pan-STARRS/Gaia"
+  ],
+  "extra": {},
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "score": {
+    "channel": "vanishing",
+    "false_alarm_prob": 8.814519999999994e-07,
+    "feature_contributions": {
+      "depth_margin_mag": 3.3560000000000016,
+      "sep_arcsec": 0.0,
+      "vanished_margin": 3.3560000000000016
+    },
+    "flagged": true,
+    "rank_score": 2.186238421900971,
+    "raw_statistic": 3.3560000000000016,
+    "source_id": "USNO-B1.0 1170-0216396",
+    "summary": "Vanishing matched=0, sep=0.00\", margin=3.4 mag (PM_corr=1)"
+  },
+  "source_id": "USNO-B1.0 1170-0216396",
+  "uncertainties": {
+    "sep_arcsec": 0.4
+  },
+  "values": {
+    "depth_margin_mag": 3.3560000000000016,
+    "early_plates_count": 2.0,
+    "modern_matched": 0.0,
+    "panstarrs_depth_mag": 22.286,
+    "pm_correction_enabled": 1.0,
+    "sep_arcsec": 0.0,
+    "usno_mag_r": 18.93
+  }
+}

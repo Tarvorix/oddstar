@@ -1,0 +1,48 @@
+{
+  "check": "systematics_window",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [
+      "https://mast.stsci.edu/api/v0/invoke"
+    ],
+    "sha256": []
+  },
+  "metrics": {
+    "edge_zone_reported_only": false,
+    "neowise": {
+      "saturation": {
+        "all_varying_bands_saturated": true,
+        "bands_varying": [
+          "w1"
+        ],
+        "median_mag": {
+          "w1": 7.359,
+          "w2": 7.495
+        },
+        "saturated": {
+          "w1": true,
+          "w2": false
+        }
+      },
+      "status": "fail"
+    },
+    "neowise_variation_untested": false,
+    "search_dip_background": null,
+    "search_dip_flagged": null,
+    "search_dip_gap": null,
+    "signals": [
+      "ir_timedomain"
+    ],
+    "tess": {
+      "status": "not_evaluated"
+    }
+  },
+  "note": "TESS: no sectors loaded (status=query_failed; ArchiveAccessError: GET https://mast.stsci.edu/api/v0/invoke failed after 3 attempt(s): ReadTimeout; ReadTimeout; ReadTimeout) | NEOWISE: saturated photometry: the variation is in W1 7.36 (limit 8.0); profile-fit fluxes of saturated stars carry a brightness- and temperature-dependent bias that the quoted errors do not hold",
+  "source_evidence": {
+    "bytes": 1064,
+    "path": "runs/v1190-halo-dr4-b1a-ir_timedomain/vet_evidence/5009803515101049856/vet_systematics_window.json",
+    "sha256": "2687612f3ac393fd28b78b56be5c387d092d33eb30aac38a563c3d337dad4e0d"
+  },
+  "status": "fail"
+}

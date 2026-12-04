@@ -1,0 +1,21 @@
+{
+  "check": "single_frames",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "consistent_fraction": 0.02564102564102564,
+    "max_to_median": 155.5220930493108,
+    "n_frames": 39
+  },
+  "note": "1/39 single frames consistent (2.56%), max/median=155.52",
+  "source_evidence": {
+    "bytes": 247,
+    "path": "runs/v1190-halo-dr4-b1a-generic_outlier/vet_evidence/1384578163514741760/vet_single_frames.json",
+    "sha256": "546018e8bb2d81d9c01df8abb864870c5a7c38c4aa1a307cdc03f4ce71d8f013"
+  },
+  "status": "fail"
+}

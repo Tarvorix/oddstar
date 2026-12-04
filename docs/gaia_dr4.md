@@ -1,8 +1,8 @@
 # Gaia DR4
 
 Gaia DR4 opened on 2026-12-02. The pipeline can read it with `--release dr4`, also on a day when no Gaia query
-service answers. The default release in `configs/default.yaml` is still `dr3`: no sample has been searched on DR4
-yet (see "What is not done").
+service answers. The default release in `configs/default.yaml` is still `dr3`: one halo batch has been searched on
+DR4, on validation certificates that are not from the DR4 catalogue (see "What is not done").
 
 Code: `src/oddstar/io/gaia_dr4.py`, `src/oddstar/io/gaia_dr4_region.py`. Tests: `tests/test_gaia_dr4.py`,
 `tests/test_gaia_dr4_region.py`. Under `--release dr3` the pipeline does not enter that module, and every DR3 query
@@ -111,11 +111,19 @@ oddstar search optical_dips --live --region halo --release dr4 --skip-searched
 
 ## What is not done
 
-- **No sample search on DR4 yet.** On 2026-12-02 and 2026-12-03 the ESA archive answered every query with "too
-  many requests" and both mirrors were down. Everything a halo sample needs from Gaia is now stored from the
-  release files, and one-star mode ran on DR4 with no Gaia service: 2416540641603369984 in two minutes, Tier C
+- **One batch has been searched on DR4**, and it ran on certificates from a stand-in (next point). Halo batch 1
+  (`v1190-halo-dr4-b1a-*`, 2026-12-03, config 1.19.0): the first 1,000 stars of the stored halo list, by DR4
+  `random_index`, whose DR3 number is in no DR3 sample (15 of them have a new number in DR4). 183 flagged targets:
+  1 Tier B, 63 Tier C, 6 Explained, 113 Rejected. All 63 Tier C are plate sources of the `vanishing` channel.
+- **The Tier B of that batch is not reviewed.** 5764277364604024960 (LP 606-59, `ir_timedomain`) passes all seven
+  checks. Its 21 NEOWISE visits alternate: the eleven spring visits average 2.36 mJy in W2 and the ten autumn
+  visits 2.71 mJy, 15% more, and W1 does the same (4.38 and 5.01 mJy). Within each half the scatter is no larger
+  than the measurement error. WISE scans a star in opposite directions in the two halves of a year, and a star
+  of G = 15.5 lies 21.9 arcsec away. No check tests for a change that follows the scan direction; none was added
+  with these results.
+- **One-star mode** ran on DR4 with no Gaia service on 2026-12-03: 2416540641603369984 in two minutes, Tier C
   with the dip flagged and the five checks open that its DR3 record of halo batch 7 has (one-star mode also flags
-  it in `generic_outlier`); not registered. No batch has been searched.
+  it in `generic_outlier`); not registered.
 - **The validation certificates named `dr4` are from a stand-in**, not from the DR4 catalogue: the offline benchmark
   stars with their parallax errors scaled down. The default release changes only after validation on real DR4
   rows, in a commit of its own with a `configs/CHANGELOG.md` entry.

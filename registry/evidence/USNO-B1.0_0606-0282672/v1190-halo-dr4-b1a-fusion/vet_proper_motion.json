@@ -1,0 +1,62 @@
+{
+  "check": "proper_motion",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "fast_pm_resolved": false,
+    "first_place_test": {
+      "counterparts": [],
+      "match_radius_arcsec": 3.0,
+      "missing": [],
+      "note": "No first-epoch plate image shows the source, so there is no measured place to compare at",
+      "place": null,
+      "verdict": false
+    },
+    "input_values": {
+      "dec_deg": -29.335056,
+      "nearest_gaia_track": {
+        "epoch": 1949.0,
+        "g_mag": 20.68201,
+        "n_gaia_stars": 66,
+        "plate_epoch": 1964.9,
+        "plate_era": [
+          1949.0,
+          2002.0
+        ],
+        "sep_arcsec": 5.64,
+        "source_id": "3471055340127679744"
+      },
+      "plate_neighbours": null,
+      "pmdec_mas_yr": 0.0,
+      "pmra_mas_yr": 0.0,
+      "present_in_gaia": false,
+      "ra_deg": 190.452959,
+      "usno_dec_deg": -29.335056,
+      "usno_epoch": 2000.0,
+      "usno_ra_deg": 190.452959
+    },
+    "match_radius_arcsec": 3.0,
+    "moved_star_test": {
+      "missing": [],
+      "neighbours": null,
+      "note": "None of the 2 first-epoch plate images shows the source, so there is no plate image of a star that could have moved",
+      "plate_moved_max_dmag": 1.5,
+      "source_first_epoch_images": 2,
+      "source_first_epoch_seen": 0,
+      "verdict": false
+    },
+    "n_gaia_stars": 66,
+    "nearest_track_sep_arcsec": 5.64
+  },
+  "note": "No Gaia counterpart; paths of 66 Gaia star(s) over 1949.0-2002.0 against the plate position: nearest path 5.64\" (Gaia DR3 3471055340127679744, at 1949.0) (match radius 3.0\"). No first-epoch plate image shows the source, so there is no measured place to compare at. None of the 2 first-epoch plate images shows the source, so there is no plate image of a star that could have moved",
+  "source_evidence": {
+    "bytes": 1785,
+    "path": "runs/v1190-halo-dr4-b1a-vanishing/vet_evidence/USNO-B1.0 0606-0282672/vet_proper_motion.json",
+    "sha256": "57ed7efa488572dacb6180d478f0d99db51799e3c51f161887fdefc4eb54b970"
+  },
+  "status": "pass"
+}

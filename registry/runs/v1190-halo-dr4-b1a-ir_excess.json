@@ -1,0 +1,130 @@
+{
+  "record_version": 1,
+  "run_id": "v1190-halo-dr4-b1a-ir_excess",
+  "searches": [
+    {
+      "certificate": "validation/certificates/ir_excess-dr4-e1222e02852f.json",
+      "channel": "ir_excess",
+      "config_hash": "e1222e02852f",
+      "cuts": [
+        {
+          "count_after": 1000,
+          "count_before": 1000,
+          "cut_name": "gaia_halo_live",
+          "description": "Live Gaia DR4 x AllWISE x 2MASS region='halo' (n=1000, after_random_index=None), stars of a committed Gaia DR3 sample left out"
+        }
+      ],
+      "flagged": [
+        {
+          "false_alarm_prob": 6.212510209704957e-07,
+          "rank_score": 11.63082994253518,
+          "raw_statistic": 6.9149735583669285,
+          "source_id": "2153808764735239808",
+          "summary": "W4_obs/W4_phot=1.04 (chi_emp_w4=0.12, model chi_w4=2.82, f_dust=0.0000, T_dust=0K [0-0]; photosphere=sample_locus, N_locus=999)"
+        }
+      ],
+      "gaia_release": "dr4",
+      "git_commit": "1ba91107641ab38a216af0f206a596cfc8c499c2",
+      "n_flagged": 1,
+      "n_searched": 1000,
+      "sample": {
+        "file": "samples/085ccda9b6e386bf.json",
+        "n": 1000,
+        "source_ids_sha256": "085ccda9b6e386bf30a4c41afb1c77e905ea4b03ab6f8ba97bbc2fb15e678757"
+      },
+      "search_payload_sha256": "1c741081c04b73d905ec61e9e5ddb6eac296117abc3c2fa0834cdf61bb169197",
+      "seed": 20261116,
+      "vetting": {
+        "2153808764735239808": [
+          {
+            "check": "xmatch_integrity",
+            "note": "Gaia-to-WISE propagated sep=0.106 arcsec, neighbours=1",
+            "status": "pass"
+          },
+          {
+            "check": "wise_quality",
+            "note": "cc_flags=0000, ext_flg=0, ph_qual=AAAC, w4rchi2=1.01, w4m=65, w4nm=1/65",
+            "status": "fail"
+          },
+          {
+            "check": "centroid_offset",
+            "note": "Image centroid offset beyond 0.35 beam in ['W3']: W3 offset=3.09\"+/-0.19\" (limit 2.27\", fail); W4 offset=2.48\"+/-2.44\" (limit 4.20\", non_constraining)",
+            "status": "fail"
+          },
+          {
+            "check": "neighbours",
+            "note": "1 catalogued neighbours inside W4 beam contributing 1.29% of the target W3/W4 flux (flux basis: RP with assumed M-dwarf colours)",
+            "status": "pass"
+          },
+          {
+            "check": "radio_counterpart",
+            "note": "No radio continuum counterparts within 10.0 arcsec (remember <10% of dusty galaxies are radio-loud)",
+            "status": "pass"
+          },
+          {
+            "check": "deep_imaging",
+            "note": "Seeing-limited screen found a likely contaminant: LS DR10 source at 10.94\" (non-PSF source inside the W4 beam with unWISE flux >= 50% of the target excess)",
+            "status": "fail"
+          },
+          {
+            "check": "chance_alignment",
+            "note": "Measured AllWISE density: W3: 40 src >= 0.24 mJy in 282036 arcsec2 (n=1.42e-04/arcsec2), r=2.27\" -> P=0.0023; W4: 8 src >= 0.74 mJy in 282036 arcsec2 (n=2.84e-05/arcsec2), r=6.00\" -> P=0.0032 (limit P <= 0.01)",
+            "status": "pass"
+          },
+          {
+            "check": "extragalactic_colours",
+            "note": "WISE colors W1-W2=0.02, W2-W3=1.00; photosphere-subtracted excess colours W1-W2=+0.65, W2-W3=+3.00, W3-W4=+2.65 (reported only: hot circumstellar dust occupies the same colour region as AGN, so excess colours alone do not discriminate)",
+            "status": "pass"
+          },
+          {
+            "check": "cirrus",
+            "note": "line-of-sight SFD E(B-V)=0.0402 (S&F 0.0346, I100=2.1821 MJy/sr); Atlas background rms W3=0.03, W4=0.22 mJy/beam within limits (E(B-V) <= 0.25, rms <= 5.0 mJy)",
+            "status": "pass"
+          },
+          {
+            "check": "single_frames",
+            "note": "5/73 single frames consistent (6.85%), max/median=148.39",
+            "status": "fail"
+          },
+          {
+            "check": "moving_object",
+            "note": "1 of 1 visit ephemeris queries not usable: [\"failed: ArchiveAccessError: SkyBoT returned error flag -1: '# Flag: -1\\\\n# Ticket: 188358674372841302\\\\nSkyBoT asteroid conesearch -> numIntAstromJ2000_para[1]: computeEphemeris: \\\\nProgram received signal SIGBUS: Access to an undefined portion of a memory object.\\\\n\\\\n'\"] [queries: wise_l1b=ok; skybot=failed: ArchiveAccessError: SkyBoT returned error \u2026",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "second_instrument",
+            "note": "No archival Spitzer, AKARI, IRAS or Herschel photometry near 22 micron at this position (SPHEREx ends at 5 micron: see spherex_colours) [queries: second_instrument=ok]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "spherex_colours",
+            "note": "No SPHEREx comparison is stored for this star (`oddstar spherex verdict` measures it and its comparison stars) [queries: spherex_colours=not_measured]",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "youth",
+            "note": "Youth indicator present: UV: young (NUV excess +1.91+/-0.50 mag); X-ray: non_constraining (rosat_2rxs Lx<2.1e+31, erass1 no_coverage vs 1e+29 erg/s); association: none_listed; kinematics: not_young (tangential velocity 262.4 km/s, old-population limit 85)",
+            "status": "fail"
+          },
+          {
+            "check": "evolved",
+            "note": "HR position M_G=3.21, Teff=6258 K (not a luminous giant; giant limit M_G < 0.50 with Teff < 8000 K)",
+            "status": "pass"
+          },
+          {
+            "check": "binary",
+            "note": "Faint-star Gaia RVS (RUWE=1.03, implied RV scatter=42.23 km/s without p-value): close SB1 binary unconstrained",
+            "status": "not_evaluated"
+          },
+          {
+            "check": "vision_rubric",
+            "note": "Real-pixel rubric: W3 centroid offset 3.09\" > 0.35 beam and > 3 sigma (0.19\")",
+            "status": "fail"
+          }
+        ]
+      },
+      "vetting_payload_sha256": "d3779ac0cd3d2b683724806f21c644e45b007c1af137ee2dd6cd63f84c0d5f5a"
+    }
+  ],
+  "timestamp_utc": "2026-12-03T20:06:22.670819+00:00"
+}

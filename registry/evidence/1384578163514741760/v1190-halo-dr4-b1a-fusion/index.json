@@ -1,0 +1,59 @@
+{
+  "config_hash": "e1222e02852f",
+  "config_hash_full": "e1222e02852fb4b56c41c26cb189970130f4d08bab9a39063b517779432fcb27",
+  "files": [
+    {
+      "bytes": 584,
+      "channel": null,
+      "check": "single_frames",
+      "kind": "vetting",
+      "path": "vet_single_frames.json",
+      "sha256": "b19ec7945d8dbdac944002002ef7e22391b16a0343deda0d71677591316ca248"
+    },
+    {
+      "bytes": 6798,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "f69e262f3cd9b273fb6bbebc5f369f7f5ed221bd38fb23bff8a1d7f14fb9e991"
+    },
+    {
+      "bytes": 652,
+      "channel": null,
+      "check": "wise_quality",
+      "kind": "vetting",
+      "path": "vet_wise_quality.json",
+      "sha256": "4c62b2d84b4cc2028d51fba4ae6e31d543f8b3a8f25270f59effa30ac98c361a"
+    }
+  ],
+  "flagged_channels": [
+    "generic_outlier",
+    "optical_dips"
+  ],
+  "git_commit": "1ba91107641ab38a216af0f206a596cfc8c499c2",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1190-halo-dr4-b1a-fusion",
+  "scope": "rejection_only",
+  "source_id": "1384578163514741760",
+  "tier": "Rejected",
+  "timestamp_utc": "2026-12-04T02:18:45.501743+00:00",
+  "vetting": [
+    {
+      "check": "single_frames",
+      "evidence": "vet_single_frames.json",
+      "status": "fail"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "fail"
+    },
+    {
+      "check": "wise_quality",
+      "evidence": "vet_wise_quality.json",
+      "status": "fail"
+    }
+  ]
+}

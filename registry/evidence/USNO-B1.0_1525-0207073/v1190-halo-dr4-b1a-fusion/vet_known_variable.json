@@ -1,0 +1,32 @@
+{
+  "check": "known_variable",
+  "images": [],
+  "inputs": {
+    "manifest_ids": [],
+    "query_urls": [],
+    "sha256": []
+  },
+  "metrics": {
+    "input_values": {
+      "known_lpv": null,
+      "simbad_entry": null,
+      "simbad_query_status": "not run",
+      "simbad_type": null
+    },
+    "known_lpv": null,
+    "live_star": true,
+    "missing_inputs": [
+      "known_lpv"
+    ],
+    "simbad_type": null,
+    "variable_simbad_types": [
+      "CV*",
+      "Flare*",
+      "LPV*",
+      "Mira"
+    ]
+  },
+  "note": "Missing input: variable-star catalogue cross-match (LPV/Mira) [vanishing_data.known_lpv; query_status variable_star_catalogue=not run; the vanishing channel has no live ingestion for this product]",
+  "source_evidence": null,
+  "status": "not_evaluated"
+}

@@ -1,0 +1,118 @@
+{
+  "config_hash": "e1222e02852f",
+  "config_hash_full": "e1222e02852fb4b56c41c26cb189970130f4d08bab9a39063b517779432fcb27",
+  "files": [
+    {
+      "bytes": 1212,
+      "channel": "ir_timedomain",
+      "check": null,
+      "kind": "measurement",
+      "path": "measurement_ir_timedomain.json",
+      "sha256": "7f05d4e73ae6e88eb5d7aad7e484b6b8575539feaa751be6a5e0a2ed35a2124d"
+    },
+    {
+      "bytes": 637,
+      "channel": null,
+      "check": "evolved",
+      "kind": "vetting",
+      "path": "vet_evolved.json",
+      "sha256": "0ca3e3d2ad20b40a782644170b2ca983fd4b85013934b134d0688f628dbf54f6"
+    },
+    {
+      "bytes": 2396,
+      "channel": null,
+      "check": "known_variable",
+      "kind": "vetting",
+      "path": "vet_known_variable.json",
+      "sha256": "5534e9ea1facadfdd0d9ad753e7b12e8d62e7cf981a111d44519f7bd796038d9"
+    },
+    {
+      "bytes": 3884,
+      "channel": null,
+      "check": "neighbour_signal",
+      "kind": "vetting",
+      "path": "vet_neighbour_signal.json",
+      "sha256": "751d775633bf16e72c56bff72681c80d20de28ef4a737b30a8ea1c1d1f584f80"
+    },
+    {
+      "bytes": 8736,
+      "channel": null,
+      "check": "pipeline_agreement",
+      "kind": "vetting",
+      "path": "vet_pipeline_agreement.json",
+      "sha256": "cfb60beff8a6084fc9f92821b0d8abdad9de1455e100efc839c6b9f35e9aac90"
+    },
+    {
+      "bytes": 5648,
+      "channel": null,
+      "check": "second_survey",
+      "kind": "vetting",
+      "path": "vet_second_survey.json",
+      "sha256": "ee824158cc75f1e817bb8a4ef65815137e0d027ad960de9e6e6b0c1c4635be6e"
+    },
+    {
+      "bytes": 576,
+      "channel": null,
+      "check": "sso_crossing",
+      "kind": "vetting",
+      "path": "vet_sso_crossing.json",
+      "sha256": "29c2651cdb0b1a78f90351cabafa20e935ea9b39d2f2f250ea361686508e6599"
+    },
+    {
+      "bytes": 3778,
+      "channel": null,
+      "check": "systematics_window",
+      "kind": "vetting",
+      "path": "vet_systematics_window.json",
+      "sha256": "3363eed1c761b4ae5b624e488845c38aa5561775746c2f7ce7f33928568a7b58"
+    }
+  ],
+  "flagged_channels": [
+    "ir_timedomain"
+  ],
+  "git_commit": "1ba91107641ab38a216af0f206a596cfc8c499c2",
+  "omitted_files": [],
+  "pipeline_version": "0.1.0",
+  "run_id": "v1190-halo-dr4-b1a-fusion",
+  "scope": "full",
+  "source_id": "5764277364604024960",
+  "tier": "B",
+  "timestamp_utc": "2026-12-04T02:18:41.830946+00:00",
+  "vetting": [
+    {
+      "check": "evolved",
+      "evidence": "vet_evolved.json",
+      "status": "pass"
+    },
+    {
+      "check": "known_variable",
+      "evidence": "vet_known_variable.json",
+      "status": "pass"
+    },
+    {
+      "check": "neighbour_signal",
+      "evidence": "vet_neighbour_signal.json",
+      "status": "pass"
+    },
+    {
+      "check": "pipeline_agreement",
+      "evidence": "vet_pipeline_agreement.json",
+      "status": "pass"
+    },
+    {
+      "check": "second_survey",
+      "evidence": "vet_second_survey.json",
+      "status": "pass"
+    },
+    {
+      "check": "sso_crossing",
+      "evidence": "vet_sso_crossing.json",
+      "status": "pass"
+    },
+    {
+      "check": "systematics_window",
+      "evidence": "vet_systematics_window.json",
+      "status": "pass"
+    }
+  ]
+}
